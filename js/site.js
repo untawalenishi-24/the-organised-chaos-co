@@ -15,6 +15,28 @@
     const set = (element, property, value) => element.style.setProperty(property, value);
 
     header.classList.add('nav-enhanced');
+
+    // Copy the email address for visitors without a mail app set up.
+    $$('.copy-email').forEach(button => {
+        const status = button.parentElement.querySelector('.copy-status');
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            const address = button.dataset.copy;
+            let copied = false;
+            try { await navigator.clipboard.writeText(address); copied = true; } catch {
+                const field = Object.assign(document.createElement('textarea'), { value: address });
+                field.setAttribute('readonly', '');
+                field.style.cssText = 'position:fixed;opacity:0';
+                document.body.append(field);
+                field.select();
+                try { copied = document.execCommand('copy'); } catch { copied = false; }
+                field.remove();
+            }
+            status.textContent = copied ? 'Copied.' : address;
+            clearTimeout(button.resetTimer);
+            button.resetTimer = setTimeout(() => { status.textContent = ''; }, 2600);
+        });
+    });
     menu.hidden = false;
     function closeMenu() { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); }
     menu.addEventListener('click', () => {
