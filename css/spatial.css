@@ -224,3 +224,13 @@ nav a { font-size: 18px; padding-block: 12px; }
 .icons-animated .service-icon.is-drawn > :nth-child(2) { animation-delay: .25s; }
 .icons-animated .service-icon.is-drawn > :nth-child(3) { animation-delay: .5s; }
 @keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* What we do: the Sorter, a hairline letter tray in cream on the section's brown */
+.services-figure { --hairline-plate: #2b1b13; --hairline-hi: #f3e6d3; --hairline-edge: #d2bc9f; --hairline-mid: #94786a; --hairline-lo: #4f3b2e; --hairline-stroke: 1.1; width: min(340px, 86vw); margin: -30px -12px -52px auto; cursor: default; }
+@media (min-width: 900px) and (max-width: 1179px) {
+    .gallery-ready .services-figure { display: none; }
+}
+@media (min-width: 1180px) {
+    .gallery-ready .services-heading { grid-template-columns: auto minmax(0, 1fr) 220px; column-gap: 48px; }
+    .gallery-ready .services-figure { grid-column: 3; grid-row: 1 / span 3; align-self: center; width: 330px; margin: -72px -40px -84px -70px; }
+}
