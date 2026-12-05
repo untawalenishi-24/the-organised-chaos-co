@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#2b1b13">
     <meta name="description" content="Thoughtful HR, recruitment and business operations for growing businesses. The Organised Chaos Co. brings clarity to your people, processes and workplace.">
     <title>The Organised Chaos Co. | From chaos to clarity</title>
+    <link rel="preload" href="images/logo-cover.png" as="image">
     <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/spatial.css">
@@ -15,7 +16,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="#home" aria-label="The Organised Chaos Co. — home"><img src="images/logo.png" width="900" height="600" alt="The Organised Chaos Co."></a>
+            <a class="brand" href="#top" aria-label="The Organised Chaos Co. — back to the top"><img src="images/logo-mark.png" width="796" height="367" alt="The Organised Chaos Co."></a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
             <nav id="site-navigation" aria-label="Main navigation">
                 <a href="#about">Our story</a>
@@ -27,10 +28,23 @@
         <div class="reading-progress" aria-hidden="true"></div>
     </header>
     <main id="main">
+        <section id="top" class="brand-cover" aria-label="The Organised Chaos Co.">
+            <div class="cover-texture" aria-hidden="true"></div>
+            <div class="cover-inner">
+                <div class="cover-mark">
+                    <img class="cover-logo" src="images/logo-cover.png" width="845" height="667" fetchpriority="high" alt="The Organised Chaos Co. — HR, recruitment and business operations. Established 2026.">
+                    <span class="cover-sheen" aria-hidden="true"></span>
+                </div>
+                <div class="cover-actions">
+                    <a class="button button-dark" href="https://cal.com/theorganisedchaosco" target="_blank" rel="noopener">Book a discovery call <span class="button-arrow" aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#home">Step inside <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
         <section id="home" class="hero section-shell" aria-labelledby="hero-title">
             <div class="hero-content">
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A little structure. A lot of possibility.</p>
-                <h1 id="hero-title">Turning workplace <em>chaos</em> into <span class="clarity-word">clarity.</span></h1>
+                <h1 id="hero-title">Turning workplace chaos into <span class="clarity-word">clarity.</span></h1>
                 <p class="hero-text">Better teams. Thoughtful processes. Space to grow. We help ambitious businesses bring it all together.</p>
                 <div class="hero-actions">
                     <a class="button button-dark" href="https://cal.com/theorganisedchaosco" target="_blank" rel="noopener">Book a discovery call <span class="button-arrow" aria-hidden="true">↗</span></a>
@@ -38,7 +52,7 @@
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="hero-photo"><img src="images/hero.jpg" width="1400" height="1750" fetchpriority="high" alt="A laptop on linen-bound books atop a fluted stone plinth, beside a champagne coupe of pearls and soft ivory drapes" data-parallax="18"></div>
+                <div class="hero-photo"><img src="images/hero.jpg" width="1400" height="1750" alt="A laptop on linen-bound books atop a fluted stone plinth, beside a champagne coupe of pearls and soft ivory drapes" data-parallax="18"></div>
                 <div class="hero-seal" aria-hidden="true"><span>Thoughtfully</span><em>organised.</em><span>Always people first</span></div>
                 <div class="photo-note"><span class="note-dot" aria-hidden="true"></span> A calmer way to do business.</div>
                 <span class="photo-index" aria-hidden="true">01 / A fresh perspective</span>
@@ -54,11 +68,11 @@
            <div class="about-track">
             <div class="about-visual" data-reveal>
                 <div class="about-photo"><img src="images/about.jpg" width="1400" height="1750" loading="lazy" alt="A leather laptop sleeve, perfume, pearls and a gold compact on a walnut desk by candlelight" data-parallax="14"></div>
-                <div class="about-note"><span class="eyebrow">The art of getting it together</span><p>Thoughtful details.<br><em>Meaningful change.</em></p></div>
+                <div class="about-note"><span class="eyebrow">The art of getting it together</span><p>Thoughtful details.<br>Meaningful change.</p></div>
             </div>
             <div class="about-content" data-reveal>
                 <p class="eyebrow"><span class="section-number">01</span> Our story</p>
-                <h2 id="about-title">Good businesses<br>begin with<br><em>good people.</em></h2>
+                <h2 id="about-title">Good businesses<br>begin with<br>good people.</h2>
                 <p class="lead">Organised HR. Thoughtful recruitment.<br>Better business.</p>
                 <p>At The Organised Chaos Co., we help growing businesses build stronger teams, improve workplace processes and create people-first environments where employees can thrive.</p>
                 <p>Whether you’re hiring your first employee or improving an established business, we bring practical support, clarity and confidence to your next chapter.</p>
@@ -76,7 +90,7 @@
             <div class="journey-stage section-shell">
                 <div class="journey-copy">
                     <p class="eyebrow">From moving parts to meaningful progress</p>
-                    <h2 id="journey-title">Everything,<br><em>in harmony.</em></h2>
+                    <h2 id="journey-title">Everything,<br>in harmony.</h2>
                     <p>People, processes and possibility. When they work together, your business finds its rhythm.</p>
                 </div>
                 <div class="clarity-orbit" aria-hidden="true">
@@ -93,14 +107,14 @@
             </div>
         </section>
         <div class="word-ribbon" aria-hidden="true">
-            <div class="ribbon-track"><span>People.</span><i>Process.</i><span>Possibility.</span><span class="ribbon-star">✳</span><span>People.</span><i>Process.</i><span>Possibility.</span></div>
+            <div class="ribbon-track"><span>People.</span><span>Process.</span><span>Possibility.</span><span>People.</span><span>Process.</span><span>Possibility.</span></div>
             <div class="ribbon-echo"><span>Thoughtfully connected</span><span>Beautifully organised</span><span>Thoughtfully connected</span><span>Beautifully organised</span></div>
         </div>
         <section id="services" class="services section-space" aria-labelledby="services-title">
             <div class="section-shell services-layout">
                 <div class="services-heading">
                     <p class="eyebrow"><span class="section-number">02</span> What we do</p>
-                    <h2 id="services-title">Consider it <em>organised.</em></h2>
+                    <h2 id="services-title">Consider it organised.</h2>
                     <p>Thoughtful support for your people, processes and next chapter.</p>
                     <a class="text-link" href="#contact">Find the right support <span aria-hidden="true">↗</span></a>
                     <div class="service-heading-detail" aria-hidden="true"><span></span> Thoughtful support. Tangible progress.</div>
@@ -109,27 +123,27 @@
                  <div class="service-stack">
                     <article class="service-card" style="--order: 0" data-stack>
                         <div class="service-card-top"><span class="eyebrow">01 / The right people</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="24" cy="16" r="7"/><path d="M10 40v-4a14 14 0 0 1 28 0v4"/></svg></div>
-                        <h3>Thoughtful<br><em>recruitment.</em></h3>
+                        <h3>Thoughtful<br>recruitment.</h3>
                         <p>Finding exceptional people who fit your business. A considered approach to building a team that belongs, contributes and grows with you.</p>
-                        <div class="service-card-bottom"><span>People, with purpose.</span><a href="mailto:nishi.untawale@gmail.com?subject=Let%E2%80%99s%20talk%20recruitment" aria-label="Email us about recruitment"><span aria-hidden="true">↗</span></a></div>
+                        <div class="service-card-bottom"><span>People, with purpose.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20recruitment" aria-label="Email us about recruitment"><span aria-hidden="true">↗</span></a></div>
                     </article>
                     <article class="service-card" style="--order: 1" data-stack>
                         <div class="service-card-top"><span class="eyebrow">02 / A stronger foundation</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m24 5 16 7v12c0 10-16 19-16 19S8 34 8 24V12Z"/><path d="m16 23 6 6 11-12"/></svg></div>
-                        <h3>Human-centred<br><em>HR support.</em></h3>
+                        <h3>Human-centred<br>HR support.</h3>
                         <p>Practical HR guidance for growing organisations. Bring clarity to your workplace processes while keeping your people at the heart of every decision.</p>
-                        <div class="service-card-bottom"><span>Confidence, from the inside out.</span><a href="mailto:nishi.untawale@gmail.com?subject=Let%E2%80%99s%20talk%20HR%20support" aria-label="Email us about HR support"><span aria-hidden="true">↗</span></a></div>
+                        <div class="service-card-bottom"><span>Confidence, from the inside out.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20HR%20support" aria-label="Email us about HR support"><span aria-hidden="true">↗</span></a></div>
                     </article>
                     <article class="service-card" style="--order: 2" data-stack>
                         <div class="service-card-top"><span class="eyebrow">03 / Room to grow</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="3"/><rect x="28" y="28" width="14" height="14" rx="3"/><path d="M28 13h7v15M20 35h-7V20"/></svg></div>
-                        <h3>Better business<br><em>operations.</em></h3>
+                        <h3>Better business<br>operations.</h3>
                         <p>Creating organised systems that help businesses run smoothly. Turn everyday complexity into considered processes, so you can focus on what comes next.</p>
-                        <div class="service-card-bottom"><span>Less friction. More flow.</span><a href="mailto:nishi.untawale@gmail.com?subject=Let%E2%80%99s%20talk%20business%20operations" aria-label="Email us about business operations"><span aria-hidden="true">↗</span></a></div>
+                        <div class="service-card-bottom"><span>Less friction. More flow.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20business%20operations" aria-label="Email us about business operations"><span aria-hidden="true">↗</span></a></div>
                     </article>
                     <article class="service-card" style="--order: 3" data-stack>
                         <div class="service-card-top"><span class="eyebrow">04 / The bigger picture</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M24 42V23M24 30C9 30 7 18 7 9c12 0 17 6 17 14M24 24C24 12 32 6 42 6c0 12-5 18-18 18"/></svg></div>
-                        <h3>People-first<br><em>strategy.</em></h3>
+                        <h3>People-first<br>strategy.</h3>
                         <p>Building workplaces where people enjoy coming to work. Connect your business ambitions with a thoughtful approach to your team and its future.</p>
-                        <div class="service-card-bottom"><span>Grow together. Go further.</span><a href="mailto:nishi.untawale@gmail.com?subject=Let%E2%80%99s%20talk%20people%20strategy" aria-label="Email us about people strategy"><span aria-hidden="true">↗</span></a></div>
+                        <div class="service-card-bottom"><span>Grow together. Go further.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20people%20strategy" aria-label="Email us about people strategy"><span aria-hidden="true">↗</span></a></div>
                     </article>
                  </div>
                 </div>
@@ -143,7 +157,7 @@
           <div class="why-stage section-shell">
             <div class="why-intro" data-reveal>
                 <p class="eyebrow"><span class="section-number">03</span> Our approach</p>
-                <h2 id="why-title">A little more considered.<br><em>A lot more you.</em></h2>
+                <h2 id="why-title">A little more considered.<br>A lot more you.</h2>
                 <p>Practical support that grows with your business. Because the best way forward is one that feels right for you.</p>
             </div>
             <div class="why-canvas" tabindex="0" role="region" aria-label="Our approach gallery">
@@ -164,19 +178,19 @@
             <div class="section-shell">
                 <div class="contact-heading" data-reveal>
                     <p class="eyebrow"><span class="section-number">04</span> Your next chapter</p>
-                    <h2 id="contact-title">Let’s make room<br>for <em>what’s next.</em></h2>
+                    <h2 id="contact-title">Let’s make room<br>for what’s next.</h2>
                     <p>Building your HR function, hiring your next employee, or finding a better way to work? Let’s organise it, together.</p>
                 </div>
                 <div class="contact-details">
                     <div class="contact-item is-linked" data-reveal>
                         <span class="contact-card-label">01 / A conversation starts here</span><h3 class="contact-card-title">Write to us.</h3>
-                        <span class="contact-email">nishi.untawale@<wbr>gmail.com</span>
+                        <span class="contact-email">untawale.nishi@<wbr>gmail.com</span>
                         <span class="contact-actions">
-                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nishi.untawale@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
-                            <button class="copy-email" type="button" data-copy="nishi.untawale@gmail.com" hidden>Copy address</button>
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=untawale.nishi@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
+                            <button class="copy-email" type="button" data-copy="untawale.nishi@gmail.com" hidden>Copy address</button>
                             <span class="copy-status" role="status" aria-live="polite"></span>
                         </span>
-                        <a class="contact-card-bottom card-link" href="mailto:nishi.untawale@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
+                        <a class="contact-card-bottom card-link" href="mailto:untawale.nishi@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="contact-item" data-reveal>
                         <span class="contact-card-label">02 / Close, wherever you are</span><h3 class="contact-card-title">Here &amp; everywhere.</h3>
@@ -194,9 +208,9 @@
     </main>
     <footer class="footer">
         <div class="section-shell footer-main">
-            <a class="footer-brand" href="#home" aria-label="Back to home"><img src="images/footer-logo.png" width="900" height="600" loading="lazy" alt="The Organised Chaos Co."></a>
-            <p>Structure for your people.<br>Space for your <em>possibilities.</em></p>
-            <a class="footer-top" href="#home">Back to the beginning <span aria-hidden="true">↑</span></a>
+            <a class="footer-brand" href="#top" aria-label="Back to the top"><img src="images/footer-logo.png" width="900" height="600" loading="lazy" alt="The Organised Chaos Co."></a>
+            <p>Structure for your people.<br>Space for your possibilities.</p>
+            <a class="footer-top" href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
         </div>
         <div class="section-shell footer-bottom"><p>© 2026 The Organised Chaos Co.</p><p>Designed with a little chaos and a lot of organisation.</p></div>
     </footer>
