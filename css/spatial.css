@@ -209,8 +209,8 @@
 .num, .section-number, .scene-count, .orbit-tile > span, .why-number { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
 .num, .section-number { font-size: 1.3em; letter-spacing: .04em; line-height: 1; }
 .scene-count { font-size: 15px; letter-spacing: .03em; }
-.orbit-tile > span { font-size: 12px; letter-spacing: .04em; }
-@media (min-width: 900px) { .orbit-tile > span { font-size: 14px; } .scene-count { font-size: 16px; } }
+.orbit-tile > span { font-size: 11px; letter-spacing: .04em; }
+@media (min-width: 900px) { .orbit-tile > span { font-size: 12px; } .scene-count { font-size: 16px; } }
 
 /* The menu speaks in the logo's voice: Cormorant capitals with open tracking. */
 nav a, .menu-toggle { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-variant-numeric: lining-nums; }
