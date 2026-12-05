@@ -2,8 +2,9 @@
     'use strict';
     // What we do: the drawing is the stage. Each service has a line drawing and
     // three callouts, each tied to a part of it. Scrolling walks an unseen
-    // pointer from part to part: the drawing answers, the callout appears and an
-    // arrow is drawn to the part. Hovering or focusing a callout does the same.
+    // pointer from part to part: the drawing answers, that part's callout takes
+    // the place of the last one and an arrow is drawn to the part. Only one
+    // service and one callout are on screen at a time.
     // On wide screens the section pins and the four services share one stage;
     // elsewhere each service is its own block, driven by its place on screen.
     const section = document.querySelector('.studio');
@@ -14,6 +15,7 @@
     const pin = section.querySelector('.studio-pin');
     const copy = section.querySelector('.studio-copy');
     const count = section.querySelector('.studio-count');
+    const ticks = [...section.querySelectorAll('.studio-tick')];
     const wide = matchMedia('(min-width: 1000px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -34,7 +36,6 @@
         });
         return {
             element, index, notes, leads,
-            tab: element.querySelector('.studio-tab'),
             canvas: element.querySelector('.studio-canvas'),
             slot: element.querySelector('[data-hairline-slot]'),
             stop: -1, hover: -1, shown: null,
@@ -67,7 +68,6 @@
         const on = pinned ? item.index === active : true;
         const current = !on ? -1 : item.hover >= 0 ? item.hover : item.stop;
         item.notes.forEach((note, index) => {
-            note.element.classList.toggle('is-shown', on && (index <= item.stop || index === item.hover));
             note.element.classList.toggle('is-active', index === current);
             note.group.classList.toggle('is-active', index === current);
         });
@@ -116,10 +116,10 @@
                 active = index;
                 items.forEach(item => {
                     item.element.classList.toggle('is-active', item.index === active);
-                    item.tab.setAttribute('aria-expanded', String(item.index === active));
                     item.hover = -1;
                 });
                 if (count) count.textContent = `${String(active + 1).padStart(2, '0')} | ${String(items.length).padStart(2, '0')}`;
+                ticks.forEach((tick, index) => tick.classList.toggle('is-active', index === active));
             }
             items.forEach(item => { item.stop = item.index === active ? stopAt(position - active) : -1; apply(item); });
             return;
@@ -127,7 +127,7 @@
         // Not pinned: each drawing walks through its parts as it crosses the screen.
         items.forEach(item => {
             const rect = item.canvas.getBoundingClientRect();
-            const seen = rect.bottom > 0 && rect.top < innerHeight;
+            const seen = rect.bottom > innerHeight * .42 && rect.top < innerHeight;
             const amount = clamp((innerHeight * .86 - rect.top) / (innerHeight * .74));
             const stop = seen ? stopAt(amount) : -1;
             if (stop !== item.stop) item.hover = -1;
@@ -150,7 +150,7 @@
         if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * items.length * .9)}px`);
         else {
             active = -1;
-            items.forEach(item => { item.element.classList.add('is-active'); item.tab.setAttribute('aria-expanded', 'true'); });
+            items.forEach(item => item.element.classList.add('is-active'));
         }
         items.forEach(item => { item.shown = null; });
         update();
@@ -164,9 +164,9 @@
     }
 
     items.forEach(item => {
-        // A service's row jumps to that service; on the pinned stage that is a scroll position.
-        item.tab.addEventListener('click', () => {
-            if (!pinned) { item.canvas.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'instant' : 'smooth' }); return; }
+        // A tick jumps to its service: on the pinned stage that is a scroll position.
+        ticks[item.index]?.addEventListener('click', () => {
+            if (!pinned) return;
             const top = section.getBoundingClientRect().top + scrollY - header.offsetHeight;
             const travel = section.offsetHeight - pin.offsetHeight;
             scrollTo({ top: top + travel * (item.index + .3) / items.length, behavior: 'smooth' });
