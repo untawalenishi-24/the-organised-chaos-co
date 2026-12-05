@@ -182,20 +182,22 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -11p
 .journey-copy h2 { font-size: var(--fs-title); margin-top: 17px; }
 .journey-copy > p:last-child { max-width: 340px; margin: 20px auto 0; color: #d8c3a7; font-size: 13px; }
 .clarity-orbit { position: relative; isolation: isolate; container-type: inline-size; overflow: clip; overflow-clip-margin: 10px; width: min(100%,370px,42svh); aspect-ratio: 1 / 1; margin-inline: auto; }
-.orbit-ring { position: absolute; inset: 3%; border-radius: 50%; border: 1px solid #ffffff15; box-shadow: var(--soft-inset); transform: rotate(var(--orbit-turn,0deg)); }
-.orbit-ring::before { content: ""; position: absolute; inset: 12%; border: 1px dashed #c9a36b63; border-radius: 50%; }
+.orbit-ring { position: absolute; inset: 1%; border-radius: 50%; border: 1px solid #ffffff15; box-shadow: var(--soft-inset); transform: rotate(var(--orbit-turn,0deg)); }
 .orbit-ring::after { content: ""; position: absolute; top: 8%; left: 22%; width: 12px; height: 12px; border-radius: 50%; background: var(--canvas); box-shadow: 0 3px 6px -2px #0c06048d; }
-.orbit-core { position: absolute; top: 50%; left: 50%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: var(--canvas); box-shadow: 0 10px 22px -9px #0c06048d, inset 0 1px 0 #ffffff1f, inset 0 -3px 7px #0c0604a6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transform: translate(-50%,calc(-50% + var(--core-y,0px))) scale(var(--core-scale,1)); }
-.orbit-core em { font-family: var(--serif); font-size: clamp(30px,8vw,46px); line-height: 1; text-shadow: none; }
+.orbit-core { position: absolute; top: 50%; left: 50%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--canvas); box-shadow: 0 10px 22px -9px #0c06048d, inset 0 1px 0 #ffffff1f, inset 0 -3px 7px #0c0604a6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transform: translate(-50%,calc(-50% + var(--core-y,0px))) scale(var(--core-scale,1)); }
+.orbit-core em { font-family: var(--serif); font-size: 28px; font-size: 8cqw; line-height: 1; text-shadow: none; }
 .orbit-core > span { font-size: 6px; text-transform: uppercase; letter-spacing: .07em; }
-.orbit-tile { position: absolute; left: 50%; top: 50%; width: 27%; height: 17%; padding: 4px; z-index: 1; border: 1px solid #ffffff18; border-radius: 15px; background: var(--canvas); display: grid; place-items: center; gap: 2px; box-shadow: 0 8px 16px -6px #0c060469, inset 0 1px 0 #ffffff1f; transform: translate(-50%,-50%) translate(var(--tile-x,0px),var(--tile-y,0px)) rotate(var(--tile-turn,0deg)); }
+.orbit-tile { position: absolute; left: 50%; top: 50%; width: 22%; height: 13%; padding: 4px; z-index: 1; border: 1px solid #ffffff18; border-radius: 15px; background: var(--canvas); display: grid; place-items: center; gap: 2px; box-shadow: 0 8px 16px -6px #0c060469, inset 0 1px 0 #ffffff1f; transform: translate(-50%,-50%) translate(var(--tile-x,0px),var(--tile-y,0px)) rotate(var(--tile-turn,0deg)); }
 .orbit-tile span { font-size: 8px; color: #c2a98b; }
-.orbit-tile em { font-family: var(--serif); font-size: 15px; font-size: 4.4cqw; line-height: 1; white-space: nowrap; }
-/* Three recessed slots on the dashed circle; each tile settles into its own. */
-.orbit-slot { position: absolute; left: 50%; top: 50%; width: 27%; height: 17%; border-radius: 15px; border: 1px dashed #c9a36b4d; box-shadow: var(--soft-inset); transform: translate(-50%,-50%) translate(var(--tile-x),var(--tile-y)); }
-.orbit-tile[data-orbit="0"], .orbit-slot[data-slot="0"] { --tile-x: 0cqw; --tile-y: -37cqw; }
-.orbit-tile[data-orbit="1"], .orbit-slot[data-slot="1"] { --tile-x: 32cqw; --tile-y: 18.5cqw; }
-.orbit-tile[data-orbit="2"], .orbit-slot[data-slot="2"] { --tile-x: -32cqw; --tile-y: 18.5cqw; }
+.orbit-tile em { font-family: var(--serif); font-size: 15px; font-size: 4.2cqw; line-height: 1; white-space: nowrap; }
+/* Notches carved into the surface, a little larger than the tiles that slide into them. */
+.orbit-slot { position: absolute; left: 50%; top: 50%; width: calc(22% + 8px); height: calc(13% + 8px); border-radius: 17px; background: #22150f; box-shadow: inset 0 4px 9px #0c0604d9, inset 0 1px 2px #0c0604, inset 0 -1px 0 #ffffff12, 0 1px 0 #ffffff0a; transform: translate(-50%,-50%) translate(var(--tile-x),var(--tile-y)); }
+/* Arcs on the slot circle grow from each notch towards the next as the section scrolls,
+   always stopping short of the notches. */
+.orbit-track { position: absolute; inset: 18%; border-radius: 50%; border: 1px dashed #c9a36b66; pointer-events: none; -webkit-mask-image: conic-gradient(transparent 0deg 26deg, #000 26deg calc(26deg + 68deg * var(--journey-progress, 1)), transparent calc(26deg + 68deg * var(--journey-progress, 1)), transparent 94deg 146deg, #000 146deg calc(146deg + 68deg * var(--journey-progress, 1)), transparent calc(146deg + 68deg * var(--journey-progress, 1)), transparent 214deg 266deg, #000 266deg calc(266deg + 68deg * var(--journey-progress, 1)), transparent calc(266deg + 68deg * var(--journey-progress, 1)) 360deg); mask-image: conic-gradient(transparent 0deg 26deg, #000 26deg calc(26deg + 68deg * var(--journey-progress, 1)), transparent calc(26deg + 68deg * var(--journey-progress, 1)), transparent 94deg 146deg, #000 146deg calc(146deg + 68deg * var(--journey-progress, 1)), transparent calc(146deg + 68deg * var(--journey-progress, 1)), transparent 214deg 266deg, #000 266deg calc(266deg + 68deg * var(--journey-progress, 1)), transparent calc(266deg + 68deg * var(--journey-progress, 1)) 360deg); }
+.orbit-tile[data-orbit="0"], .orbit-slot[data-slot="0"] { --tile-x: 0cqw; --tile-y: -32cqw; }
+.orbit-tile[data-orbit="1"], .orbit-slot[data-slot="1"] { --tile-x: 27.71cqw; --tile-y: 16cqw; }
+.orbit-tile[data-orbit="2"], .orbit-slot[data-slot="2"] { --tile-x: -27.71cqw; --tile-y: 16cqw; }
 .journey-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .journey-scroll-cue { display: none; align-items: center; gap: 12px; color: #d8c3a7; font-size: 9px; }
 .journey-dial { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#c9a36b calc(var(--journey-progress,0) * 1turn), #4a3124 0); padding: 2px; }
@@ -217,7 +219,8 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -11p
     .journey-footer { grid-column: 1 / -1; margin-top: 5px; }
     .journey-scroll-cue { font-size: 11px; }
     .orbit-core > span { font-size: 8px; }
-    .orbit-tile, .orbit-slot { border-radius: 20px; }
+    .orbit-tile { border-radius: 18px; }
+    .orbit-slot { border-radius: 21px; }
 }
 @media (min-width: 600px) {
     .section-shell { width: min(100% - 72px,1240px); }
