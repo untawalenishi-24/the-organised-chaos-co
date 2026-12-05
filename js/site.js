@@ -342,8 +342,8 @@
                 set(scene.track, '--service-camera-x', `${(-camera).toFixed(2)}px`);
                 scene.items.forEach((card, index) => {
                     const relative = clamp((servicePositions[index].centre - camera - width / 2) / width, -1.5, 1.5);
-                    set(card, '--service-turn', `${(-relative * 7).toFixed(2)}deg`);
-                    set(card, '--service-lift', `${(Math.abs(relative) * 8).toFixed(2)}px`);
+                    set(card, '--service-turn', `${(-relative * 3).toFixed(2)}deg`);
+                    set(card, '--service-lift', `${(Math.abs(relative) * 6).toFixed(2)}px`);
                     set(card, '--service-depth', `${(Math.max(0, 1 - Math.abs(relative)) * 14).toFixed(2)}px`);
                 });
             }
