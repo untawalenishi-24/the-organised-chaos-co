@@ -72,7 +72,6 @@
     const heroVisual = $('.hero-visual');
     const heroSeal = $('.hero-seal');
     const heroCaption = $('.photo-note');
-    const ribbon = $('.word-ribbon');
     const contactDetails = $('.contact-details');
     const contactSection = $('#contact');
     const contacts = $$('.contact-item');
@@ -278,8 +277,6 @@
             const progress = clamp((viewport / 2 - rect.top - rect.height / 2) / viewport, -1, 1);
             return { offset: progress * Number(photo.dataset.parallax) * 1.6, progress };
         });
-        const ribbonRect = ribbon.getBoundingClientRect();
-        const ribbonProgress = clamp((viewport - ribbonRect.top) / (viewport + ribbonRect.height));
         const journeyRect = journey.getBoundingClientRect();
         const journeyProgress = document.body.classList.contains('journey-capable')
             ? clamp((headerHeight - journeyRect.top) / Math.max(journey.offsetHeight - journeyStage.offsetHeight, 1))
@@ -310,8 +307,6 @@
         set(heroVisual, '--hero-turn', `${(photoStates[0].progress * 3).toFixed(2)}deg`);
         set(heroSeal, '--seal-y', `${(photoStates[0].progress * -32).toFixed(2)}px`);
         set(heroCaption, '--caption-y', `${(photoStates[0].progress * 24).toFixed(2)}px`);
-        set(ribbon, '--ribbon-x', `${(-240 * ribbonProgress).toFixed(2)}px`);
-        set(ribbon, '--ribbon-echo-x', `${(-180 + 180 * ribbonProgress).toFixed(2)}px`);
         depthLayers.forEach(({ element }, index) => set(element, '--depth-y', `${depthOffsets[index].toFixed(2)}px`));
         contacts.forEach((card, index) => {
             set(card, '--contact-y', `${contactOffsets[index].toFixed(2)}px`);

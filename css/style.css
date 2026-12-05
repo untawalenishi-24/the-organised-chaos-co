@@ -85,8 +85,6 @@ nav a[aria-current="location"] { text-decoration: underline; text-underline-offs
 .about-content > p:not(.eyebrow) { max-width: 450px; margin-top: 20px; color: #d8c3a7; }
 .about-content > .lead { font-size: var(--fs-lead); color: var(--ink); font-weight: 500; }
 .about-content .text-link { margin-top: 21px; }
-.word-ribbon { overflow: hidden; border-block: 1px solid var(--line); padding-block: 22px; }
-.ribbon-track { width: max-content; display: flex; align-items: center; gap: 28px; font-family: var(--serif); font-size: clamp(36px,5vw,64px); line-height: 1.1; letter-spacing: -.03em; color: #c49f73; transform: translateX(var(--ribbon-x,-30px)); }
 /* Native sticky stack: normal scrolling, with no wheel interception. */
 .services { background: var(--canvas); border-top: 1px solid var(--line); }
 .services-layout { display: grid; gap: 38px; }
@@ -173,8 +171,6 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -11p
 .motion-enabled .contact-item.is-visible { transform: translate3d(0,var(--contact-y,0px),0) rotateX(var(--contact-tilt,0deg)); transition: opacity .7s, box-shadow .3s; }
 .contact-item:focus-visible { transform: none !important; }
 .contact-item .contact-card-bottom > span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 3px 6px #140907b3, inset 0 -2px 5px #b78e5f45; }
-.ribbon-echo { display: flex; gap: 35px; width: max-content; padding-top: 18px; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: #d8c3a7; transform: translateX(var(--ribbon-echo-x,-180px)); }
-.ribbon-echo span::after { content: " / "; padding-left: 35px; color: #c2a98b; }
 
 /* Native, scroll-driven choreography works with a finger or a wheel. */
 .clarity-journey { padding-block: 35px; }
@@ -219,7 +215,6 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -11p
     .orbit-core > span { font-size: 8px; }
     .orbit-tile { min-height: 95px; border-radius: 20px; }
     .orbit-tile em { font-size: 34px; }
-    .ribbon-echo { gap: 60px; font-size: 10px; }
 }
 @media (min-width: 600px) {
     .section-shell { width: min(100% - 72px,1240px); }
@@ -260,8 +255,6 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -11p
     .about-visual { width: 100%; margin-right: 24px; }
     .about-content > p:not(.eyebrow) { font-size: 13px; }
     .about-content > .lead { font-size: 16px; }
-    .word-ribbon { padding-block: 30px; }
-    .ribbon-track { gap: 55px; }
     .services-layout { grid-template-columns: .9fr 1.1fr; align-items: start; gap: 85px; }
     .services-heading { position: sticky; top: calc(var(--header-height) + 60px); }
     .service-heading-detail { display: flex; gap: 13px; align-items: center; margin-top: 65px; font-size: 9px; }
@@ -297,7 +290,6 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -11p
     *, *::before, *::after { transition: none !important; animation: none !important; }
     .motion-enabled [data-reveal] { opacity: 1; transform: none; }
     .hero-photo img, .about-photo img { transform: scale(1.1); }
-    .ribbon-track, .ribbon-echo, .hero-visual .hero-photo, .photo-note, .motion-enabled .contact-item.is-visible { transform: none; }
     .hero-seal { transform: rotate(-9deg); }
     .stack-capable .service-card { position: relative; top: auto; transform: none; }
     .journey-capable .clarity-journey { height: auto; }
