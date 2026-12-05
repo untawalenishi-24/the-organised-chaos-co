@@ -4,7 +4,7 @@
    cards that point at its parts. Scrolling walks through the parts.
    Spacing scale: 8 / 12 / 16 / 24 / 32 / 48 / 64
    ------------------------------------------------------------------ */
-.studio { padding-block: 64px; }
+.studio { padding-block: 64px; overflow-x: clip; }
 .studio-copy h2 { margin-top: 16px; }
 .studio-lead { max-width: 420px; margin-top: 16px; color: #d8c3a7; font-size: var(--fs-lead); line-height: 1.6; }
 .studio-list { margin: 32px 0 0; padding: 0; list-style: none; }
@@ -77,6 +77,10 @@
     .studio.is-pinned .studio-canvas { position: absolute; right: 0; top: 50%; width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - 40px) * 1.25); margin: 0; opacity: 0; visibility: hidden; transform: translate(20px, -50%); transition: opacity .45s ease, transform .7s cubic-bezier(.16,1,.3,1), visibility 0s .45s; }
     .studio.is-pinned .studio-figure { width: 116%; margin: -6.4% -8%; }
     .studio.is-pinned .studio-item.is-active .studio-canvas { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: .1s, .1s, 0s; }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+    .studio.is-pinned .studio-copy h2 { font-size: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
