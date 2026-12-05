@@ -92,7 +92,7 @@
 .approach-capable .why-grid { position: relative; display: block; height: 100%; padding: 0; transform-style: preserve-3d; }
 .approach-capable .why-grid .why-card { position: absolute; left: 50%; top: 50%; width: min(calc(100% - 28px),390px); min-height: var(--principle-height,350px); transform: translate(-50%,-50%) translate3d(var(--principle-x,0px),var(--principle-y,0px),var(--principle-z,0px)) rotateY(var(--principle-turn,0deg)); opacity: var(--principle-opacity,1); z-index: var(--principle-layer,1); transition: none; backface-visibility: hidden; }
 .approach-capable .why-card:not([data-front="true"]) h3, .approach-capable .why-card:not([data-front="true"]) p { opacity: 0; }
-.approach-capable .why-card:not([data-front="true"]) .why-number { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 32px; }
+.approach-capable .why-card:not([data-front="true"]) .why-number { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 18px; width: 64px; height: 64px; }
 
 @media (min-width: 900px) {
     .about-track { grid-template-columns: 1fr 1fr; gap: 95px; align-items: center; }
