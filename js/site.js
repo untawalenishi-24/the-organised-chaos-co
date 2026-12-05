@@ -158,10 +158,10 @@
         if (counter.textContent !== text) counter.textContent = text;
         scene.controls.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(scene.active === 0));
         scene.controls.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(scene.active === scene.items.length - 1));
-        // A card's icon draws in the first time the card is in focus on screen, then holds still.
+        // A card's drawing plays its one lap the first time the card is in focus on screen, then rests.
         if (scene === scenes.services) {
             const rect = scene.section.getBoundingClientRect();
-            if (rect.top < innerHeight * .75 && rect.bottom > innerHeight * .25) scene.items[scene.active].querySelector('.service-icon')?.classList.add('is-drawn');
+            if (rect.top < innerHeight * .75 && rect.bottom > innerHeight * .25) scene.items[scene.active].querySelector('[data-hairline]')?.dispatchEvent(new CustomEvent('hairline:play'));
         }
     }
 
@@ -370,7 +370,6 @@
     }
     reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
     // Service icons draw themselves in when their card becomes the focused one.
-    if (!reduced.matches) document.documentElement.classList.add('icons-animated');
     observeReveals();
     prepareTitles();
     observeTitles();

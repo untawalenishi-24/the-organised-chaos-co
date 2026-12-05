@@ -219,18 +219,22 @@ nav a { font-size: 18px; padding-block: 12px; }
 
 /* Animated line icons: each draws itself in once, when its card comes into
    focus, and then holds still. Reduced motion shows them drawn. */
-.icons-animated .service-icon > * { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.icons-animated .service-icon.is-drawn > * { animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) both; }
-.icons-animated .service-icon.is-drawn > :nth-child(2) { animation-delay: .25s; }
-.icons-animated .service-icon.is-drawn > :nth-child(3) { animation-delay: .5s; }
 @keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* What we do: the Sorter, a hairline letter tray in cream on the section's brown */
-.services-figure { --hairline-plate: #2b1b13; --hairline-hi: #f3e6d3; --hairline-edge: #d2bc9f; --hairline-mid: #94786a; --hairline-lo: #4f3b2e; --hairline-stroke: 1.1; width: min(340px, 86vw); margin: -30px -12px -52px auto; cursor: default; }
+/* What we do: each card carries its own hairline drawing, set into a recessed plate */
+.service-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "top" "title" "copy" "foot"; }
+.service-card-top { grid-area: top; }
+.service-card h3 { grid-area: title; }
+.service-card > p { grid-area: copy; }
+.service-card-bottom { grid-area: foot; }
+.service-art { grid-area: art; position: relative; height: 168px; margin-bottom: 18px; overflow: hidden; border-radius: 18px; background: #281911; box-shadow: inset 0 4px 10px #0c06047a, inset 0 -1px 0 #f3e6d30f; --hairline-plate: #281911; --hairline-hi: #f3e6d3; --hairline-edge: #d2bc9f; --hairline-mid: #94786a; --hairline-lo: #4f3b2e; --hairline-stroke: 1.05; }
+.service-art [data-hairline-slot] { position: absolute; left: 50%; top: 50%; width: 236px; transform: translate(-50%, -50%); }
 @media (min-width: 900px) and (max-width: 1179px) {
-    .gallery-ready .services-figure { display: none; }
+    .service-art { height: 150px; }
 }
 @media (min-width: 1180px) {
-    .gallery-ready .services-heading { grid-template-columns: auto minmax(0, 1fr) 220px; column-gap: 48px; }
-    .gallery-ready .services-figure { grid-column: 3; grid-row: 1 / span 3; align-self: center; width: 330px; margin: -72px -40px -84px -70px; }
+    .service-card { grid-template-columns: minmax(0, 1fr) clamp(140px, 15vw, 212px); column-gap: 22px; grid-template-areas: "top art" "title art" "copy copy" "foot foot"; }
+    .service-art { height: auto; aspect-ratio: 5 / 4; margin-bottom: 0; align-self: start; }
+    .service-art [data-hairline-slot] { width: 120%; }
+    .gallery-ready .service-card h3 { font-size: clamp(25px, 1.3vw + 13px, 34px); margin-top: 16px; }
 }
