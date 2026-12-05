@@ -110,7 +110,7 @@ nav a[aria-current="location"] { text-decoration: underline; text-underline-offs
 .why-intro > p:last-child { max-width: 450px; margin: 26px auto 0; color: #d8c3a7; }
 .why-grid { margin-top: 44px; display: grid; }
 .why-card { padding: 27px 0; border-top: 1px solid var(--line); }
-.why-number { font-family: "Inter", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .08em; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+.why-number { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-size: 20px; letter-spacing: .04em; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
 .why-card h3 { font-size: var(--fs-subtitle); line-height: 1.15; margin-top: 16px; letter-spacing: -.025em; }
 .why-card p { color: #d8c3a7; margin-top: 14px; max-width: 320px; font-size: 13px; }
 /* Original leather texture, padded edges, recessed seam and raised thread. */
@@ -168,7 +168,7 @@ a.contact-item:hover { transform: translateY(-4px); box-shadow: 9px 14px 25px #0
 .service-card-bottom a:active { box-shadow: inset 3px 3px 7px #0c0604a6, inset -3px -3px 7px #ffffff15; }
 .why-grid { gap: 24px; }
 .why-grid .why-card { padding: 28px; border: 1px solid #ffffff12; border-radius: 24px; background: var(--canvas); box-shadow: var(--soft-raised), inset 1px 1px 1px #ffffff1f; }
-.why-number { display: grid; place-items: center; width: 52px; height: 52px; padding-left: .08em; border-radius: 50%; border: 1px solid #c9a36b80; }
+.why-number { display: grid; place-items: center; width: 52px; height: 52px; padding-left: .04em; border-radius: 50%; border: 1px solid #c9a36b80; }
 .contact-details { position: relative; perspective: 1100px; }
 .motion-enabled .contact-item.is-visible { transform: translate3d(0,var(--contact-y,0px),0) rotateX(var(--contact-tilt,0deg)); transition: opacity .7s, box-shadow .3s; }
 .contact-item:focus-visible { transform: none !important; }
