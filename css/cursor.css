@@ -9,7 +9,7 @@
    only ever moves by transform, so nothing repaints. */
 .cursor-reveal { position: fixed; top: 0; left: 0; z-index: 15; width: 400px; height: 400px; overflow: hidden; pointer-events: none; opacity: 0; will-change: transform, opacity; contain: strict; -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); transition: opacity .25s ease; }
 .cursor-reveal-pattern { position: absolute; top: 0; left: 0; width: 860px; height: 860px; background: url("../images/leather-dots-soft.png") 0 0 / 430px; opacity: 0; will-change: transform; transition: opacity .35s ease; }
-.cursor-light { position: absolute; inset: 0; background: radial-gradient(circle closest-side, #f3dfc21a 0%, #f3dfc20d 45%, transparent 100%); transition: opacity .35s ease; }
+.cursor-light { position: absolute; inset: 80px; background: radial-gradient(circle closest-side, #f3dfc20f 0%, #f3dfc206 50%, transparent 100%); transition: opacity .35s ease; }
 .cursor-visible .cursor-reveal { opacity: 1; }
 .cursor-on-cover .cursor-reveal-pattern { opacity: .85; }
 .cursor-on-cover .cursor-light { opacity: 0; }
