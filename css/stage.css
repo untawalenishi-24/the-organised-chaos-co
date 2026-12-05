@@ -107,3 +107,28 @@
 @media (prefers-reduced-motion: reduce) {
     .contact-stage.is-staged .contact-item, .contact-leads g { transition: none !important; }
 }
+
+/* ------------------------------------------------------------------
+   Photographs in the later sections: one wide band between What we do
+   and Our approach, and one arched photo beside the Contact heading.
+   They wear the same frame as the hero and story photos.
+   ------------------------------------------------------------------ */
+.photo-band { margin: 0; padding-block: 24px 72px; background: var(--canvas); }
+.band-photo { aspect-ratio: 16 / 10; overflow: hidden; padding: 9px; border-radius: 24px; background: var(--canvas); box-shadow: var(--soft-raised), inset 0 1px 0 #ffffff1f; }
+.band-photo img, .contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y, 0px)) scale(var(--photo-scale, 1.14)); }
+.band-photo img { border-radius: 16px; }
+.contact-photo { width: min(68%, 280px); margin: 40px auto 0; aspect-ratio: 1 / 1.12; overflow: hidden; padding: 9px; border-radius: 48% 48% 8px 8px; background: #2b1b13; box-shadow: 0 14px 30px -12px #0c06048d, inset 0 1px 0 #ffffff1f; }
+.contact-photo img { border-radius: inherit; object-position: 50% 28%; }
+
+@media (min-width: 900px) {
+    .photo-band { padding-block: 32px 96px; }
+    .band-photo { aspect-ratio: 21 / 9; }
+    .contact-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); column-gap: 72px; align-items: center; }
+    .contact-intro .contact-heading { text-align: left; }
+    .contact-intro .contact-heading > p:last-child { margin-inline: 0; }
+    .contact-photo { width: 100%; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .band-photo img, .contact-photo img { transform: none; }
+}
