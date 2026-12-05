@@ -16,11 +16,18 @@
 
     header.classList.add('nav-enhanced');
 
-    // Hide the header wordmark while the large cover logo is on screen.
-    const coverMark = $('.cover-mark');
-    if (coverMark && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => header.classList.toggle('cover-mark-visible', entry.isIntersecting),
-            { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(coverMark);
+    // The header (wordmark, menu and navigation) stays out of the way until the
+    // logo cover has scrolled past; the cover then fills the whole first screen.
+    const cover = $('.brand-cover');
+    if (cover && 'IntersectionObserver' in window) {
+        document.body.classList.add('cover-intro');
+        header.style.transition = 'none';
+        header.classList.toggle('over-cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
+        requestAnimationFrame(() => requestAnimationFrame(() => { header.style.transition = ''; }));
+        new IntersectionObserver(([entry]) => {
+            header.classList.toggle('over-cover', entry.isIntersecting);
+            if (entry.isIntersecting) closeMenu();
+        }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(cover);
     }
 
     // Copy the email address for visitors without a mail app set up.

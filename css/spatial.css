@@ -144,9 +144,11 @@
     .cover-inner { animation: cover-recede linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
     @keyframes cover-recede { to { opacity: .2; transform: translateY(-8%) scale(.92); } }
 }
-/* The header wordmark steps aside while the cover logo is in view. */
-.site-header .brand { transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1), visibility 0s; }
-.site-header.cover-mark-visible .brand { opacity: 0; transform: translateY(6px); visibility: hidden; transition: opacity .35s, transform .35s, visibility 0s .35s; }
+/* The header steps aside over the cover and slides in once the cover has passed. */
+.cover-intro .brand-cover { margin-top: calc(-1 * var(--header-height)); min-height: 100svh; }
+.cover-intro .cover-mark { width: min(84vw,660px,(100svh - 260px) * 1.27); }
+.site-header { transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .4s, visibility 0s; }
+.site-header.over-cover { transform: translateY(-100%); opacity: 0; visibility: hidden; transition: transform .35s ease-in, opacity .25s, visibility 0s .35s; }
 @media (min-width: 600px) {
     .cover-actions { flex-direction: row; gap: 28px; }
 }
@@ -190,3 +192,16 @@
 .scene-count { font-size: 15px; letter-spacing: .03em; }
 .orbit-tile > span { font-size: 12px; letter-spacing: .04em; }
 @media (min-width: 900px) { .orbit-tile > span { font-size: 14px; } .scene-count { font-size: 16px; } }
+
+/* The menu speaks in the logo's voice: Cormorant capitals with open tracking. */
+nav a, .menu-toggle { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-variant-numeric: lining-nums; }
+.menu-toggle { font-size: 16px; }
+nav a { font-size: 22px; padding-block: 12px; }
+.nav-contact span { font-family: "Inter", sans-serif; letter-spacing: 0; }
+@media (min-width: 900px) {
+    nav a { font-size: 16px; padding-block: 6px; }
+    .nav-contact { padding: 9px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-header, .site-header.over-cover { transition: none; }
+}
