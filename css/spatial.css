@@ -1,5 +1,5 @@
 /* The leather pattern stays visible; a soft, uneven shade sits only where text does. */
-.contact-item { min-height: 330px; padding: 38px 34px 30px; background: linear-gradient(#1a0f0a61,#1a0f0a61), radial-gradient(120% 70% at 0% 0%,#1b0f0899,#1b0f0800 70%), url("../images/leather-soft.jpg") center / 430px, #2b1b13; }
+.contact-item { min-height: 330px; padding: 38px 34px 30px; background: url("../images/leather-dots.png") center / 430px, #2f2119; }
 .contact-item::before { inset: 10px; border: 1px solid #1f100dba; border-radius: 10px; background: none; box-shadow: 0 1px 1px #f1d6b643, inset 0 1px 3px #160a0780; }
 .contact-item > * { text-shadow: 0 1px 2px #0d0604e6, 0 0 14px #1b0f08b3; }
 .contact-card-label { color: #f5e6cd; font-size: 11px; font-weight: 500; line-height: 1.6; letter-spacing: .055em; }
