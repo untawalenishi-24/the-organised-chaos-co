@@ -16,7 +16,7 @@ The neumorphic surfaces use raised edges, recessed controls and embossed details
 
 Sticky scenes are enabled only after measuring the viewport and actual reading content. Short windows and larger text receive swipeable galleries with arrow controls when a scene cannot fit comfortably. Reduced motion removes the camera choreography and sticky sections; the galleries remain directly navigable. Without JavaScript, content returns to normal document flow. The contact cards use larger cream text on a quiet, dark inset inside the original stitched leather frame, and flatten before reading.
 
-Contact links open an email composer addressed to `controlroom@theorganisedchaosco.com`. The discovery call link requests a call by email; it does not reserve a calendar slot.
+Email links open a composer addressed to `controlroom@theorganisedchaosco.com`; the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. Discovery calls are booked at `https://cal.com/theorganisedchaosco`.
 
 ## Hosting and domain
 
@@ -28,7 +28,7 @@ If GitHub Pages is the configured host, these files can be published directly fr
 
 ## Visual assets and fonts
 
-All original photographs, background textures and both logo files are preserved byte for byte. The existing Cormorant Garamond and Inter font families are self-hosted as variable WOFF2 files, with Latin character subsets for this English-language site.
+The hero and story photographs are original images generated for this site. The header logo is a transparent PNG so it matches the header on every screen. The existing Cormorant Garamond and Inter font families are self-hosted as variable WOFF2 files, with Latin character subsets for this English-language site.
 
 Font sources: [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) and [Inter](https://github.com/google/fonts/tree/main/ofl/inter). Their SIL Open Font License notices are included in `fonts/`.
 
