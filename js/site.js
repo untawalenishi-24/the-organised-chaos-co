@@ -249,7 +249,7 @@
     });
 
     // Each tile's slot on the dashed circle, as a fraction of the scene's width.
-    const orbitSlots = [[0, -.37], [.32, .185], [-.32, .185]];
+    const orbitSlots = [[0, -0.32], [0.2771, 0.16], [-0.2771, 0.16]];
     function positionOrbit(progress, size) {
         const eased = smooth(progress);
         const scattered = [[-.28, -.25, -18], [.29, -.08, 16], [-.15, .30, -12]];
