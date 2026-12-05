@@ -140,6 +140,12 @@
     .photo-caption { left: -26px; bottom: 38px; padding: 18px 22px; }
 }
 
+/* Narrower desktops: the heading stays on two lines beside the photo, so the process map can still hold the screen. */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .process-head .process-intro h2 { font-size: 40px; }
+    .process-head { column-gap: 56px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .process-photo img, .contact-photo img, .process-note, .photo-caption { transform: none; }
 }
