@@ -10,8 +10,10 @@
     <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/spatial.css">
+    <link rel="stylesheet" href="css/scenes.css">
     <link rel="stylesheet" href="css/cursor.css">
     <script src="js/site.js" defer></script>
+    <script src="js/scenes.js" defer></script>
     <script src="js/cursor.js" defer></script>
 </head>
 <body>
@@ -111,69 +113,87 @@
                 </div>
             </div>
         </section>
-        <section id="services" class="services section-space" aria-labelledby="services-title">
-            <div class="section-shell services-layout">
-                <div class="services-heading">
+        <section id="services" class="services scene folio" aria-labelledby="services-title">
+            <div class="scene-stage section-shell">
+                <div class="scene-copy">
                     <p class="eyebrow"><span class="section-number">02</span> What we do</p>
                     <h2 id="services-title" data-title-motion>Consider it organised.</h2>
-                    <p>Thoughtful support for your people, processes and next chapter.</p>
-                    <a class="text-link" href="#contact">Find the right support <span aria-hidden="true">↗</span></a>
-                    <div class="service-heading-detail" aria-hidden="true"><span></span> Thoughtful support. Tangible progress.</div>
+                    <div class="scene-reel">
+                        <article class="reel-item" data-index="0">
+                            <p class="reel-kicker"><span class="num">01</span> | The right people</p>
+                            <h3>Thoughtful recruitment.</h3>
+                            <p class="reel-text">Finding exceptional people who fit your business. A considered approach to building a team that belongs, contributes and grows with you.</p>
+                            <p class="reel-tagline">People, with purpose.</p>
+                            <a class="text-link" href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20recruitment">Talk to us about recruitment <span aria-hidden="true">↗</span></a>
+                        </article>
+                        <article class="reel-item" data-index="1">
+                            <p class="reel-kicker"><span class="num">02</span> | A stronger foundation</p>
+                            <h3>Human-centred HR support.</h3>
+                            <p class="reel-text">Practical HR guidance for growing organisations. Bring clarity to your workplace processes while keeping your people at the heart of every decision.</p>
+                            <p class="reel-tagline">Confidence, from the inside out.</p>
+                            <a class="text-link" href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20HR%20support">Talk to us about HR support <span aria-hidden="true">↗</span></a>
+                        </article>
+                        <article class="reel-item" data-index="2">
+                            <p class="reel-kicker"><span class="num">03</span> | Room to grow</p>
+                            <h3>Better business operations.</h3>
+                            <p class="reel-text">Creating organised systems that help businesses run smoothly. Turn everyday complexity into considered processes, so you can focus on what comes next.</p>
+                            <p class="reel-tagline">Less friction. More flow.</p>
+                            <a class="text-link" href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20business%20operations">Talk to us about business operations <span aria-hidden="true">↗</span></a>
+                        </article>
+                        <article class="reel-item" data-index="3">
+                            <p class="reel-kicker"><span class="num">04</span> | The bigger picture</p>
+                            <h3>People-first strategy.</h3>
+                            <p class="reel-text">Building workplaces where people enjoy coming to work. Connect your business ambitions with a thoughtful approach to your team and its future.</p>
+                            <p class="reel-tagline">Grow together. Go further.</p>
+                            <a class="text-link" href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20people%20strategy">Talk to us about people strategy <span aria-hidden="true">↗</span></a>
+                        </article>
+                    </div>
+                    <ol class="scene-rail" role="list"><li><button type="button" class="scene-step" data-step="0" aria-label="Show service 1"><span class="num">01</span></button></li><li><button type="button" class="scene-step" data-step="1" aria-label="Show service 2"><span class="num">02</span></button></li><li><button type="button" class="scene-step" data-step="2" aria-label="Show service 3"><span class="num">03</span></button></li><li><button type="button" class="scene-step" data-step="3" aria-label="Show service 4"><span class="num">04</span></button></li></ol>
                 </div>
-                <div class="service-window" tabindex="0" role="region" aria-label="Services gallery">
-                 <div class="service-stack">
-                    <article class="service-card" style="--order: 0" data-stack>
-                        <div class="service-card-top"><span class="eyebrow"><span class="num">01</span> | The right people</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="24" cy="16" r="7"/><path d="M10 40v-4a14 14 0 0 1 28 0v4"/></svg></div>
-                        <h3>Thoughtful<br>recruitment.</h3>
-                        <p>Finding exceptional people who fit your business. A considered approach to building a team that belongs, contributes and grows with you.</p>
-                        <div class="service-card-bottom"><span>People, with purpose.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20recruitment" aria-label="Email us about recruitment"><span aria-hidden="true">↗</span></a></div>
-                    </article>
-                    <article class="service-card" style="--order: 1" data-stack>
-                        <div class="service-card-top"><span class="eyebrow"><span class="num">02</span> | A stronger foundation</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m24 5 16 7v12c0 10-16 19-16 19S8 34 8 24V12Z"/><path d="m16 23 6 6 11-12"/></svg></div>
-                        <h3>Human-centred<br>HR support.</h3>
-                        <p>Practical HR guidance for growing organisations. Bring clarity to your workplace processes while keeping your people at the heart of every decision.</p>
-                        <div class="service-card-bottom"><span>Confidence, from the inside out.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20HR%20support" aria-label="Email us about HR support"><span aria-hidden="true">↗</span></a></div>
-                    </article>
-                    <article class="service-card" style="--order: 2" data-stack>
-                        <div class="service-card-top"><span class="eyebrow"><span class="num">03</span> | Room to grow</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="3"/><rect x="28" y="28" width="14" height="14" rx="3"/><path d="M28 13h7v15M20 35h-7V20"/></svg></div>
-                        <h3>Better business<br>operations.</h3>
-                        <p>Creating organised systems that help businesses run smoothly. Turn everyday complexity into considered processes, so you can focus on what comes next.</p>
-                        <div class="service-card-bottom"><span>Less friction. More flow.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20business%20operations" aria-label="Email us about business operations"><span aria-hidden="true">↗</span></a></div>
-                    </article>
-                    <article class="service-card" style="--order: 3" data-stack>
-                        <div class="service-card-top"><span class="eyebrow"><span class="num">04</span> | The bigger picture</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M24 42V23M24 30C9 30 7 18 7 9c12 0 17 6 17 14M24 24C24 12 32 6 42 6c0 12-5 18-18 18"/></svg></div>
-                        <h3>People-first<br>strategy.</h3>
-                        <p>Building workplaces where people enjoy coming to work. Connect your business ambitions with a thoughtful approach to your team and its future.</p>
-                        <div class="service-card-bottom"><span>Grow together. Go further.</span><a href="mailto:untawale.nishi@gmail.com?subject=Let%E2%80%99s%20talk%20people%20strategy" aria-label="Email us about people strategy"><span aria-hidden="true">↗</span></a></div>
-                    </article>
-                 </div>
-                </div>
-                <div class="spatial-controls service-controls" hidden>
-                    <p class="scene-hint">Scroll to explore</p>
-                    <div class="scene-buttons"><button class="scene-button" type="button" data-scene="services" data-step="-1" aria-label="Previous service">←</button><span class="scene-count" aria-live="polite">01 | 04</span><button class="scene-button" type="button" data-scene="services" data-step="1" aria-label="Next service">→</button></div>
+                <div class="scene-visual folio-visual">
+                    <div class="folio-frame"><figure class="folio-shot" data-index="0"><img src="images/service-recruitment.jpg" width="1120" height="1400" loading="lazy" alt="Two cream leather portfolios with a fountain pen, a brass card holder and pearls by candlelight"></figure><figure class="folio-shot" data-index="1"><img src="images/service-hr.jpg" width="1120" height="1400" loading="lazy" alt="An open cream planner beside a cup of coffee and reading glasses in soft morning light"></figure><figure class="folio-shot" data-index="2"><img src="images/service-operations.jpg" width="1120" height="1400" loading="lazy" alt="Kraft folders tied with a cream ribbon beside a brass clock and a dish of paper clips on a tidy desk"></figure><figure class="folio-shot" data-index="3"><img src="images/service-strategy.jpg" width="1120" height="1400" loading="lazy" alt="A small olive tree beside a brass compass and a leather notebook in warm afternoon light"></figure></div>
+                    <div class="scene-badge" aria-hidden="true"><svg class="scene-icon" data-index="0" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="24" cy="16" r="7"/><path pathLength="1" d="M10 40v-4a14 14 0 0 1 28 0v4"/></svg><svg class="scene-icon" data-index="1" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m24 5 16 7v12c0 10-16 19-16 19S8 34 8 24V12Z"/><path pathLength="1" d="m16 23 6 6 11-12"/></svg><svg class="scene-icon" data-index="2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="6" y="6" width="14" height="14" rx="3"/><rect pathLength="1" x="28" y="28" width="14" height="14" rx="3"/><path pathLength="1" d="M28 13h7v15M20 35h-7V20"/></svg><svg class="scene-icon" data-index="3" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M24 42V23M24 30C9 30 7 18 7 9c12 0 17 6 17 14M24 24C24 12 32 6 42 6c0 12-5 18-18 18"/></svg></div>
                 </div>
             </div>
         </section>
-        <section id="why-us" class="why-us section-space" aria-labelledby="why-title">
-          <div class="why-stage section-shell">
-            <div class="why-intro" data-reveal>
-                <p class="eyebrow"><span class="section-number">03</span> Our approach</p>
-                <h2 id="why-title" data-title-motion>A little more considered.<br>A lot more you.</h2>
-                <p>Practical support that grows with your business. Because the best way forward is one that feels right for you.</p>
+        <section id="why-us" class="why-us scene dial-scene" aria-labelledby="why-title">
+            <div class="scene-stage section-shell">
+                <div class="scene-copy">
+                    <p class="eyebrow"><span class="section-number">03</span> Our approach</p>
+                    <h2 id="why-title" data-title-motion>A little more considered.<br>A lot more you.</h2>
+                    <div class="scene-reel">
+                        <article class="reel-item" data-index="0">
+                            <p class="reel-kicker"><span class="num">01</span> | Principle</p>
+                            <h3>People first.</h3>
+                            <p class="reel-text">Every recommendation supports both your business goals and the people who make them possible.</p>
+                        </article>
+                        <article class="reel-item" data-index="1">
+                            <p class="reel-kicker"><span class="num">02</span> | Principle</p>
+                            <h3>Always tailored.</h3>
+                            <p class="reel-text">No generic advice. Thoughtful solutions built around your business, your team and your next chapter.</p>
+                        </article>
+                        <article class="reel-item" data-index="2">
+                            <p class="reel-kicker"><span class="num">03</span> | Principle</p>
+                            <h3>Experience that counts.</h3>
+                            <p class="reel-text">Professional HR, recruitment and operational expertise, brought together with a practical approach.</p>
+                        </article>
+                        <article class="reel-item" data-index="3">
+                            <p class="reel-kicker"><span class="num">04</span> | Principle</p>
+                            <h3>Clarity that lasts.</h3>
+                            <p class="reel-text">Organised processes that save time, create space and make everyday work feel a little less chaotic.</p>
+                        </article>
+                    </div>
+                    <ol class="scene-rail" role="list"><li><button type="button" class="scene-step" data-step="0" aria-label="Show principle 1"><span class="num">01</span></button></li><li><button type="button" class="scene-step" data-step="1" aria-label="Show principle 2"><span class="num">02</span></button></li><li><button type="button" class="scene-step" data-step="2" aria-label="Show principle 3"><span class="num">03</span></button></li><li><button type="button" class="scene-step" data-step="3" aria-label="Show principle 4"><span class="num">04</span></button></li></ol>
+                </div>
+                <div class="scene-visual dial-visual">
+                    <div class="dial">
+                        <div class="dial-ring" aria-hidden="true"></div>
+                        <div class="dial-pointer" aria-hidden="true"></div>
+                        <div class="dial-photo"><img src="images/approach-people.jpg" width="1200" height="1200" loading="lazy" alt="Two cups of coffee side by side on a linen napkin" data-index="0"><img src="images/approach-tailored.jpg" width="1200" height="1200" loading="lazy" alt="A tailor's measuring tape, brass scissors and fabric swatches" data-index="1"><img src="images/approach-experience.jpg" width="1200" height="1200" loading="lazy" alt="Leather-bound books with a magnifying glass and a pocket watch" data-index="2"><img src="images/approach-clarity.jpg" width="1200" height="1200" loading="lazy" alt="A crystal paperweight catching warm light beside a candle" data-index="3"></div>
+                        <div class="dial-wheel" aria-hidden="true"><div class="dial-medallion" data-index="0" style="--slot: 0"><svg class="scene-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="18" cy="17" r="5"/><circle pathLength="1" cx="31" cy="15" r="6"/><path pathLength="1" d="M8 39c0-6.6 4.5-11 10-11s10 4.4 10 11"/><path pathLength="1" d="M25 26.5c1.7-1.6 3.8-2.5 6-2.5 6 0 10 4.6 10 11"/></svg><span class="num">01</span></div><div class="dial-medallion" data-index="1" style="--slot: 1"><svg class="scene-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="12" cy="16" r="5"/><circle pathLength="1" cx="12" cy="32" r="5"/><path pathLength="1" d="M16.3 18.6 40 34M16.3 29.4 40 14"/></svg><span class="num">02</span></div><div class="dial-medallion" data-index="2" style="--slot: 2"><svg class="scene-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="17"/><path pathLength="1" d="M24 11.5 28 24l-4 12.5L20 24Z"/><path pathLength="1" d="M24 7v2.5M24 38.5V41M7 24h2.5M38.5 24H41"/></svg><span class="num">03</span></div><div class="dial-medallion" data-index="3" style="--slot: 3"><svg class="scene-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 18 17 9h14l7 9-14 22Z"/><path pathLength="1" d="M10 18h28M19 9l5 9 5-9M24 18v22"/></svg><span class="num">04</span></div></div>
+                    </div>
+                </div>
             </div>
-            <div class="why-canvas" tabindex="0" role="region" aria-label="Our approach gallery">
-             <div class="why-grid">
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">01</span><h3>People first.</h3><p>Every recommendation supports both your business goals and the people who make them possible.</p></article>
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">02</span><h3>Always tailored.</h3><p>No generic advice. Thoughtful solutions built around your business, your team and your next chapter.</p></article>
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">03</span><h3>Experience that counts.</h3><p>Professional HR, recruitment and operational expertise, brought together with a practical approach.</p></article>
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">04</span><h3>Clarity that lasts.</h3><p>Organised processes that save time, create space and make everyday work feel a little less chaotic.</p></article>
-             </div>
-            </div>
-            <div class="spatial-controls approach-controls" hidden>
-                <p class="scene-hint">Four principles. One considered approach.</p>
-                <div class="scene-buttons"><button class="scene-button" type="button" data-scene="approach" data-step="-1" aria-label="Previous principle">←</button><span class="scene-count" aria-live="polite">01 | 04</span><button class="scene-button" type="button" data-scene="approach" data-step="1" aria-label="Next principle">→</button></div>
-            </div>
-          </div>
         </section>
         <section id="contact" class="contact section-space" aria-labelledby="contact-title">
             <div class="section-shell">
@@ -184,7 +204,7 @@
                 </div>
                 <div class="contact-details">
                     <div class="contact-item is-linked" data-reveal>
-                        <span class="contact-card-label"><span class="num">01</span> | A conversation starts here</span><h3 class="contact-card-title">Write to us.</h3>
+                        <span class="contact-card-head"><svg class="contact-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="6" y="12" width="36" height="24" rx="3"/><path pathLength="1" d="m7 14 17 12 17-12"/></svg><span class="contact-card-label"><span class="num">01</span> | A conversation starts here</span></span><h3 class="contact-card-title">Write to us.</h3>
                         <span class="contact-email">untawale.nishi@<wbr>gmail.com</span>
                         <span class="contact-actions">
                             <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=untawale.nishi@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
@@ -194,11 +214,11 @@
                         <a class="contact-card-bottom card-link" href="mailto:untawale.nishi@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="contact-item" data-reveal>
-                        <span class="contact-card-label"><span class="num">02</span> | Close, wherever you are</span><h3 class="contact-card-title">Here &amp; everywhere.</h3>
+                        <span class="contact-card-head"><svg class="contact-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="17"/><ellipse pathLength="1" cx="24" cy="24" rx="7" ry="17"/><path pathLength="1" d="M7 24h34M10 15h28M10 33h28"/></svg><span class="contact-card-label"><span class="num">02</span> | Close, wherever you are</span></span><h3 class="contact-card-title">Here &amp; everywhere.</h3>
                         <p>Serving clients across India,<br>with online consultancy worldwide.</p><span class="contact-card-bottom">Based in India. Connected worldwide.</span>
                     </div>
                     <div class="contact-item is-linked" data-reveal>
-                        <span class="contact-card-label"><span class="num">03</span> | A little clarity awaits</span><h3 class="contact-card-title">Let’s talk it through.</h3>
+                        <span class="contact-card-head"><svg class="contact-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="8" y="11" width="32" height="29" rx="4"/><path pathLength="1" d="M8 19h32M16 7v8M32 7v8"/><path pathLength="1" d="m18 30 4 4 8-8"/></svg><span class="contact-card-label"><span class="num">03</span> | A little clarity awaits</span></span><h3 class="contact-card-title">Let’s talk it through.</h3>
                         <span>Pick a time that suits you.<br>We’ll explore what comes next.</span>
                         <a class="contact-card-bottom card-link" href="https://cal.com/theorganisedchaosco" target="_blank" rel="noopener">Book a discovery call <span aria-hidden="true">↗</span></a>
                     </div>
