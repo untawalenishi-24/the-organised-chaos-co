@@ -224,3 +224,11 @@ nav a { font-size: 18px; padding-block: 12px; }
 @media (prefers-reduced-motion: reduce) {
     .site-header, .site-header.over-cover { transition: none; }
 }
+
+/* Desktop story: as it scrolls into view, the photograph's frame opens from a slight
+   inset while the picture settles from a gentle zoom, and the caption card rises in. */
+@media (min-width: 900px) {
+    .about-visual .about-photo { clip-path: inset(calc((1 - var(--story-reveal, 1)) * 9%) round 24px); }
+    .about-visual .about-photo img { scale: calc(1.1 - var(--story-reveal, 1) * .1); }
+    .about-visual .about-note { opacity: calc(.1 + var(--story-reveal, 1) * .9); translate: 0 calc((1 - var(--story-reveal, 1)) * 32px); }
+}
