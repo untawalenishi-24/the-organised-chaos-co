@@ -1,0 +1,13 @@
+/* A slim cream arrow with a fine dark outline; it turns gold over anything clickable. */
+@media (hover: hover) and (pointer: fine) {
+    html, html * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5 18.5 11l-6 1.6-3.4 5.4z' fill='%23f3e6d3' stroke='%232b1b13' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto !important; }
+    html :is(a, button, [role="button"], label, summary), html :is(a, button, [role="button"], label, summary) * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5 18.5 11l-6 1.6-3.4 5.4z' fill='%23c9a36b' stroke='%232b1b13' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, pointer !important; }
+}
+
+/* A soft circle of the diamond-dot pattern follows the cursor across the dark
+   surfaces, on the same grid as the cover's blurred dots. The circle and the
+   pattern inside it only ever move by transform, so nothing repaints. */
+.cursor-reveal { position: fixed; top: 0; left: 0; z-index: 15; width: 400px; height: 400px; overflow: hidden; pointer-events: none; opacity: 0; will-change: transform, opacity; contain: strict; -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); transition: opacity .25s ease; }
+.cursor-reveal-pattern { position: absolute; top: 0; left: 0; width: 860px; height: 860px; background: url("../images/leather-dots-soft.png") 0 0 / 430px; will-change: transform; }
+.cursor-visible .cursor-reveal { opacity: .85; }
+.cursor-visible.cursor-over-writing .cursor-reveal { opacity: 0; }
