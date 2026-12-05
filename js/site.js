@@ -381,6 +381,16 @@
         [journeyStage, $('.services-heading'), $('.why-intro'), ...scenes.story.items, ...scenes.services.items, ...scenes.approach.items].forEach(element => observer.observe(element));
     }
     reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
+    // Line icons draw themselves in once their card is mostly in view.
+    if (!reduced.matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('icons-animated');
+        const iconObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-drawn');
+            iconObserver.unobserve(entry.target);
+        }), { threshold: .6 });
+        $$('.service-icon').forEach(icon => iconObserver.observe(icon));
+    }
     observeReveals();
     prepareTitles();
     observeTitles();
