@@ -171,7 +171,7 @@
         scenes.approach.controls.hidden = false;
         // Measure actual reading content before reserving a sticky camera path.
         const storyHeight = Math.max(...scenes.story.items.map(item => item.offsetHeight)) + 44 + 18 + 56;
-        const storyFits = motion && storyHeight <= available + 2;
+        const storyFits = motion && !wide.matches && storyHeight <= available + 2;
         document.body.classList.toggle('story-capable', storyFits);
         scenes.story.controls.hidden = !(storyFits || document.body.classList.contains('story-ready'));
         const serviceStyle = getComputedStyle(scenes.services.stage);
@@ -318,6 +318,10 @@
         set(heroSeal, '--seal-y', `${(photoStates[0].progress * -32).toFixed(2)}px`);
         set(heroCaption, '--caption-y', `${(photoStates[0].progress * 24).toFixed(2)}px`);
         depthLayers.forEach(({ element }, index) => set(element, '--depth-y', `${depthOffsets[index].toFixed(2)}px`));
+        if (wide.matches) {
+            const storyRect = scenes.story.items[0].getBoundingClientRect();
+            set(scenes.story.section, '--story-reveal', smooth(clamp((viewport - storyRect.top) / (viewport * .75))).toFixed(3));
+        }
         contacts.forEach((card, index) => {
             set(card, '--contact-y', `${contactOffsets[index].toFixed(2)}px`);
             set(card, '--contact-x', `${((index - 1) * 24 * contactFan).toFixed(2)}px`);
