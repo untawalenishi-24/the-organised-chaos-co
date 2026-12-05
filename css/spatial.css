@@ -26,7 +26,7 @@
 .motion-enabled .contact-item.is-visible { transform: translate3d(var(--contact-x,0px),var(--contact-y,0px),0) rotateY(var(--contact-fan,0deg)); }
 .motion-enabled main { position: relative; z-index: 1; background: var(--canvas); }
 .motion-enabled .footer { position: sticky; bottom: 0; z-index: 0; }
-.service-card > p, .why-card p { font-size: 16px; line-height: 1.65; color: #dcc8ad; }
+.service-card > p { font-size: 16px; line-height: 1.65; color: #dcc8ad; }
 .service-card-bottom > span { font-size: 12px; }
 
 /* Controls provide a direct route through every scene, including by keyboard. */
@@ -77,23 +77,6 @@
 .gallery-capable .service-card { transform: translate3d(0,var(--service-lift,0px),var(--service-depth,0px)) rotateY(var(--service-turn,0deg)); backface-visibility: hidden; }
 .gallery-capable .service-card:focus-within { transform: none; z-index: 2; }
 
-/* Approach: four planes turn around a shallow, sculpted stage. */
-.approach-ready .why-stage { display: flex; flex-direction: column; gap: 18px; padding-block: 16px; }
-.approach-ready .why-stage .why-intro { opacity: 1; transform: none; }
-.approach-ready .why-intro h2 { font-size: var(--fs-title); margin-top: 12px; }
-.approach-ready .why-intro > p:last-child { margin-top: 16px; font-size: 14px; line-height: 1.6; }
-.approach-ready .why-canvas { width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-block: 12px; scrollbar-width: thin; scrollbar-color: #c9a36b #4a3124; }
-.approach-ready .why-grid { display: flex; align-items: stretch; gap: 22px; margin: 0; padding-inline: 8px; }
-.approach-ready .why-grid .why-card { flex: 0 0 min(calc(100% - 28px),390px); min-width: 0; padding: 27px; scroll-snap-align: center; transform: none; opacity: 1; }
-.approach-ready .why-card h3 { font-size: var(--fs-subtitle); }
-.approach-ready .why-card p { font-size: 16px; }
-.approach-capable .why-us { height: 260svh; padding-block: 0; }
-.approach-capable .why-stage { position: sticky; top: var(--header-height); min-height: calc(100svh - var(--header-height)); justify-content: center; }
-.approach-capable .why-canvas { position: relative; height: calc(var(--principle-height,350px) + 40px); padding: 0; overflow: clip; perspective: 1300px; }
-.approach-capable .why-grid { position: relative; display: block; height: 100%; padding: 0; transform-style: preserve-3d; }
-.approach-capable .why-grid .why-card { position: absolute; left: 50%; top: 50%; width: min(calc(100% - 28px),390px); min-height: var(--principle-height,350px); transform: translate(-50%,-50%) translate3d(var(--principle-x,0px),var(--principle-y,0px),var(--principle-z,0px)) rotateY(var(--principle-turn,0deg)); opacity: var(--principle-opacity,1); z-index: var(--principle-layer,1); transition: none; backface-visibility: hidden; }
-.approach-capable .why-card:not([data-front="true"]) h3, .approach-capable .why-card:not([data-front="true"]) p { opacity: 0; }
-.approach-capable .why-card:not([data-front="true"]) .why-number { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 24px; width: 64px; height: 64px; }
 
 @media (min-width: 900px) {
     .about-track { grid-template-columns: 1fr 1fr; gap: 95px; align-items: center; }
@@ -107,13 +90,12 @@
     .gallery-ready .services-heading .text-link { grid-column: 2; margin: 0; justify-self: start; }
     .gallery-ready .service-card { flex-basis: calc((100% - 60px) / 2); padding: 32px; }
     .gallery-ready .service-card > p { font-size: 16px; }
-    .approach-ready .why-intro > p:last-child { font-size: 16px; }
     .scene-hint { max-width: none; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .motion-enabled .footer { position: static; }
-    .story-capable .about, .gallery-capable .services, .approach-capable .why-us { height: auto; }
-    .story-capable .about-stage, .gallery-capable .services-layout, .approach-capable .why-stage { position: static; height: auto; min-height: 0; }
+    .story-capable .about, .gallery-capable .services { height: auto; }
+    .story-capable .about-stage, .gallery-capable .services-layout { position: static; height: auto; min-height: 0; }
     .story-capable .about-track { display: grid; grid-template-columns: 1fr; transform: none; }
     .story-capable .about-visual, .story-capable .about-content, .gallery-capable .service-stack, .gallery-capable .service-card { transform: none; }
     .motion-enabled .contact-item.is-visible { transform: none; }
@@ -178,7 +160,7 @@
 }
 
 /* Intro paragraphs sit one clear step between headings and body copy. */
-.services-heading > p:not(.eyebrow), .gallery-ready .services-heading > p:not(.eyebrow), .why-intro > p:last-child, .approach-ready .why-intro > p:last-child, .journey-copy > p:last-child, .contact-heading > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
+.services-heading > p:not(.eyebrow), .gallery-ready .services-heading > p:not(.eyebrow), .journey-copy > p:last-child, .contact-heading > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
 
 /* Room below the gallery so the cards' shadows are never cut into a box. */
 .gallery-ready .service-window { padding-block: 12px 30px; }
@@ -207,7 +189,7 @@
 }
 
 /* Every number on the site is set in Times New Roman, full height and even width. */
-.num, .section-number, .scene-count, .orbit-tile > span, .why-number { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
+.num, .section-number, .scene-count, .orbit-tile > span { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
 .num, .section-number { font-size: 1.3em; letter-spacing: .04em; line-height: 1; }
 .scene-count { font-size: 15px; letter-spacing: .03em; }
 .orbit-tile > span { font-size: 12px; letter-spacing: .04em; }
