@@ -1,10 +1,10 @@
 (() => {
     'use strict';
-    // Around the cursor: on the logo cover, a soft circle of the diamond-dot
-    // pattern drawn behind the logo and buttons, on the cover's own grid;
-    // everywhere else, a barely-there pool of warm light. Mouse and trackpad only.
+    // On the logo cover, a soft circle of the diamond-dot pattern follows the
+    // cursor, drawn behind the logo and buttons on the cover's own grid.
+    // Mouse and trackpad only.
     //
-    // Performance: both layers are small and only ever move by transform; the
+    // Performance: the layer is small and only ever moves by transform; the
     // pattern inside the dot layer slides the other way to stay on the grid.
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches) return;
@@ -23,10 +23,8 @@
         if (after) after.after(element); else parent.append(element);
         return element;
     };
-    // The light floats above the page; the dots sit inside the cover, between
-    // the leather texture and the logo, so the lettering stays on top.
-    const lightLayer = make('cursor-reveal', document.body);
-    make('cursor-light', lightLayer);
+    // The dots sit inside the cover, between the leather texture and the logo,
+    // so the lettering stays on top.
     const dotLayer = coverTexture ? make('cursor-dots', null, coverTexture) : null;
     const pattern = dotLayer ? make('cursor-dots-pattern', dotLayer) : null;
 
@@ -59,7 +57,6 @@
         const left = x - HALF;
         const top = y - HALF;
         const move = `translate3d(${left}px, ${top}px, 0)`;
-        lightLayer.style.transform = move;
         if (dotLayer) {
             dotLayer.style.transform = move;
             const offsetX = mod(gridX - scrollX - left, TILE) - TILE;
