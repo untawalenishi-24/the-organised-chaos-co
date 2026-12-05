@@ -67,9 +67,7 @@
     wide.addEventListener('change', closeMenu);
 
     const scenes = {
-        story: { section: $('#about'), stage: $('.about-stage'), window: $('.story-window'), track: $('.about-track'), items: [$('.about-visual'), $('.about-content')], controls: $('.story-controls'), capability: 'story-capable', active: 0 },
-        services: { section: $('#services'), stage: $('.services-layout'), window: $('.service-window'), track: $('.service-stack'), items: $$('.service-card'), controls: $('.service-controls'), capability: 'gallery-capable', active: 0 },
-        approach: { section: $('#why-us'), stage: $('.why-stage'), window: $('.why-canvas'), track: $('.why-grid'), items: $$('.why-card'), controls: $('.approach-controls'), capability: 'approach-capable', active: 0 }
+        story: { section: $('#about'), stage: $('.about-stage'), window: $('.story-window'), track: $('.about-track'), items: [$('.about-visual'), $('.about-content')], controls: $('.story-controls'), capability: 'story-capable', active: 0 }
     };
     const journey = $('.clarity-journey');
     const journeyStage = $('.journey-stage');
@@ -165,23 +163,12 @@
         layoutPending = false;
         const available = innerHeight - header.offsetHeight;
         const motion = !reduced.matches;
-        document.body.classList.add('gallery-ready', 'approach-ready');
         document.body.classList.toggle('story-ready', motion && !wide.matches);
-        scenes.services.controls.hidden = false;
-        scenes.approach.controls.hidden = false;
         // Measure actual reading content before reserving a sticky camera path.
         const storyHeight = Math.max(...scenes.story.items.map(item => item.offsetHeight)) + 44 + 18 + 56;
         const storyFits = motion && storyHeight <= available + 2;
         document.body.classList.toggle('story-capable', storyFits);
         scenes.story.controls.hidden = !(storyFits || document.body.classList.contains('story-ready'));
-        const serviceStyle = getComputedStyle(scenes.services.stage);
-        const serviceSpacing = parseFloat(serviceStyle.paddingTop) + parseFloat(serviceStyle.paddingBottom) + 2 * parseFloat(serviceStyle.rowGap);
-        const serviceHeight = $('.services-heading').offsetHeight + scenes.services.window.offsetHeight + scenes.services.controls.offsetHeight + serviceSpacing;
-        document.body.classList.toggle('gallery-capable', motion && serviceHeight <= available + 2);
-        const principleHeight = Math.max(...scenes.approach.items.map(item => item.offsetHeight));
-        set(scenes.approach.stage, '--principle-height', `${principleHeight}px`);
-        const approachHeight = $('.why-intro').offsetHeight + principleHeight + 40 + scenes.approach.controls.offsetHeight + 68;
-        document.body.classList.toggle('approach-capable', motion && approachHeight <= available + 2);
         document.body.classList.toggle('journey-capable', motion && journeyStage.offsetHeight <= available + 2);
         Object.values(scenes).forEach(scene => {
             const pinned = document.body.classList.contains(scene.capability);
@@ -304,7 +291,6 @@
             // Keep the text plane flat; depth is carried by framing and a small lift.
             return clamp((viewport * .6 - centre) / viewport, -.8, .8) * -8;
         });
-        const servicePositions = scenes.services.items.map(card => ({ centre: card.offsetLeft + card.offsetWidth / 2 }));
         const depthOffsets = depthLayers.map(({ anchor, distance }) => {
             const rect = anchor.getBoundingClientRect();
             return (clamp((viewport - rect.top) / (viewport + rect.height)) - .5) * distance * 2;
@@ -339,28 +325,6 @@
                 set(scene.stage, '--story-photo-y', `${(16 * move).toFixed(2)}px`);
                 set(scene.stage, '--story-copy-x', `${(75 * (1 - move)).toFixed(2)}px`);
                 set(scene.stage, '--story-copy-y', `${(12 * (1 - move)).toFixed(2)}px`);
-            } else if (scene === scenes.services) {
-                const camera = distance * position / (scene.items.length - 1);
-                set(scene.track, '--service-camera-x', `${(-camera).toFixed(2)}px`);
-                scene.items.forEach((card, index) => {
-                    const relative = clamp((servicePositions[index].centre - camera - width / 2) / width, -1.5, 1.5);
-                    set(card, '--service-turn', `${(-relative * 7).toFixed(2)}deg`);
-                    set(card, '--service-lift', `${(Math.abs(relative) * 8).toFixed(2)}px`);
-                    set(card, '--service-depth', `${(Math.max(0, 1 - Math.abs(relative)) * 14).toFixed(2)}px`);
-                });
-            } else {
-                scene.items.forEach((card, index) => {
-                    const delta = index - position;
-                    const arc = clamp(delta, -1.6, 1.6);
-                    const front = String(index === Math.round(position));
-                    if (card.dataset.front !== front) card.dataset.front = front;
-                    set(card, '--principle-x', `${(Math.sin(arc * .85) * Math.min(width * .64, 365)).toFixed(2)}px`);
-                    set(card, '--principle-y', `${(Math.abs(arc) * 12).toFixed(2)}px`);
-                    set(card, '--principle-z', `${(-Math.abs(delta) * 145).toFixed(2)}px`);
-                    set(card, '--principle-turn', `${(-arc * 20).toFixed(2)}deg`);
-                    set(card, '--principle-opacity', Math.abs(delta) > 1.6 ? '0' : '1');
-                    set(card, '--principle-layer', Math.round(20 - Math.abs(delta) * 4));
-                });
             }
         });
     }
@@ -374,7 +338,7 @@
     document.fonts?.ready.then(scheduleLayout);
     if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(scheduleLayout);
-        [journeyStage, $('.services-heading'), $('.why-intro'), ...scenes.story.items, ...scenes.services.items, ...scenes.approach.items].forEach(element => observer.observe(element));
+        [journeyStage, ...scenes.story.items].forEach(element => observer.observe(element));
     }
     reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
     observeReveals();
