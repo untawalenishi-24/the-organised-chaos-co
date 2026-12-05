@@ -158,6 +158,11 @@
         if (counter.textContent !== text) counter.textContent = text;
         scene.controls.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(scene.active === 0));
         scene.controls.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(scene.active === scene.items.length - 1));
+        // A card's icon draws in the first time the card is in focus on screen, then holds still.
+        if (scene === scenes.services) {
+            const rect = scene.section.getBoundingClientRect();
+            if (rect.top < innerHeight * .75 && rect.bottom > innerHeight * .25) scene.items[scene.active].querySelector('.service-icon')?.classList.add('is-drawn');
+        }
     }
 
     function configureLayout() {
@@ -323,6 +328,8 @@
         });
         positionOrbit(journeyProgress, orbitSize);
 
+        // Swiped galleries still draw the focused card's icon as the section scrolls into view.
+        if (!document.body.classList.contains('gallery-capable')) updateControls(scenes.services, scenes.services.active);
         sceneStates.forEach(({ scene, pinned, progress, position, distance, width }) => {
             if (!pinned) return;
             updateControls(scene, Math.round(position));
@@ -362,16 +369,8 @@
         [journeyStage, $('.services-heading'), ...scenes.story.items, ...scenes.services.items].forEach(element => observer.observe(element));
     }
     reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
-    // Line icons draw themselves in once their card is mostly in view.
-    if (!reduced.matches && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('icons-animated');
-        const iconObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-drawn');
-            iconObserver.unobserve(entry.target);
-        }), { threshold: .6 });
-        $$('.service-icon').forEach(icon => iconObserver.observe(icon));
-    }
+    // Service icons draw themselves in when their card becomes the focused one.
+    if (!reduced.matches) document.documentElement.classList.add('icons-animated');
     observeReveals();
     prepareTitles();
     observeTitles();

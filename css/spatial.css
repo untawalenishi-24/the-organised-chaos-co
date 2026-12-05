@@ -217,21 +217,10 @@ nav a { font-size: 18px; padding-block: 12px; }
     .about-visual .about-note { opacity: calc(.1 + var(--story-reveal, 1) * .9); translate: 0 calc((1 - var(--story-reveal, 1)) * 32px); }
 }
 
-/* Animated line icons: each draws itself in, redraws on hover, then keeps one
-   slow, small movement of its own. Reduced motion leaves them still. */
+/* Animated line icons: each draws itself in once, when its card comes into
+   focus, and then holds still. Reduced motion shows them drawn. */
 .icons-animated .service-icon > * { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .icons-animated .service-icon.is-drawn > * { animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) both; }
 .icons-animated .service-icon.is-drawn > :nth-child(2) { animation-delay: .25s; }
 .icons-animated .service-icon.is-drawn > :nth-child(3) { animation-delay: .5s; }
-.icons-animated .service-icon.is-drawn .i-head { transform-box: fill-box; transform-origin: center; animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) both, icon-lift 6s ease-in-out 2s infinite; }
-.icons-animated .service-icon.is-drawn .i-tick { animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) .25s both, icon-refresh 8s cubic-bezier(.65,0,.35,1) 3s infinite; }
-.icons-animated .service-icon.is-drawn .i-flow { animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) .5s both, icon-refresh 9s cubic-bezier(.65,0,.35,1) 4s infinite; }
-.icons-animated .service-icon.is-drawn .i-leaf { transform-box: fill-box; }
-.icons-animated .service-icon.is-drawn .i-leaf-left { transform-origin: 100% 100%; animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) .25s both, icon-sway 7s ease-in-out 2s infinite; }
-.icons-animated .service-icon.is-drawn .i-leaf-right { transform-origin: 0% 100%; animation: icon-draw 1.6s cubic-bezier(.65,0,.35,1) .5s both, icon-sway 7s ease-in-out 2.6s infinite reverse; }
-.service-card:hover .icons-animated .service-icon.is-drawn > *, .icons-animated .service-card:hover .service-icon.is-drawn > * { animation: icon-redraw 1.1s cubic-bezier(.65,0,.35,1) both; }
 @keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes icon-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes icon-refresh { 0%, 80% { stroke-dashoffset: 0; } 86% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
-@keyframes icon-lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
-@keyframes icon-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
