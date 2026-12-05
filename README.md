@@ -16,7 +16,7 @@ The neumorphic surfaces use raised edges, recessed controls and embossed details
 
 Sticky scenes are enabled only after measuring the viewport and actual reading content. Short windows and larger text receive swipeable galleries with arrow controls when a scene cannot fit comfortably. Reduced motion removes the camera choreography and sticky sections; the galleries remain directly navigable. Without JavaScript, content returns to normal document flow. The palette is deep chocolate: an espresso canvas, cream type and gold accents, with a cognac pinstripe behind the services. The contact cards show the full stitched leather pattern, with a soft shade only behind their cream text, and flatten before reading.
 
-Email links open a composer addressed to `nishi.untawale@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. Discovery calls are booked at `https://cal.com/theorganisedchaosco`.
+Email links open a composer addressed to `untawale.nishi@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. Discovery calls are booked at `https://cal.com/theorganisedchaosco`.
 
 ## Hosting and domain
 
