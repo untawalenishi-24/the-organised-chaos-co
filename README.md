@@ -14,7 +14,7 @@ No package installation, build, API keys or backend are required. All images and
 
 The neumorphic surfaces use raised edges, recessed controls and embossed details. Native scrolling moves a camera between photo and story, sideways through service panels, and around the approach cards in depth. The alignment scene, counter-moving typography, leather-card folio entrance and footer reveal continue that spatial direction. Each panel has direct arrow controls; keyboard focus brings a service email action into view.
 
-Sticky scenes are enabled only after measuring the viewport and actual reading content. Short windows and larger text receive swipeable galleries with arrow controls when a scene cannot fit comfortably. Reduced motion removes the camera choreography and sticky sections; the galleries remain directly navigable. Without JavaScript, content returns to normal document flow. The palette is deep chocolate: an espresso canvas, cream type and gold accents, with a cognac pinstripe behind the services. The contact cards show the full stitched leather pattern, with a soft shade only behind their cream text, and flatten before reading.
+Sticky scenes are enabled only after measuring the viewport and actual reading content. Short windows and larger text receive swipeable galleries with arrow controls when a scene cannot fit comfortably. Reduced motion removes the camera choreography and sticky sections; the galleries remain directly navigable. Without JavaScript, content returns to normal document flow. The page opens on a leather-folio cover with the full logo as its centrepiece; the header shows a compact wordmark once the cover scrolls away. The palette is deep chocolate: an espresso canvas, cream type and gold accents. The contact cards show the full stitched leather pattern, with a soft shade only behind their cream text, and flatten before reading.
 
 Email links open a composer addressed to `untawale.nishi@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. Discovery calls are booked at `https://cal.com/theorganisedchaosco`.
 
@@ -28,7 +28,7 @@ If GitHub Pages is the configured host, these files can be published directly fr
 
 ## Visual assets and fonts
 
-The hero and story photographs are original images generated for this site. The header logo is a transparent PNG so it matches the header on every screen. The existing Cormorant Garamond and Inter font families are self-hosted as variable WOFF2 files, with Latin character subsets for this English-language site.
+The hero and story photographs are original images generated for this site. The cover logo and header wordmark are transparent PNGs cut from the original logo. Typography uses two self-hosted variable WOFF2 families, upright only: Cormorant Garamond for headings and Inter for text, on one four-step size scale (display, title, subtitle, lead) defined as CSS variables. No italics are used anywhere.
 
 Font sources: [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) and [Inter](https://github.com/google/fonts/tree/main/ofl/inter). Their SIL Open Font License notices are included in `fonts/`.
 

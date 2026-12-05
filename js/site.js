@@ -16,6 +16,13 @@
 
     header.classList.add('nav-enhanced');
 
+    // Hide the header wordmark while the large cover logo is on screen.
+    const coverMark = $('.cover-mark');
+    if (coverMark && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => header.classList.toggle('cover-mark-visible', entry.isIntersecting),
+            { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(coverMark);
+    }
+
     // Copy the email address for visitors without a mail app set up.
     $$('.copy-email').forEach(button => {
         const status = button.parentElement.querySelector('.copy-status');
