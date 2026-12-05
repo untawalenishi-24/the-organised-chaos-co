@@ -248,14 +248,17 @@
         updateControls(scene, 0);
     });
 
+    // Each tile's slot on the dashed circle, as a fraction of the scene's width.
+    const orbitSlots = [[0, -.37], [.32, .185], [-.32, .185]];
     function positionOrbit(progress, size) {
         const eased = smooth(progress);
         const scattered = [[-.28, -.25, -18], [.29, -.08, 16], [-.15, .30, -12]];
         orbitTiles.forEach((tile, index) => {
             const [x, y, turn] = scattered[index];
-            const arc = Math.sin(progress * Math.PI) * (index === 1 ? -12 : 12);
-            set(tile, '--tile-x', `${(lerp(x * size, (index - 1) * size * .32, eased) + arc).toFixed(2)}px`);
-            set(tile, '--tile-y', `${lerp(y * size, size * .31, eased).toFixed(2)}px`);
+            const arc = Math.sin(progress * Math.PI) * (index === 1 ? -10 : 10);
+            const [slotX, slotY] = orbitSlots[index];
+            set(tile, '--tile-x', `${(lerp(x * size, slotX * size, eased) + arc).toFixed(2)}px`);
+            set(tile, '--tile-y', `${lerp(y * size, slotY * size, eased).toFixed(2)}px`);
             set(tile, '--tile-turn', `${lerp(turn, 0, eased).toFixed(2)}deg`);
         });
         set(orbit, '--orbit-turn', `${(progress * 80).toFixed(2)}deg`);
