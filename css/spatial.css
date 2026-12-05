@@ -147,7 +147,7 @@
 @keyframes cover-sweep { from { background-position: 160% 0; } to { background-position: -60% 0; } }
 .cover-logo { -webkit-mask-image: linear-gradient(#000 40%, transparent 60%); mask-image: linear-gradient(#000 40%, transparent 60%); -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; animation: cover-ink 2.4s cubic-bezier(.22,1,.36,1) .2s both; }
 .cover-sheen { animation: cover-sweep 1.8s cubic-bezier(.45,0,.2,1) 2.2s both; }
-.cover-actions { animation: cover-rise 1s cubic-bezier(.16,1,.3,1) 1.6s both; }
+.cover-actions { animation: cover-rise 1.6s cubic-bezier(.22,1,.36,1) .35s both; }
 .brand-cover::before, .brand-cover::after { animation: cover-fade 1.6s ease-out .1s both; }
 
 /* When the header arrives, the wordmark and each menu item settle in turn. */
