@@ -4,13 +4,15 @@
     html :is(a, button, [role="button"], label, summary), html :is(a, button, [role="button"], label, summary) * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5 18.5 11l-6 1.6-3.4 5.4z' fill='%23c9a36b' stroke='%232b1b13' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, pointer !important; }
 }
 
-/* Around the cursor: on the logo cover, a soft circle of the diamond-dot pattern
-   on the cover's own grid; everywhere else, a faint pool of warm light. The layer
-   only ever moves by transform, so nothing repaints. */
-.cursor-reveal { position: fixed; top: 0; left: 0; z-index: 15; width: 400px; height: 400px; overflow: hidden; pointer-events: none; opacity: 0; will-change: transform, opacity; contain: strict; -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); transition: opacity .25s ease; }
-.cursor-reveal-pattern { position: absolute; top: 0; left: 0; width: 860px; height: 860px; background: url("../images/leather-dots-soft.png") 0 0 / 430px; opacity: 0; will-change: transform; transition: opacity .35s ease; }
-.cursor-light { position: absolute; inset: 80px; background: radial-gradient(circle closest-side, #f3dfc20f 0%, #f3dfc206 50%, transparent 100%); transition: opacity .35s ease; }
+/* Around the cursor: on the logo cover, a soft circle of the diamond-dot pattern,
+   drawn inside the cover behind the logo and buttons and on the cover's own grid;
+   everywhere else, a barely-there pool of warm light. Both layers only ever move
+   by transform, so nothing repaints. */
+.cursor-reveal, .cursor-dots { position: fixed; top: 0; left: 0; width: 400px; height: 400px; overflow: hidden; pointer-events: none; opacity: 0; will-change: transform, opacity; contain: strict; transition: opacity .3s ease; }
+.cursor-reveal { z-index: 15; }
+.cursor-light { position: absolute; inset: 80px; background: radial-gradient(circle closest-side, #f3dfc20f 0%, #f3dfc206 50%, transparent 100%); }
+.cursor-dots { z-index: -1; -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 0%, #0009 45%, transparent 100%); }
+.cursor-dots-pattern { position: absolute; top: 0; left: 0; width: 860px; height: 860px; background: url("../images/leather-dots-soft.png") 0 0 / 430px; will-change: transform; }
 .cursor-visible .cursor-reveal { opacity: 1; }
-.cursor-on-cover .cursor-reveal-pattern { opacity: .85; }
-.cursor-on-cover .cursor-light { opacity: 0; }
-.cursor-on-cover.cursor-over-writing .cursor-reveal-pattern { opacity: 0; }
+.cursor-visible.cursor-on-cover .cursor-reveal { opacity: 0; }
+.cursor-visible.cursor-on-cover .cursor-dots { opacity: .85; }
