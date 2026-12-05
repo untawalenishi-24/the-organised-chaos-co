@@ -148,7 +148,7 @@
     function updateControls(scene, index) {
         scene.active = clamp(index, 0, scene.items.length - 1);
         const counter = scene.controls.querySelector('.scene-count');
-        const text = `${String(scene.active + 1).padStart(2, '0')} / ${String(scene.items.length).padStart(2, '0')}`;
+        const text = `${String(scene.active + 1).padStart(2, '0')} | ${String(scene.items.length).padStart(2, '0')}`;
         if (counter.textContent !== text) counter.textContent = text;
         scene.controls.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(scene.active === 0));
         scene.controls.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(scene.active === scene.items.length - 1));
