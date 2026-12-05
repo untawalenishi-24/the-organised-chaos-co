@@ -195,12 +195,12 @@
 
 /* The menu speaks in the logo's voice: Cormorant capitals with open tracking. */
 nav a, .menu-toggle { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-variant-numeric: lining-nums; }
-.menu-toggle { font-size: 16px; }
-nav a { font-size: 22px; padding-block: 12px; }
+.menu-toggle { font-size: 13px; }
+nav a { font-size: 18px; padding-block: 12px; }
 .nav-contact span { font-family: "Inter", sans-serif; letter-spacing: 0; }
 @media (min-width: 900px) {
-    nav a { font-size: 16px; padding-block: 6px; }
-    .nav-contact { padding: 9px 20px; }
+    nav a { font-size: 13px; padding-block: 6px; }
+    .nav-contact { padding: 8px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .site-header, .site-header.over-cover { transition: none; }
