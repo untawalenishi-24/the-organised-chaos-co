@@ -10,7 +10,7 @@
 /* The whole card stays clickable, while the smaller actions sit above that link. */
 .contact-item.is-linked { transition: transform .3s, box-shadow .3s; }
 .contact-item .card-link::after { content: ""; position: absolute; inset: 0; border-radius: 17px; }
-.contact-item.is-linked:hover { box-shadow: 9px 14px 25px #0c060466, -5px -5px 13px #ffffff0f, inset 2px 2px 3px #f3d7af3b, inset -3px -4px 8px #160a07ad; }
+.contact-item.is-linked:hover { box-shadow: 0 14px 28px -11px #0c060457, inset 0 1px 0 #f3d7af3b, inset 0 -4px 8px #160a07ad; }
 .contact-item .card-link:focus-visible { outline: none; }
 .contact-item:has(:focus-visible) { transform: none !important; }
 .contact-item:has(.card-link:focus-visible) { outline: 2px solid #c9a36b; outline-offset: 6px; }
@@ -33,7 +33,7 @@
 .spatial-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; }
 .scene-hint { font-size: 11px; line-height: 1.5; color: #d8c3a7; max-width: 175px; }
 .scene-buttons { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
-.scene-button { width: 44px; height: 44px; border: 1px solid #ffffff15; border-radius: 50%; background: var(--canvas); box-shadow: 4px 4px 10px #0c06047b,-4px -4px 10px #ffffff18; font-size: 22px; cursor: pointer; }
+.scene-button { width: 44px; height: 44px; border: 1px solid #ffffff15; border-radius: 50%; background: var(--canvas); box-shadow: 0 4px 10px -4px #0c060469; font-size: 22px; cursor: pointer; }
 .scene-button:active { box-shadow: var(--soft-inset); }
 .scene-button[aria-disabled="true"] { color: #c2a98b; box-shadow: var(--soft-inset); cursor: default; }
 .scene-count { min-width: 44px; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -183,3 +183,10 @@
     .contact-item:last-child > * { grid-column: 1; }
     .contact-item:last-child > .contact-card-bottom { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: auto; margin: 0; padding: 0; gap: 18px; }
 }
+
+/* Every number on the site is set in Times New Roman, full height and even width. */
+.num, .section-number, .scene-count, .orbit-tile > span, .why-number { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
+.num, .section-number { font-size: 1.3em; letter-spacing: .04em; line-height: 1; }
+.scene-count { font-size: 15px; letter-spacing: .03em; }
+.orbit-tile > span { font-size: 12px; letter-spacing: .04em; }
+@media (min-width: 900px) { .orbit-tile > span { font-size: 14px; } .scene-count { font-size: 16px; } }
