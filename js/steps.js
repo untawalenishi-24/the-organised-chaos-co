@@ -96,6 +96,7 @@ function mount({ stage, svg, read }, value) {
   return {
     set: (v) => { stag = v; },
     destroy: bag.dispose,
+    at: P,
   };
 }
 

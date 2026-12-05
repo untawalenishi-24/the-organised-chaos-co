@@ -67,8 +67,7 @@
     wide.addEventListener('change', closeMenu);
 
     const scenes = {
-        story: { section: $('#about'), stage: $('.about-stage'), window: $('.story-window'), track: $('.about-track'), items: [$('.about-visual'), $('.about-content')], controls: $('.story-controls'), capability: 'story-capable', active: 0 },
-        services: { section: $('#services'), stage: $('.services-layout'), window: $('.service-window'), track: $('.service-stack'), items: $$('.service-card'), controls: $('.service-controls'), capability: 'gallery-capable', active: 0 }
+        story: { section: $('#about'), stage: $('.about-stage'), window: $('.story-window'), track: $('.about-track'), items: [$('.about-visual'), $('.about-content')], controls: $('.story-controls'), capability: 'story-capable', active: 0 }
     };
     const journey = $('.clarity-journey');
     const journeyStage = $('.journey-stage');
@@ -158,35 +157,22 @@
         if (counter.textContent !== text) counter.textContent = text;
         scene.controls.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(scene.active === 0));
         scene.controls.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(scene.active === scene.items.length - 1));
-        // A card's drawing plays its one lap the first time the card is in focus on screen, then rests.
-        if (scene === scenes.services) {
-            const rect = scene.section.getBoundingClientRect();
-            if (rect.top < innerHeight * .75 && rect.bottom > innerHeight * .25) scene.items[scene.active].querySelector('[data-hairline]')?.dispatchEvent(new CustomEvent('hairline:play'));
-        }
     }
 
     function configureLayout() {
         layoutPending = false;
         const available = innerHeight - header.offsetHeight;
         const motion = !reduced.matches;
-        document.body.classList.add('gallery-ready');
         document.body.classList.toggle('story-ready', motion && !wide.matches);
-        scenes.services.controls.hidden = false;
         // Measure actual reading content before reserving a sticky camera path.
         const storyHeight = Math.max(...scenes.story.items.map(item => item.offsetHeight)) + 44 + 18 + 56;
         const storyFits = motion && !wide.matches && storyHeight <= available + 2;
         document.body.classList.toggle('story-capable', storyFits);
         scenes.story.controls.hidden = !(storyFits || document.body.classList.contains('story-ready'));
-        const serviceStyle = getComputedStyle(scenes.services.stage);
-        const serviceSpacing = parseFloat(serviceStyle.paddingTop) + parseFloat(serviceStyle.paddingBottom) + 2 * parseFloat(serviceStyle.rowGap);
-        const serviceHeight = $('.services-heading').offsetHeight + scenes.services.window.offsetHeight + scenes.services.controls.offsetHeight + serviceSpacing;
-        document.body.classList.toggle('gallery-capable', motion && serviceHeight <= available + 2);
         document.body.classList.toggle('journey-capable', motion && journeyStage.offsetHeight <= available + 2);
         Object.values(scenes).forEach(scene => {
             const pinned = document.body.classList.contains(scene.capability);
-            scene.controls.querySelector('.scene-hint').textContent = scene === scenes.story
-                ? (pinned ? 'Scroll from perspective to purpose' : 'Swipe to read our story')
-                : (pinned ? 'Scroll to explore' : 'Swipe or use the arrows');
+            scene.controls.querySelector('.scene-hint').textContent = pinned ? 'Scroll from perspective to purpose' : 'Swipe to read our story';
             if (pinned) scene.window.scrollLeft = 0;
             else {
                 const distance = scene.track.scrollWidth - scene.window.clientWidth;
@@ -303,7 +289,6 @@
             // Keep the text plane flat; depth is carried by framing and a small lift.
             return clamp((viewport * .6 - centre) / viewport, -.8, .8) * -8;
         });
-        const servicePositions = scenes.services.items.map(card => ({ centre: card.offsetLeft + card.offsetWidth / 2 }));
         const depthOffsets = depthLayers.map(({ anchor, distance }) => {
             const rect = anchor.getBoundingClientRect();
             return (clamp((viewport - rect.top) / (viewport + rect.height)) - .5) * distance * 2;
@@ -328,8 +313,6 @@
         });
         positionOrbit(journeyProgress, orbitSize);
 
-        // Swiped galleries still draw the focused card's icon as the section scrolls into view.
-        if (!document.body.classList.contains('gallery-capable')) updateControls(scenes.services, scenes.services.active);
         sceneStates.forEach(({ scene, pinned, progress, position, distance, width }) => {
             if (!pinned) return;
             updateControls(scene, Math.round(position));
@@ -344,15 +327,6 @@
                 set(scene.stage, '--story-photo-y', `${(16 * move).toFixed(2)}px`);
                 set(scene.stage, '--story-copy-x', `${(75 * (1 - move)).toFixed(2)}px`);
                 set(scene.stage, '--story-copy-y', `${(12 * (1 - move)).toFixed(2)}px`);
-            } else if (scene === scenes.services) {
-                const camera = distance * position / (scene.items.length - 1);
-                set(scene.track, '--service-camera-x', `${(-camera).toFixed(2)}px`);
-                scene.items.forEach((card, index) => {
-                    const relative = clamp((servicePositions[index].centre - camera - width / 2) / width, -1.5, 1.5);
-                    set(card, '--service-turn', `${(-relative * 3).toFixed(2)}deg`);
-                    set(card, '--service-lift', `${(Math.abs(relative) * 6).toFixed(2)}px`);
-                    set(card, '--service-depth', `${(Math.max(0, 1 - Math.abs(relative)) * 14).toFixed(2)}px`);
-                });
             }
         });
     }
@@ -366,10 +340,9 @@
     document.fonts?.ready.then(scheduleLayout);
     if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(scheduleLayout);
-        [journeyStage, $('.services-heading'), ...scenes.story.items, ...scenes.services.items].forEach(element => observer.observe(element));
+        [journeyStage, ...scenes.story.items].forEach(element => observer.observe(element));
     }
     reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
-    // Service icons draw themselves in when their card becomes the focused one.
     observeReveals();
     prepareTitles();
     observeTitles();

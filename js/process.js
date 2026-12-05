@@ -25,6 +25,17 @@
     let pinned = false;
     let pending = false;
 
+    // Each icon keeps a faint copy of itself on the tile; the bright line is drawn over that ghost.
+    section.querySelectorAll('.process-icon').forEach(icon => {
+        const ns = 'http://www.w3.org/2000/svg';
+        const ghost = document.createElementNS(ns, 'g');
+        const ink = document.createElementNS(ns, 'g');
+        ghost.setAttribute('class', 'icon-ghost');
+        ink.setAttribute('class', 'icon-ink');
+        [...icon.children].forEach(shape => { ghost.append(shape.cloneNode(true)); ink.append(shape); });
+        icon.append(ghost, ink);
+    });
+
     function measure() {
         section.classList.add('process-ready');
         // The line runs from the centre of the first notch to the centre of the last.
