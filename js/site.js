@@ -15,6 +15,35 @@
     const set = (element, property, value) => element.style.setProperty(property, value);
 
     header.classList.add('nav-enhanced');
+
+    // Hide the header wordmark while the large cover logo is on screen.
+    const coverMark = $('.cover-mark');
+    if (coverMark && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => header.classList.toggle('cover-mark-visible', entry.isIntersecting),
+            { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(coverMark);
+    }
+
+    // Copy the email address for visitors without a mail app set up.
+    $$('.copy-email').forEach(button => {
+        const status = button.parentElement.querySelector('.copy-status');
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            const address = button.dataset.copy;
+            let copied = false;
+            try { await navigator.clipboard.writeText(address); copied = true; } catch {
+                const field = Object.assign(document.createElement('textarea'), { value: address });
+                field.setAttribute('readonly', '');
+                field.style.cssText = 'position:fixed;opacity:0';
+                document.body.append(field);
+                field.select();
+                try { copied = document.execCommand('copy'); } catch { copied = false; }
+                field.remove();
+            }
+            status.textContent = copied ? 'Copied.' : address;
+            clearTimeout(button.resetTimer);
+            button.resetTimer = setTimeout(() => { status.textContent = ''; }, 2600);
+        });
+    });
     menu.hidden = false;
     function closeMenu() { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); }
     menu.addEventListener('click', () => {
@@ -50,8 +79,6 @@
     const reveals = $$('[data-reveal]');
     const titles = $$('[data-title-motion]');
     const depthLayers = $$('[data-depth]').map(element => ({ element, anchor: element.closest('section'), distance: Number(element.dataset.depth) }));
-    const surfaces = $$('.service-card, .why-card, .contact-item');
-    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     let revealObserver;
     let titleObserver;
     let framePending = false;
@@ -119,32 +146,6 @@
         titles.filter(title => !title.classList.contains('title-visible')).forEach(title => titleObserver.observe(title));
     }
 
-    // Light responds to a mouse; touch and keyboard retain steady reading planes.
-    let litSurface = null;
-    let lightPoint;
-    let lightPending = false;
-    surfaces.forEach(surface => {
-        surface.addEventListener('pointermove', event => {
-            if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
-            litSurface = surface;
-            lightPoint = { x: event.clientX, y: event.clientY };
-            if (lightPending) return;
-            lightPending = true;
-            requestAnimationFrame(() => {
-                lightPending = false;
-                if (!litSurface) return;
-                const rect = litSurface.getBoundingClientRect();
-                set(litSurface, '--surface-x', `${(clamp((lightPoint.x - rect.left) / rect.width) * 100).toFixed(1)}%`);
-                set(litSurface, '--surface-y', `${(clamp((lightPoint.y - rect.top) / rect.height) * 100).toFixed(1)}%`);
-                litSurface.classList.add('surface-lit');
-            });
-        }, { passive: true });
-        surface.addEventListener('pointerleave', () => {
-            surface.classList.remove('surface-lit');
-            if (litSurface === surface) litSurface = null;
-        });
-    });
-
     function updateControls(scene, index) {
         scene.active = clamp(index, 0, scene.items.length - 1);
         const counter = scene.controls.querySelector('.scene-count');
@@ -190,8 +191,6 @@
         if (!motion) {
             positionOrbit(1, orbit.clientWidth);
             depthLayers.forEach(({ element }) => set(element, '--depth-y', '0px'));
-            litSurface = null;
-            surfaces.forEach(surface => surface.classList.remove('surface-lit'));
         }
         scheduleFrame();
     }
@@ -376,9 +375,5 @@
     observeReveals();
     prepareTitles();
     observeTitles();
-    if (!reduced.matches) {
-        document.body.classList.add('intro-ready');
-        setTimeout(() => document.body.classList.remove('intro-ready'), 1600);
-    }
     configureLayout();
 })();
