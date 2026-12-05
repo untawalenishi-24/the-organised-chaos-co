@@ -109,26 +109,43 @@
 }
 
 /* ------------------------------------------------------------------
-   Photographs in the later sections: one wide band between What we do
-   and Our approach, and one arched photo beside the Contact heading.
-   They wear the same frame as the hero and story photos.
+   Photographs in the later sections, set the way the hero and story
+   photos are: one half of a split with the section's own heading, in the
+   same raised frame, with a small note floating over a corner.
    ------------------------------------------------------------------ */
-.photo-band { margin: 0; padding-block: 24px 72px; background: var(--canvas); }
-.band-photo { aspect-ratio: 16 / 10; overflow: hidden; padding: 9px; border-radius: 24px; background: var(--canvas); box-shadow: var(--soft-raised), inset 0 1px 0 #ffffff1f; }
-.band-photo img, .contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y, 0px)) scale(var(--photo-scale, 1.14)); }
-.band-photo img { border-radius: 16px; }
-.contact-photo { width: min(68%, 280px); margin: 40px auto 0; aspect-ratio: 1 / 1.12; overflow: hidden; padding: 9px; border-radius: 48% 48% 8px 8px; background: #2b1b13; box-shadow: 0 14px 30px -12px #0c06048d, inset 0 1px 0 #ffffff1f; }
+.process-head { display: grid; gap: 40px; }
+.process-visual, .contact-visual { position: relative; padding-bottom: 24px; }
+.process-photo { aspect-ratio: 4 / 3; overflow: hidden; padding: 9px; border-radius: 24px; background: var(--canvas); box-shadow: var(--soft-raised), inset 0 1px 0 #ffffff1f; }
+.process-photo img, .contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y, 0px)) scale(var(--photo-scale, 1.14)); }
+.process-photo img { border-radius: 16px; object-position: 84% 50%; }
+.process-note { position: absolute; left: -8px; bottom: 0; padding: 16px 22px; border: 1px solid #ffffff0f; border-radius: 18px; background: var(--canvas); box-shadow: 0 8px 20px -8px #0c060441, inset 0 1px 0 #ffffff1f; transform: translate3d(0, var(--depth-y, 0px), 0); }
+.process-note p { font-family: var(--serif); font-size: clamp(20px, 1vw + 14px, 26px); line-height: 1.12; text-align: left; }
+
+.contact-visual { width: min(78%, 320px); margin: 40px auto 0; }
+.contact-photo { aspect-ratio: 1 / 1.12; overflow: hidden; padding: 9px; border-radius: 48% 48% 8px 8px; background: #2b1b13; box-shadow: 0 14px 30px -12px #0c06048d, inset 0 1px 0 #ffffff1f; }
 .contact-photo img { border-radius: inherit; object-position: 50% 28%; }
+.photo-caption { position: absolute; left: -14px; bottom: 0; display: flex; align-items: center; gap: 9px; padding: 14px 18px; border: 1px solid #ffffff0f; border-radius: 12px; background: #2b1b13; box-shadow: 0 7px 18px -7px #0c060441, inset 0 1px 0 #ffffff1f; font-size: 11px; transform: translate3d(0, var(--depth-y, 0px), 0); }
 
 @media (min-width: 900px) {
-    .photo-band { padding-block: 32px 96px; }
-    .band-photo { aspect-ratio: 21 / 9; }
-    .contact-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); column-gap: 72px; align-items: center; }
+    .process-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: center; }
+    .process-head .process-intro { text-align: left; }
+    .process-head .process-intro > p:last-child { margin-inline: 0; }
+    /* The photo gives up height on short screens so the process map can still hold the screen. */
+    .process-photo { aspect-ratio: auto; height: clamp(190px, 100svh - 536px, 340px); }
+    .process-note { left: -24px; }
+    .contact-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 95px; align-items: center; }
     .contact-intro .contact-heading { text-align: left; }
     .contact-intro .contact-heading > p:last-child { margin-inline: 0; }
-    .contact-photo { width: 100%; margin: 0; }
+    .contact-visual { width: 100%; max-width: 420px; margin: 0; justify-self: end; }
+    .photo-caption { left: -26px; bottom: 38px; padding: 18px 22px; }
+}
+
+/* Narrower desktops: the heading stays on two lines beside the photo, so the process map can still hold the screen. */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .process-head .process-intro h2 { font-size: 40px; }
+    .process-head { column-gap: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .band-photo img, .contact-photo img { transform: none; }
+    .process-photo img, .contact-photo img, .process-note, .photo-caption { transform: none; }
 }
