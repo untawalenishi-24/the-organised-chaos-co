@@ -1,12 +1,11 @@
 (() => {
     'use strict';
     // Around the cursor: on the logo cover, a soft circle of the diamond-dot
-    // pattern, anchored to the cover's own blurred dots and hidden over the
-    // lettering; everywhere else, a faint pool of warm light. Mouse and
-    // trackpad only.
+    // pattern drawn behind the logo and buttons, on the cover's own grid;
+    // everywhere else, a barely-there pool of warm light. Mouse and trackpad only.
     //
-    // Performance: one small layer that only ever moves by transform; the
-    // pattern inside slides the other way to stay on the cover's grid.
+    // Performance: both layers are small and only ever move by transform; the
+    // pattern inside the dot layer slides the other way to stay on the grid.
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches) return;
 
@@ -16,17 +15,20 @@
     const root = document.documentElement;
     const cover = document.querySelector('.brand-cover');
     const coverTexture = document.querySelector('.cover-texture');
-    const quietZones = '.cover-logo, .button, img, svg, input, textarea, select';
 
-    const reveal = document.createElement('div');
-    const pattern = document.createElement('div');
-    const light = document.createElement('div');
-    reveal.className = 'cursor-reveal';
-    pattern.className = 'cursor-reveal-pattern';
-    light.className = 'cursor-light';
-    reveal.setAttribute('aria-hidden', 'true');
-    reveal.append(light, pattern);
-    document.body.append(reveal);
+    const make = (className, parent, after) => {
+        const element = document.createElement('div');
+        element.className = className;
+        element.setAttribute('aria-hidden', 'true');
+        if (after) after.after(element); else parent.append(element);
+        return element;
+    };
+    // The light floats above the page; the dots sit inside the cover, between
+    // the leather texture and the logo, so the lettering stays on top.
+    const lightLayer = make('cursor-reveal', document.body);
+    make('cursor-light', lightLayer);
+    const dotLayer = coverTexture ? make('cursor-dots', null, coverTexture) : null;
+    const pattern = dotLayer ? make('cursor-dots-pattern', dotLayer) : null;
 
     let x = -SIZE;
     let y = -SIZE;
@@ -34,9 +36,6 @@
     let gridY = 0;
     let coverTop = 0;   // the cover's extent, in page coordinates
     let coverBottom = 0;
-    let checkedX = -1e4;
-    let checkedY = -1e4;
-    let checkedScroll = -1;
     let pending = false;
     let visible = false;
 
@@ -53,38 +52,22 @@
         }
     }
 
-    // On the cover, the dots stay off any lettering, the logo and the buttons.
-    function overWriting() {
-        const element = document.elementFromPoint(x, y);
-        if (!element) return false;
-        if (element.closest(quietZones)) return true;
-        for (const node of element.childNodes) {
-            if (node.nodeType === 3 && node.textContent.trim()) return true;
-        }
-        return false;
-    }
-
     const mod = (value, base) => ((value % base) + base) % base;
 
     function frame() {
         pending = false;
         const left = x - HALF;
         const top = y - HALF;
-        const offsetX = mod(gridX - scrollX - left, TILE) - TILE;
-        const offsetY = mod(gridY - scrollY - top, TILE) - TILE;
-        reveal.style.transform = `translate3d(${left}px, ${top}px, 0)`;
-        pattern.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
-
-        const pageY = y + scrollY;
-        const onCover = pageY >= coverTop && pageY < coverBottom;
-        root.classList.toggle('cursor-on-cover', onCover);
-
-        if (onCover && (Math.abs(x - checkedX) > 6 || Math.abs(y - checkedY) > 6 || scrollY !== checkedScroll)) {
-            checkedX = x;
-            checkedY = y;
-            checkedScroll = scrollY;
-            root.classList.toggle('cursor-over-writing', overWriting());
+        const move = `translate3d(${left}px, ${top}px, 0)`;
+        lightLayer.style.transform = move;
+        if (dotLayer) {
+            dotLayer.style.transform = move;
+            const offsetX = mod(gridX - scrollX - left, TILE) - TILE;
+            const offsetY = mod(gridY - scrollY - top, TILE) - TILE;
+            pattern.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
         }
+        const pageY = y + scrollY;
+        root.classList.toggle('cursor-on-cover', pageY >= coverTop && pageY < coverBottom);
     }
     function schedule() {
         if (pending) return;
