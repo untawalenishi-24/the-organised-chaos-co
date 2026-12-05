@@ -10,8 +10,10 @@
     <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/spatial.css">
+    <link rel="stylesheet" href="css/process.css">
     <link rel="stylesheet" href="css/cursor.css">
     <script src="js/site.js" defer></script>
+    <script src="js/process.js" defer></script>
     <script src="js/cursor.js" defer></script>
 </head>
 <body>
@@ -154,26 +156,35 @@
                 </div>
             </div>
         </section>
-        <section id="why-us" class="why-us section-space" aria-labelledby="why-title">
-          <div class="why-stage section-shell">
-            <div class="why-intro" data-reveal>
-                <p class="eyebrow"><span class="section-number">03</span> Our approach</p>
-                <h2 id="why-title" data-title-motion>A little more considered.<br>A lot more you.</h2>
-                <p>Practical support that grows with your business. Because the best way forward is one that feels right for you.</p>
+        <section id="why-us" class="why-us process section-space" aria-labelledby="why-title">
+            <div class="process-stage section-shell">
+                <div class="process-intro" data-reveal>
+                    <p class="eyebrow"><span class="section-number">03</span> Our approach</p>
+                    <h2 id="why-title" data-title-motion>A little more considered.<br>A lot more you.</h2>
+                    <p>Practical support that grows with your business. Because the best way forward is one that feels right for you.</p>
+                </div>
+                <div class="process-map">
+                    <div class="process-track" aria-hidden="true"><span class="process-fill"></span><span class="process-bead"></span></div>
+                    <ol class="process-steps" role="list">
+                    <li class="process-step" style="--i: 0">
+                        <div class="process-node"><span class="process-notch" aria-hidden="true"></span><span class="process-tile"><svg class="process-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="18" cy="17" r="5"/><circle pathLength="1" cx="31" cy="15" r="6"/><path pathLength="1" d="M8 39c0-6.6 4.5-11 10-11s10 4.4 10 11"/><path pathLength="1" d="M25 26.5c1.7-1.6 3.8-2.5 6-2.5 6 0 10 4.6 10 11"/></svg><span class="num">01</span></span></div>
+                        <div class="process-text"><h3>People first.</h3><p>Every recommendation supports both your business goals and the people who make them possible.</p></div>
+                    </li>
+                    <li class="process-step" style="--i: 1">
+                        <div class="process-node"><span class="process-notch" aria-hidden="true"></span><span class="process-tile"><svg class="process-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="12" cy="16" r="5"/><circle pathLength="1" cx="12" cy="32" r="5"/><path pathLength="1" d="M16.3 18.6 40 34M16.3 29.4 40 14"/></svg><span class="num">02</span></span></div>
+                        <div class="process-text"><h3>Always tailored.</h3><p>No generic advice. Thoughtful solutions built around your business, your team and your next chapter.</p></div>
+                    </li>
+                    <li class="process-step" style="--i: 2">
+                        <div class="process-node"><span class="process-notch" aria-hidden="true"></span><span class="process-tile"><svg class="process-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="17"/><path pathLength="1" d="M24 11.5 28 24l-4 12.5L20 24Z"/><path pathLength="1" d="M24 7v2.5M24 38.5V41M7 24h2.5M38.5 24H41"/></svg><span class="num">03</span></span></div>
+                        <div class="process-text"><h3>Experience that counts.</h3><p>Professional HR, recruitment and operational expertise, brought together with a practical approach.</p></div>
+                    </li>
+                    <li class="process-step" style="--i: 3">
+                        <div class="process-node"><span class="process-notch" aria-hidden="true"></span><span class="process-tile"><svg class="process-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 18 17 9h14l7 9-14 22Z"/><path pathLength="1" d="M10 18h28M19 9l5 9 5-9M24 18v22"/></svg><span class="num">04</span></span></div>
+                        <div class="process-text"><h3>Clarity that lasts.</h3><p>Organised processes that save time, create space and make everyday work feel a little less chaotic.</p></div>
+                    </li>
+                    </ol>
+                </div>
             </div>
-            <div class="why-canvas" tabindex="0" role="region" aria-label="Our approach gallery">
-             <div class="why-grid">
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">01</span><h3>People first.</h3><p>Every recommendation supports both your business goals and the people who make them possible.</p></article>
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">02</span><h3>Always tailored.</h3><p>No generic advice. Thoughtful solutions built around your business, your team and your next chapter.</p></article>
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">03</span><h3>Experience that counts.</h3><p>Professional HR, recruitment and operational expertise, brought together with a practical approach.</p></article>
-                <article class="why-card" data-reveal><span class="why-number" aria-hidden="true">04</span><h3>Clarity that lasts.</h3><p>Organised processes that save time, create space and make everyday work feel a little less chaotic.</p></article>
-             </div>
-            </div>
-            <div class="spatial-controls approach-controls" hidden>
-                <p class="scene-hint">Four principles. One considered approach.</p>
-                <div class="scene-buttons"><button class="scene-button" type="button" data-scene="approach" data-step="-1" aria-label="Previous principle">←</button><span class="scene-count" aria-live="polite">01 | 04</span><button class="scene-button" type="button" data-scene="approach" data-step="1" aria-label="Next principle">→</button></div>
-            </div>
-          </div>
         </section>
         <section id="contact" class="contact section-space" aria-labelledby="contact-title">
             <div class="section-shell">
