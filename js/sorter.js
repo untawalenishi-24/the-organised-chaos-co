@@ -125,6 +125,7 @@ function mount({ stage, svg, read }, value) {
   return {
     set: (v) => { R = v * W; if (over) retarget(); },
     destroy: bag.dispose,
+    at: P,
   };
 }
 

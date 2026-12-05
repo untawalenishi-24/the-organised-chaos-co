@@ -26,8 +26,6 @@
 .motion-enabled .contact-item.is-visible { transform: translate3d(var(--contact-x,0px),var(--contact-y,0px),0) rotateY(var(--contact-fan,0deg)); }
 .motion-enabled main { position: relative; z-index: 1; background: var(--canvas); }
 .motion-enabled .footer { position: sticky; bottom: 0; z-index: 0; }
-.service-card > p { font-size: 16px; line-height: 1.65; color: #dcc8ad; }
-.service-card-bottom > span { font-size: 12px; }
 
 /* Controls provide a direct route through every scene, including by keyboard. */
 .spatial-controls[hidden] { display: none; }
@@ -58,24 +56,6 @@
 .story-capable .about-photo img { min-height: 0; }
 
 /* Services: the camera travels sideways through a set of dimensional panels. */
-.gallery-ready .services-layout { display: flex; flex-direction: column; gap: 18px; padding-block: 16px; }
-.gallery-ready .services-heading { position: static; width: 100%; }
-.gallery-ready .services-heading h2 { font-size: var(--fs-title); margin-top: 10px; }
-.gallery-ready .services-heading > p:not(.eyebrow) { margin-top: 10px; max-width: 400px; font-size: 14px; line-height: 1.6; }
-.gallery-ready .services-heading .text-link { margin-top: 4px; }
-.gallery-ready .service-heading-detail { display: none; }
-.gallery-ready .service-window { width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #c9a36b #4a3124; padding-block: 12px; }
-.gallery-ready .service-stack { display: flex; gap: 28px; width: 100%; padding: 0 14px; perspective: 1400px; }
-.gallery-ready .service-card { flex: 0 0 calc(100% - 28px); min-width: 0; min-height: 0; margin: 0; position: relative; top: auto; scroll-snap-align: center; transform: none; padding: 22px 25px 16px; }
-.gallery-ready .service-card h3 { font-size: var(--fs-subtitle); margin-top: 20px; }
-.gallery-ready .service-card > p { font-size: 16px; margin-top: 16px; }
-.gallery-ready .service-card-bottom { margin-top: 18px; }
-.gallery-capable .services { height: 310svh; padding-block: 0; }
-.gallery-capable .services-layout { position: sticky; top: var(--header-height); min-height: calc(100svh - var(--header-height)); justify-content: center; }
-.gallery-capable .service-window { overflow: clip; scroll-snap-type: none; perspective: 1400px; }
-.gallery-capable .service-stack { transform: translate3d(var(--service-camera-x,0px),0,0); }
-.gallery-capable .service-card { transform: translate3d(0,var(--service-lift,0px),var(--service-depth,0px)) rotateY(var(--service-turn,0deg)); backface-visibility: hidden; }
-.gallery-capable .service-card:focus-within { transform: none; z-index: 2; }
 
 
 @media (min-width: 900px) {
@@ -83,22 +63,14 @@
     .story-capable .about-track { grid-template-columns: 1fr 1fr; gap: 70px; transform: none; }
     .story-capable .about-track .about-visual { margin-left: 8px; transform: translate3d(var(--story-photo-x,0px),var(--story-photo-y,0px),var(--story-photo-depth,0px)) rotateY(var(--story-photo-turn,0deg)) scale(var(--story-photo-scale,1)); }
     .story-capable .about-track .about-content { transform: translate3d(var(--story-copy-x,0px),var(--story-copy-y,0px),0); }
-    .gallery-ready .services-heading { display: grid; grid-template-columns: 1.3fr 1fr; align-items: start; column-gap: 50px; row-gap: 8px; }
-    .gallery-ready .services-heading .eyebrow { grid-column: 1; }
-    .gallery-ready .services-heading h2 { grid-column: 1; margin: 0; }
-    .gallery-ready .services-heading > p:not(.eyebrow) { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-width: 380px; font-size: 16px; }
-    .gallery-ready .services-heading .text-link { grid-column: 2; margin: 0; justify-self: start; }
-    .gallery-ready .service-stack { gap: 56px; }
-    .gallery-ready .service-card { flex-basis: calc((100% - 120px) / 2); padding: 32px; }
-    .gallery-ready .service-card > p { font-size: 16px; }
     .scene-hint { max-width: none; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .motion-enabled .footer { position: static; }
-    .story-capable .about, .gallery-capable .services { height: auto; }
-    .story-capable .about-stage, .gallery-capable .services-layout { position: static; height: auto; min-height: 0; }
+    .story-capable .about { height: auto; }
+    .story-capable .about-stage { position: static; height: auto; min-height: 0; }
     .story-capable .about-track { display: grid; grid-template-columns: 1fr; transform: none; }
-    .story-capable .about-visual, .story-capable .about-content, .gallery-capable .service-stack, .gallery-capable .service-card { transform: none; }
+    .story-capable .about-visual, .story-capable .about-content { transform: none; }
     .motion-enabled .contact-item.is-visible { transform: none; }
 }
 
@@ -161,10 +133,9 @@
 }
 
 /* Intro paragraphs sit one clear step between headings and body copy. */
-.services-heading > p:not(.eyebrow), .gallery-ready .services-heading > p:not(.eyebrow), .journey-copy > p:last-child, .contact-heading > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
+.journey-copy > p:last-child, .contact-heading > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
 
 /* Room below the gallery so the cards' shadows are never cut into a box. */
-.gallery-ready .service-window { padding-block: 12px 30px; }
 
 /* Headings rise in word by word as they enter, from one stable reading position. */
 .motion-word { display: inline-block; vertical-align: top; overflow: clip; padding: .13em .08em .2em; margin: -.13em -.08em -.2em; }
@@ -220,21 +191,3 @@ nav a { font-size: 18px; padding-block: 12px; }
 /* Animated line icons: each draws itself in once, when its card comes into
    focus, and then holds still. Reduced motion shows them drawn. */
 @keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-
-/* What we do: each card carries its own hairline drawing, set into a recessed plate */
-.service-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "top" "title" "copy" "foot"; }
-.service-card-top { grid-area: top; }
-.service-card h3 { grid-area: title; }
-.service-card > p { grid-area: copy; }
-.service-card-bottom { grid-area: foot; }
-.service-art { grid-area: art; position: relative; height: 168px; margin-bottom: 18px; overflow: hidden; border-radius: 18px; background: #281911; box-shadow: inset 0 4px 10px #0c06047a, inset 0 -1px 0 #f3e6d30f; --hairline-plate: #281911; --hairline-hi: #f3e6d3; --hairline-edge: #d2bc9f; --hairline-mid: #94786a; --hairline-lo: #4f3b2e; --hairline-stroke: 1.05; }
-.service-art [data-hairline-slot] { position: absolute; left: 50%; top: 50%; width: 236px; transform: translate(-50%, -50%); }
-@media (min-width: 900px) and (max-width: 1179px) {
-    .service-art { height: 150px; }
-}
-@media (min-width: 1180px) {
-    .service-card { grid-template-columns: minmax(0, 1fr) clamp(140px, 15vw, 212px); column-gap: 22px; grid-template-areas: "top art" "title art" "copy copy" "foot foot"; }
-    .service-art { height: auto; aspect-ratio: 5 / 4; margin-bottom: 0; align-self: start; }
-    .service-art [data-hairline-slot] { width: 120%; }
-    .gallery-ready .service-card h3 { font-size: clamp(25px, 1.3vw + 13px, 34px); margin-top: 16px; }
-}

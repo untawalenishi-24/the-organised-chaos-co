@@ -46,12 +46,12 @@
 /* With JavaScript, steps not yet reached wait quietly; reached steps light up. */
 .process-ready .process-step:not(.is-reached) .process-text { opacity: .3; transform: translateY(8px); }
 .process-ready .process-step.is-reached .process-tile { color: var(--gold); border-color: #c9a36b66; }
-.process-ready .process-icon { opacity: .4; transition: opacity .5s ease; }
-.process-ready .process-icon > * { stroke-dasharray: 1 1; }
-.process-ready .process-step.is-reached .process-icon { opacity: 1; }
-.process-ready .process-step.is-reached .process-icon > * { animation: icon-draw 1.4s cubic-bezier(.65,0,.35,1) both; }
-.process-ready .process-step.is-reached .process-icon > :nth-child(2) { animation-delay: .2s; }
-.process-ready .process-step.is-reached .process-icon > :nth-child(n+3) { animation-delay: .4s; }
+/* Each icon sits on its tile as a faint ghost; the bright line is drawn over it when the step is reached. */
+.process-ready .icon-ghost { opacity: .34; }
+.process-ready .icon-ink > * { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.process-ready .process-step.is-reached .icon-ink > * { animation: icon-draw .7s cubic-bezier(.5,0,.2,1) both; }
+.process-ready .process-step.is-reached .icon-ink > :nth-child(2) { animation-delay: .1s; }
+.process-ready .process-step.is-reached .icon-ink > :nth-child(n+3) { animation-delay: .2s; }
 
 /* Pinned on desktop: the stage holds still while the map plays out. */
 .process.is-pinned { height: var(--process-length); padding-block: 0; }
@@ -60,5 +60,5 @@
 @keyframes icon-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
     .process-text, .process-tile { transition: none; }
-    .process-ready .process-icon > * { animation: none !important; stroke-dashoffset: 0; }
+    .process-ready .icon-ink > * { animation: none !important; stroke-dashoffset: 0; }
 }
