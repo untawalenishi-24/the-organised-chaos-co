@@ -1,10 +1,11 @@
 (() => {
     'use strict';
-    // What we do: the drawing is the stage. Each service has a line drawing and
-    // three callouts, each tied to a part of it. Scrolling walks an unseen
-    // pointer from part to part: the drawing answers, that part's callout takes
-    // the place of the last one and an arrow is drawn to the part. Only one
-    // service and one callout are on screen at a time.
+    // What we do: the drawing is the stage. Beside it sit a title and a paragraph,
+    // nothing else. Each service has a line drawing and three short labels, each
+    // tied to a part of it. Scrolling walks an unseen pointer from part to part:
+    // the drawing answers, that part's label takes the place of the last one and
+    // an arrow is drawn to the part. The scene opens on the section's own title
+    // with the first drawing at rest.
     // On wide screens the section pins and the four services share one stage;
     // elsewhere each service is its own block, driven by its place on screen.
     const section = document.querySelector('.studio');
@@ -14,8 +15,6 @@
     const header = document.querySelector('.site-header');
     const pin = section.querySelector('.studio-pin');
     const copy = section.querySelector('.studio-copy');
-    const count = section.querySelector('.studio-count');
-    const ticks = [...section.querySelectorAll('.studio-tick')];
     const wide = matchMedia('(min-width: 1000px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -104,24 +103,26 @@
         });
     }
 
+    // The opening panel's share of the scroll, in services.
+    const INTRO = .5;
     // How far through its parts a service is, from 0 to 1: rest, then one part after another.
     const stopAt = amount => (amount < .14 ? -1 : amount < .43 ? 0 : amount < .72 ? 1 : 2);
 
     function update() {
         if (pinned) {
+            // The opening panel takes a short first stretch; the services share the rest evenly.
             const travel = Math.max(section.offsetHeight - pin.offsetHeight, 1);
-            const position = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * items.length;
-            const index = Math.min(items.length - 1, Math.floor(position));
+            const position = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * (items.length + INTRO) - INTRO;
+            const index = clamp(Math.floor(position), 0, items.length - 1);
+            section.classList.toggle('is-intro', position < 0);
             if (index !== active) {
                 active = index;
                 items.forEach(item => {
                     item.element.classList.toggle('is-active', item.index === active);
                     item.hover = -1;
                 });
-                if (count) count.textContent = `${String(active + 1).padStart(2, '0')} | ${String(items.length).padStart(2, '0')}`;
-                ticks.forEach((tick, index) => tick.classList.toggle('is-active', index === active));
             }
-            items.forEach(item => { item.stop = item.index === active ? stopAt(position - active) : -1; apply(item); });
+            items.forEach(item => { item.stop = item.index === active && position >= 0 ? stopAt(position - active) : -1; apply(item); });
             return;
         }
         // Not pinned: each drawing walks through its parts as it crosses the screen.
@@ -147,9 +148,10 @@
             if (copy.offsetHeight + 24 > available) { pinned = false; section.classList.remove('is-pinned'); }
             active = -1;
         }
-        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * items.length * .9)}px`);
+        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (items.length + INTRO) * .9)}px`);
         else {
             active = -1;
+            section.classList.remove('is-intro');
             items.forEach(item => item.element.classList.add('is-active'));
         }
         items.forEach(item => { item.shown = null; });
@@ -164,13 +166,6 @@
     }
 
     items.forEach(item => {
-        // A tick jumps to its service: on the pinned stage that is a scroll position.
-        ticks[item.index]?.addEventListener('click', () => {
-            if (!pinned) return;
-            const top = section.getBoundingClientRect().top + scrollY - header.offsetHeight;
-            const travel = section.offsetHeight - pin.offsetHeight;
-            scrollTo({ top: top + travel * (item.index + .3) / items.length, behavior: 'smooth' });
-        });
         item.notes.forEach((note, index) => {
             const choose = () => { item.hover = index; apply(item); };
             const release = () => { if (item.hover === index) { item.hover = -1; apply(item); } };
