@@ -53,8 +53,8 @@
             return ((ay * t + by) * t + cy) * t;
         };
     }
-    // A step from rest gathers speed briefly and lands softly; a step taken mid-flight is already moving.
-    const fromRest = bezier(.36, 0, .12, 1);
+    // A step answers at once and lands softly: it is quick off the mark, with no slow wind-up. A step taken mid-flight is already moving.
+    const fromRest = bezier(.3, .6, .16, 1);
     const inFlight = t => 1 - (1 - t) ** 3;
 
     // Where an element sits on the page, from its layout: transforms in play do not move it.
@@ -166,7 +166,7 @@
         if (distance < 1 && !glide) { arrive(index); return; }
         leave();
         target = index;
-        glide = { from, to, start: performance.now(), duration: clamp(560 + distance / Math.max(room, 1) * 380, 760, 1500), ease: glide ? inFlight : fromRest };
+        glide = { from, to, start: performance.now(), duration: clamp(380 + distance / Math.max(room, 1) * 240, 460, 900), ease: glide ? inFlight : fromRest };
         root.classList.add('is-gliding');
         if (!frame) frame = requestAnimationFrame(tick);
     }
@@ -199,12 +199,12 @@
         const delta = event.deltaY * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? innerHeight : 1);
         const size = Math.abs(delta);
         if (now - wheelAt > 140) { armed = true; wheelSum = 0; }
-        else if (now - steppedAt > 320 && size > wheelSize * 1.35 + 6) armed = true;
+        else if (now - steppedAt > 260 && size > wheelSize * 1.35 + 6) armed = true;
         wheelAt = now;
         wheelSize = size;
         if (!armed) return;
         wheelSum = Math.sign(delta) === Math.sign(wheelSum) ? wheelSum + delta : delta;
-        if (Math.abs(wheelSum) < 24) return;
+        if (Math.abs(wheelSum) < 10) return;
         armed = false;
         steppedAt = now;
         const direction = Math.sign(wheelSum);
