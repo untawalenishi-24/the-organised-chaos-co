@@ -1,14 +1,16 @@
 /* ------------------------------------------------------------------
    One step at a time. With pager.js running, the page rests only on its
-   stops: a wheel or a key glides to the next one, a finger is snapped to
-   it by the browser. The marks below are those stops, laid down the page.
+   stops: a wheel or a key is carried to the next one on a spring, a finger
+   is snapped to it by the browser. The marks below are those stops.
    Without the script, or with reduced motion, the page scrolls as usual.
    ------------------------------------------------------------------ */
 html.is-paged { scroll-snap-type: y mandatory; scroll-padding-top: 0; scroll-behavior: auto; scrollbar-width: none; }
 html.is-paged::-webkit-scrollbar { display: none; }
 html.is-paged.is-gliding { scroll-snap-type: none; }
 .pager-marks { position: absolute; top: 0; left: 0; width: 1px; height: 0; pointer-events: none; }
-.pager-marks span { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+.pager-marks span { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+/* A firm stop always catches a swipe; the others let a strong swipe carry past. */
+.pager-marks .is-firm { scroll-snap-stop: always; }
 .pager-probe { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
 
 /* On a desktop each section is exactly one screen under the header, so a step always lands on a whole scene. */

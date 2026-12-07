@@ -26,7 +26,14 @@
         on: false, timer: 0, held: null,
     }));
     // The opening panel, then each service, in the order the scroll meets them.
-    const panels = [intro, ...items.map(item => item.element)].map(element => ({ element, offset: null }));
+    // Each carries the pieces that move: its words, with how far they slide, and its drawing.
+    const panels = [
+        { element: intro, words: [[intro, 56]], canvas: null, offset: null },
+        ...items.map(item => ({
+            element: item.element, canvas: item.canvas, offset: null,
+            words: [[item.element.querySelector('.studio-title'), 56], [item.element.querySelector('.studio-text'), 96]],
+        })),
+    ];
     const figureOf = item => window.hairlineFigures?.[item.slot.dataset.hairlineSlot];
 
     let pinned = false;
@@ -91,9 +98,16 @@
             panel.element.classList.toggle('is-near', away < 1);
             panel.element.classList.toggle('is-here', away < .5);
             if (away >= 1) return;
-            panel.element.style.setProperty('--t', offset);
-            panel.element.style.setProperty('--words', clamp(1 - away * 2.6).toFixed(3));
-            panel.element.style.setProperty('--drawing', clamp(1 - away * 1.9).toFixed(3));
+            // Set on the moving pieces themselves, so nothing else on the stage is restyled as the page travels.
+            const shown = clamp(1 - away * 2.6).toFixed(3);
+            panel.words.forEach(([element, slide]) => {
+                element.style.opacity = shown;
+                element.style.translate = `0 ${(-offset * slide).toFixed(1)}px`;
+            });
+            if (panel.canvas) {
+                panel.canvas.style.opacity = clamp(1 - away * 1.9).toFixed(3);
+                panel.canvas.style.transform = `translateY(-50%) rotate(${(-offset * 34).toFixed(2)}deg)`;
+            }
         });
         // A service passed on the way to another stays quiet: only the one the page comes to rest on plays.
         const nearest = Math.round(place);
@@ -115,7 +129,10 @@
         clearTimeout(showTimer);
         watcher?.disconnect();
         items.forEach(item => show(item, false));
-        panels.forEach(panel => { panel.offset = null; });
+        panels.forEach(panel => {
+            panel.offset = null;
+            [...panel.words.map(([element]) => element), panel.canvas].forEach(element => element?.removeAttribute('style'));
+        });
         if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (items.length + TAIL) * .9)}px`);
         else if ('IntersectionObserver' in window) {
             // Not pinned: each drawing plays when most of it is on screen, and rests when it has gone.
@@ -145,7 +162,7 @@
         if (!pinned) return null;
         const travel = section.offsetHeight - pin.offsetHeight;
         return panels.map((_, index) => index / (items.length + TAIL) * travel);
-    });
+    }, true);
 
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', measure);
