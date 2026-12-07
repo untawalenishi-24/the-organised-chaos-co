@@ -38,8 +38,8 @@
     .studio:not(.is-pinned) .studio-item .studio-text { grid-column: 1; align-self: start; }
     .studio:not(.is-pinned) .studio-canvas { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 
-    /* Pinned: the stage holds still and the panels ride the scroll. stage.js gives each panel --t, how far it is
-       from its resting place (below 0 still to come, above 0 gone by), and how much of it shows. */
+    /* Pinned: the stage holds still and the panels ride the scroll. stage.js places each panel's words and drawing
+       by how far the panel is from its resting place, and fades them as they go. */
     .studio.is-pinned { height: var(--studio-length); padding-block: 0; }
     .studio.is-pinned .studio-pin { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
     .studio.is-pinned .studio-copy { grid-column: 1; }
@@ -51,11 +51,10 @@
     .studio.is-pinned .studio-intro .studio-title { margin-top: 24px; font-size: var(--fs-display); }
     .studio.is-pinned .studio-intro .studio-text { margin-top: 24px; }
     /* Words slide past with the scroll, the paragraph a little faster than its title. */
-    .studio.is-pinned .studio-intro, .studio.is-pinned .studio-item > .studio-title, .studio.is-pinned .studio-item > .studio-text { opacity: var(--words, 0); translate: 0 calc(var(--t, 0) * -56px); }
-    .studio.is-pinned .studio-item > .studio-text { translate: 0 calc(var(--t, 0) * -96px); }
+    .studio.is-pinned .studio-intro, .studio.is-pinned .studio-item > .studio-title, .studio.is-pinned .studio-item > .studio-text { opacity: 0; will-change: translate, opacity; }
     .studio.is-pinned .studio-intro:not(.is-near), .studio.is-pinned .studio-item:not(.is-near) > * { visibility: hidden; }
     /* Drawings turn by on a wheel whose hub is over the words: one swings up and away as the next swings in from below. */
-    .studio.is-pinned .studio-canvas { position: absolute; right: 0; top: 50%; width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - 40px) * 1.25); margin: 0; opacity: var(--drawing, 0); transform-origin: -70% 50%; transform: translateY(-50%) rotate(calc(var(--t, 0) * -34deg)); pointer-events: none; will-change: transform, opacity; }
+    .studio.is-pinned .studio-canvas { position: absolute; right: 0; top: 50%; width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - 40px) * 1.25); margin: 0; opacity: 0; transform-origin: -70% 50%; transform: translateY(-50%); pointer-events: none; will-change: transform, opacity; }
     .studio.is-pinned .studio-item.is-here .studio-canvas { pointer-events: auto; }
     .studio.is-pinned .studio-figure { width: 116%; margin: -6.4% -8%; }
 }

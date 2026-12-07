@@ -22,12 +22,14 @@
     if (cover && 'IntersectionObserver' in window) {
         document.body.classList.add('cover-intro');
         header.style.transition = 'none';
-        header.classList.toggle('over-cover', cover.getBoundingClientRect().bottom > header.offsetHeight);
+        header.classList.toggle('over-cover', cover.getBoundingClientRect().bottom > header.offsetHeight + 1);
         requestAnimationFrame(() => requestAnimationFrame(() => { header.style.transition = ''; }));
         new IntersectionObserver(([entry]) => {
-            header.classList.toggle('over-cover', entry.isIntersecting);
-            if (entry.isIntersecting) closeMenu();
-        }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(cover);
+            // A cover with only a sliver left under the header has passed: the page rests exactly at its edge on the first step.
+            const over = entry.intersectionRatio > .004;
+            header.classList.toggle('over-cover', over);
+            if (over) closeMenu();
+        }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: [0, .004] }).observe(cover);
     }
 
     // Copy the email address for visitors without a mail app set up.

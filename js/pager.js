@@ -1,16 +1,18 @@
 (() => {
     'use strict';
-    // The page moves one step at a time. Every screen, and every beat inside a
-    // pinned scene, is a stop: a turn of the wheel, a key or a swipe travels to
-    // the next one, and the page never rests in between. A wheel or a key is
-    // carried by a glide drawn here; a finger is carried by the browser's own
-    // scroll snapping, on the same stops. The scroll position stays the real
-    // one, so everything that answers scrolling (the pinned scenes, the
-    // photographs) plays as the page travels.
+    // The page moves one step at a time, and the gesture leads it. Every screen,
+    // and every beat inside a pinned scene, is a stop; the page never rests in
+    // between. A wheel or trackpad moves the page with the very first turn, one
+    // to one, and once the turn is clearly going somewhere a spring carries the
+    // page on to the next stop at the speed the hand gave it. A finger is
+    // carried by the browser's own scrolling and snapping, on the same stops.
+    // The scroll position stays the real one, so everything that answers
+    // scrolling (the pinned scenes, the photographs) plays as the page travels.
     // A stop is any element marked data-stop. One that is taller than the screen
     // hands over to the data-stop elements inside it, so a section is one step on
     // a desktop and several on a phone. A pinned scene gives its own stops with
-    // pager.scene(). Reduced motion keeps ordinary scrolling.
+    // pager.scene(). A firm stop always catches a swipe; the others let a strong
+    // swipe pass. Reduced motion keeps ordinary scrolling.
     const root = document.documentElement;
     const header = document.querySelector('.site-header');
     if (!header) return;
@@ -29,33 +31,17 @@
     let stops = [];
     let current = -1;
     let target = -1;
-    let glide = null;
-    let frame = 0;
     let pending = false;
     let idle = 0;
     let touching = false;
     let room = 0;
 
-    // A CSS cubic-bezier, as a function of progress.
-    function bezier(x1, y1, x2, y2) {
-        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
-        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
-        const sampleX = t => ((ax * t + bx) * t + cx) * t;
-        const slopeX = t => (3 * ax * t + 2 * bx) * t + cx;
-        return x => {
-            let t = x;
-            for (let pass = 0; pass < 8; pass++) {
-                const slope = slopeX(t);
-                if (Math.abs(slope) < 1e-6) break;
-                t -= (sampleX(t) - x) / slope;
-            }
-            t = clamp(t);
-            return ((ay * t + by) * t + cy) * t;
-        };
-    }
-    // A step answers at once and lands softly: it is quick off the mark, with no slow wind-up. A step taken mid-flight is already moving.
-    const fromRest = bezier(.3, .6, .16, 1);
-    const inFlight = t => 1 - (1 - t) ** 3;
+    // The page under this script's hand: following a wheel turn, or on the spring to a stop.
+    let mode = 'rest';
+    let frame = 0;
+    let place = 0;
+    let origin = 0;
+    const spring = { from: 0, speed: 0, start: 0, rate: 16, at: 0, moving: 0 };
 
     // Where an element sits on the page, from its layout: transforms in play do not move it.
     const topOf = element => {
@@ -86,7 +72,7 @@
         if (!on) {
             if (frame) cancelAnimationFrame(frame);
             frame = 0;
-            glide = null;
+            mode = 'rest';
             stops = [];
             current = -1;
             marks.replaceChildren();
@@ -101,25 +87,28 @@
         const held = current >= 0 ? stops[current] : null;
         const count = stops.length;
         const list = [];
-        const add = (y, panel) => list.push({ y: clamp(Math.round(y), 0, limit), panel });
-        const walk = (element, bounds) => {
+        const add = (y, panel, firm) => list.push({ y: clamp(Math.round(y), 0, limit), panel, firm });
+        const walk = (element, bounds, first = true) => {
             if (!element.offsetParent) return;
             const start = topOf(element) - head;
-            const offsets = scenes.get(element)?.();
-            if (offsets) { offsets.forEach(offset => add(start + offset, element)); return; }
-            if (element.dataset.stop === 'top') { add(0, element); return; }
+            // The first stop of a section is firm, and so is anything marked firm.
+            const firm = first || element.dataset.stop === 'firm';
+            const scene = scenes.get(element);
+            const offsets = scene?.provider();
+            if (offsets) { offsets.forEach((offset, index) => add(start + offset, element, scene.firm || index === 0)); return; }
+            if (element.dataset.stop === 'top') { add(0, element, true); return; }
             const height = element.offsetHeight;
             const centre = start - (room - height) / 2;
             // A part is centred on the screen, but never so far that the neighbouring section shows.
-            if (height <= room + 8) { add(bounds && bounds[1] > bounds[0] ? clamp(centre, bounds[0], bounds[1]) : centre, element); return; }
+            if (height <= room + 8) { add(bounds && bounds[1] > bounds[0] ? clamp(centre, bounds[0], bounds[1]) : centre, element, firm); return; }
             const parts = [...element.querySelectorAll('[data-stop]')].filter(part => part.parentElement.closest('[data-stop]') === element);
-            if (parts.length) { parts.forEach(part => walk(part, bounds || [start, start + height - room])); return; }
+            if (parts.length) { parts.forEach((part, index) => walk(part, bounds || [start, start + height - room], first && index === 0)); return; }
             // Taller than the screen with nothing inside to stop on: walk down it a screen at a time.
             const extra = Math.ceil((height - room) / (room * .8));
-            for (let k = 0; k <= extra; k++) add(start + (height - room) * k / extra, element);
+            for (let k = 0; k <= extra; k++) add(start + (height - room) * k / extra, element, firm && k === 0);
         };
         [...document.querySelectorAll('[data-stop]')].filter(element => !element.parentElement.closest('[data-stop]')).forEach(element => walk(element));
-        const end = { y: limit, panel: document.querySelector('.footer') || document.body };
+        const end = { y: limit, panel: document.querySelector('.footer') || document.body, firm: true };
         list.push(end);
         list.sort((a, b) => a.y - b.y);
         const kept = [];
@@ -129,10 +118,11 @@
         marks.replaceChildren(...stops.map(stop => {
             const mark = document.createElement('span');
             mark.style.top = `${stop.y}px`;
+            if (stop.firm) mark.className = 'is-firm';
             return mark;
         }));
 
-        if (glide) { target = clamp(target, 0, stops.length - 1); glide.to = stops[target].y; return; }
+        if (mode !== 'rest') { target = clamp(target, 0, stops.length - 1); origin = clamp(origin, 0, stops.length - 1); return; }
         if (held) {
             // Stay on the same step when the layout changes under it.
             let index = stops.length === count ? current : stops.findIndex(stop => stop.panel === held.panel);
@@ -149,48 +139,92 @@
         requestAnimationFrame(build);
     }
 
+    // The spring: critically damped, so it starts at once, keeps the speed it is given and lands without a bounce.
+    function hold(on) {
+        root.classList.toggle('is-gliding', on);
+    }
     function tick(now) {
         frame = 0;
-        if (!glide) return;
-        const progress = clamp((now - glide.start) / glide.duration);
-        scrollTo(0, glide.from + (glide.to - glide.from) * glide.ease(progress));
-        if (progress < 1) { frame = requestAnimationFrame(tick); return; }
-        glide = null;
-        root.classList.remove('is-gliding');
-        arrive(target);
+        if (mode !== 'spring') return;
+        const goal = stops[target].y;
+        const t = Math.max(now - spring.start, 0) / 1000;
+        const decay = Math.exp(-spring.rate * t);
+        const gap = spring.from - goal;
+        const push = spring.speed + spring.rate * gap;
+        spring.at = goal + (gap + push * t) * decay;
+        spring.moving = (push - spring.rate * (gap + push * t)) * decay;
+        if (Math.abs(spring.at - goal) < .5 && Math.abs(spring.moving) < 12) {
+            scrollTo(0, goal);
+            mode = 'rest';
+            hold(false);
+            arrive(target);
+            return;
+        }
+        scrollTo(0, spring.at);
+        frame = requestAnimationFrame(tick);
     }
-    function go(index) {
+    // Send the page to a stop from wherever it is, at the speed it has (pixels a second).
+    function launch(index, speed = 0) {
         if (!pager.active || !stops.length) return;
         index = clamp(index, 0, stops.length - 1);
-        const from = scrollY, to = stops[index].y, distance = Math.abs(to - from);
-        if (distance < 1 && !glide) { arrive(index); return; }
+        const now = performance.now();
+        const from = mode === 'spring' ? spring.at : mode === 'track' ? place : scrollY;
+        if (mode === 'spring') speed += spring.moving;
+        const distance = Math.abs(stops[index].y - from);
+        if (mode === 'rest' && distance < 1) { arrive(index); return; }
         leave();
         target = index;
-        glide = { from, to, start: performance.now(), duration: clamp(380 + distance / Math.max(room, 1) * 240, 460, 900), ease: glide ? inFlight : fromRest };
-        root.classList.add('is-gliding');
+        mode = 'spring';
+        // A long way (a link across the page) takes a slower spring than a single step.
+        Object.assign(spring, { from, speed, start: now, at: from, moving: speed, rate: distance > room * 1.6 ? 9 : 16 });
+        hold(true);
         if (!frame) frame = requestAnimationFrame(tick);
     }
+    const go = index => launch(index);
     function step(direction) {
         if (!stops.length) return;
         let index;
-        if (glide) index = target + direction;
+        if (mode === 'spring') index = target + direction;
+        else if (mode === 'track') index = origin + direction;
         else if (current >= 0) index = current + direction;
         else if (direction > 0) index = stops.findIndex(stop => stop.y > scrollY + 2);
         else index = stops.length - 1 - [...stops].reverse().findIndex(stop => stop.y < scrollY - 2);
         if (index < 0 || index >= stops.length) return;
-        go(index);
+        launch(index);
     }
     // Scrolling that came from somewhere else (a finger, a focus move) has stopped: name the step, or travel to the nearest.
     function settle() {
-        if (!pager.active || glide || !stops.length) return;
+        if (!pager.active || mode !== 'rest' || !stops.length) return;
         const index = nearest();
         if (Math.abs(scrollY - stops[index].y) <= 2) arrive(index);
-        else if (!touching) go(index);
+        else if (!touching) launch(index);
     }
 
-    // A trackpad keeps sending smaller and smaller turns after the fingers lift. One gesture is one step:
-    // the next step waits for a pause, or for the turns to grow again.
-    let wheelAt = 0, wheelSize = 0, wheelSum = 0, steppedAt = 0, armed = true;
+    // The wheel. While a turn is small the page simply follows it, one to one. Once it has clearly gone
+    // somewhere the spring takes the page on to the next stop, at the turn's own speed, and the rest of
+    // that turn (a trackpad keeps sending smaller and smaller ones after the fingers lift) is spent.
+    // The next step waits for a pause, or for the turns to grow again.
+    let wheelAt = 0, wheelSize = 0, wheelSum = 0, wheelSpeed = 0, spentAt = 0, spent = false, quiet = 0;
+    function follow(delta, now, gap) {
+        if (mode === 'rest') {
+            origin = current >= 0 ? current : nearest();
+            place = scrollY;
+            mode = 'track';
+            leave();
+            hold(true);
+        }
+        // A mouse wheel turns in big notches: the page takes the first part of one at once and the spring does the rest.
+        const moved = clamp(delta, -48, 48);
+        const low = stops[Math.max(origin - 1, 0)].y, high = stops[Math.min(origin + 1, stops.length - 1)].y;
+        place = clamp(place + moved, low, high);
+        scrollTo(0, place);
+        const pace = moved / clamp(gap, 8, 40) * 1000;
+        wheelSpeed = wheelSpeed ? wheelSpeed * .5 + pace * .5 : pace;
+    }
+    function release() {
+        // The turn stopped short of a step: back to where it began.
+        if (mode === 'track') launch(origin, 0);
+    }
     addEventListener('wheel', event => {
         if (!pager.active || event.ctrlKey) return;
         if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
@@ -198,18 +232,33 @@
         const now = performance.now();
         const delta = event.deltaY * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? innerHeight : 1);
         const size = Math.abs(delta);
-        if (now - wheelAt > 140) { armed = true; wheelSum = 0; }
-        else if (now - steppedAt > 260 && size > wheelSize * 1.35 + 6) armed = true;
+        const gap = now - wheelAt;
+        if (gap > 120 || (spent && now - spentAt > 240 && size > wheelSize * 1.35 + 6)) { spent = false; wheelSum = 0; wheelSpeed = 0; }
         wheelAt = now;
         wheelSize = size;
-        if (!armed) return;
+        if (spent || !delta) return;
         wheelSum = Math.sign(delta) === Math.sign(wheelSum) ? wheelSum + delta : delta;
-        if (Math.abs(wheelSum) < 10) return;
-        armed = false;
-        steppedAt = now;
         const direction = Math.sign(wheelSum);
-        wheelSum = 0;
-        step(direction);
+        clearTimeout(quiet);
+        if (mode === 'spring') {
+            // A new turn while the page is still travelling: on to the stop after, from where the page is.
+            if (Math.abs(wheelSum) < 8) return;
+            spent = true;
+            spentAt = now;
+            step(direction);
+            return;
+        }
+        follow(delta, now, gap);
+        const next = stops[origin + direction];
+        const far = next ? clamp(Math.abs(next.y - stops[origin].y) * .1, 24, 64) : Infinity;
+        if (Math.abs(wheelSum) >= far) {
+            spent = true;
+            spentAt = now;
+            // Never slower than a gentle push, so a slow turn still arrives promptly.
+            launch(origin + direction, direction * Math.max(Math.abs(wheelSpeed), 900));
+            return;
+        }
+        quiet = setTimeout(release, 130);
     }, { passive: false });
 
     document.addEventListener('keydown', event => {
@@ -242,14 +291,22 @@
         go(index);
     });
 
-    addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    addEventListener('touchstart', () => {
+        touching = true;
+        // A finger takes the page from the spring.
+        if (mode === 'rest') return;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        mode = 'rest';
+        hold(false);
+    }, { passive: true });
     const lift = () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 160); };
     addEventListener('touchend', lift, { passive: true });
     addEventListener('touchcancel', lift, { passive: true });
     addEventListener('scroll', () => {
         if (!pager.active) return;
         if (current >= 0 && Math.abs(scrollY - stops[current].y) > 4) leave();
-        if (glide) return;
+        if (mode !== 'rest') return;
         clearTimeout(idle);
         idle = setTimeout(settle, 140);
     }, { passive: true });
@@ -257,7 +314,8 @@
     const pager = window.pager = {
         active: false,
         // A pinned scene's own stops: provider() returns distances, in pixels, from where the scene pins, or null when it is not pinned.
-        scene(element, provider) { scenes.set(element, provider); schedule(); },
+        // With firm, every one of them catches a swipe; otherwise only the first does.
+        scene(element, provider, firm = false) { scenes.set(element, { provider, firm }); schedule(); },
         refresh: schedule,
         get stops() { return stops.map(stop => ({ ...stop })); },
         // Travel to the step nearest a scroll position.
