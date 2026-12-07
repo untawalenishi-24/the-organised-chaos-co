@@ -85,7 +85,7 @@ nav a[aria-current="location"] { text-decoration: underline; text-underline-offs
 .about-content > p:not(.eyebrow) { max-width: 450px; margin-top: 20px; color: #d8c3a7; }
 .about-content > .lead { font-size: var(--fs-lead); color: var(--ink); font-weight: 500; }
 .about-content .text-link { margin-top: 21px; }
-/* Native sticky stack: normal scrolling, with no wheel interception. */
+/* What we do: see stage.css for the stage, and pager.css for how the page steps through it. */
 .services { background: var(--canvas); border-top: 1px solid var(--line); }
 /* Original leather texture, padded edges, recessed seam and raised thread. */
 .contact { background: #22150e; border-top: 1px solid var(--line); }

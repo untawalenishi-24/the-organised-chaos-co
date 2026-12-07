@@ -203,7 +203,9 @@
         if (document.body.classList.contains(scene.capability)) {
             const top = scene.section.getBoundingClientRect().top + scrollY - header.offsetHeight;
             const travel = scene.section.offsetHeight - scene.stage.offsetHeight;
-            scrollTo({ top: top + travel * index / (scene.items.length - 1), behavior: immediate || reduced.matches ? 'instant' : 'smooth' });
+            const goal = top + travel * index / (scene.items.length - 1);
+            if (window.pager?.active && !immediate) window.pager.reach(goal);
+            else scrollTo({ top: goal, behavior: immediate || reduced.matches ? 'instant' : 'smooth' });
         } else if (scene === scenes.story && wide.matches) {
             scene.items[index].scrollIntoView({ block: 'center', behavior: reduced.matches ? 'instant' : 'smooth' });
         } else {
@@ -333,6 +335,9 @@
     function scheduleFrame() {
         if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
     }
+    // The step scroller rests at the start and at the end of each pinned scene.
+    window.pager?.scene(scenes.story.section, () => (document.body.classList.contains('story-capable') ? [0, scenes.story.section.offsetHeight - scenes.story.stage.offsetHeight] : null));
+    window.pager?.scene(journey, () => (document.body.classList.contains('journey-capable') ? [0, journey.offsetHeight - journeyStage.offsetHeight] : null));
     addEventListener('scroll', scheduleFrame, { passive: true });
     addEventListener('resize', scheduleLayout);
     addEventListener('pageshow', scheduleLayout);

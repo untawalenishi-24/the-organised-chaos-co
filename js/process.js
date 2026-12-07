@@ -2,8 +2,9 @@
     'use strict';
     // Our approach as a process map. On desktop the section pins: the four tiles
     // settle into their notches, then a gold bead travels the line and each step
-    // lights up as it is reached. On phones the map runs down the page and the
-    // line fills with your reading position. Reduced motion shows every step lit.
+    // lights up as it is reached, one step of the page at a time. On phones the map
+    // runs down the page and the bead walks the line when the map comes to rest on
+    // screen. Reduced motion shows every step lit.
     const section = document.querySelector('.process');
     if (!section) return;
 
@@ -83,10 +84,42 @@
             render(settled, smooth(clamp((progress - .36) / .56)));
             return;
         }
-        // Not pinned: the line follows your reading position through the map.
+        // Not pinned: the line follows your reading position through the map, or the walk below.
         const rect = map.getBoundingClientRect();
-        render(all, clamp((innerHeight * .62 - rect.top) / Math.max(rect.height, 1)));
+        render(all, Math.max(walked, clamp((innerHeight * .62 - rect.top) / Math.max(rect.height, 1))));
     }
+
+    // Stepping through the page, a phone comes to rest on the whole map at once:
+    // the bead then walks the line by itself and lights each step in turn.
+    let walked = 0;
+    let walking = false;
+    function walk() {
+        if (walking || walked >= 1 || reduced.matches) return;
+        walking = true;
+        const from = walked, start = performance.now();
+        const frame = now => {
+            walked = Math.min(1, from + (now - start) / 2600);
+            update();
+            if (walked < 1) requestAnimationFrame(frame); else walking = false;
+        };
+        requestAnimationFrame(frame);
+    }
+    document.addEventListener('pager:arrive', event => {
+        const panel = event.detail.panel;
+        if (!pinned && panel && (panel === map || panel.contains(map))) walk();
+    });
+
+    // The step scroller's stops: the tiles scattered, then each step lit in turn with the bead on its notch.
+    const unsmooth = amount => {
+        let low = 0, high = 1;
+        for (let pass = 0; pass < 24; pass++) { const middle = (low + high) / 2; if (smooth(middle) < amount) low = middle; else high = middle; }
+        return (low + high) / 2;
+    };
+    window.pager?.scene(section, () => {
+        if (!pinned) return null;
+        const travel = section.offsetHeight - stage.offsetHeight;
+        return [0, ...steps.map((_, index) => (.366 + .56 * unsmooth(index / (steps.length - 1))) * travel)];
+    });
 
     function schedule() {
         if (pending) return;
