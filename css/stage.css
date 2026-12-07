@@ -1,8 +1,8 @@
 /* ------------------------------------------------------------------
-   What we do: the drawing is the stage. One side holds a title and a
-   paragraph, nothing else; the other holds a line drawing with one short
-   label at a time pointing at one of its parts. Scrolling walks through
-   an opening panel and then the four services.
+   What we do: the words carry the information. One side holds a title
+   and a paragraph, nothing else; the other holds a line drawing that
+   plays its own short story, with one word on it naming the service.
+   Each step shows the opening panel or one of the four services.
    Spacing scale: 8 / 12 / 16 / 24 / 32 / 48 / 64
    ------------------------------------------------------------------ */
 .studio { padding-block: 64px; overflow-x: clip; }
@@ -23,10 +23,9 @@
 .studio-leads g.is-active .lead-line { stroke-dashoffset: 0; }
 .studio-leads g.is-active .lead-head { opacity: 1; transition-delay: .4s; }
 
-/* A label. Only one is on screen at a time: the one whose part is being pointed at. */
-.studio-note { position: absolute; z-index: 1; display: block; width: max-content; max-width: min(74%, 250px); padding: 10px 16px; border: 1px solid #c9a36b66; border-radius: 12px; background: #35231a; box-shadow: 0 14px 26px -18px #0c0604e6, inset 0 1px 0 #f3e6d314; color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; text-align: left; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .45s ease, transform .6s cubic-bezier(.16,1,.3,1), visibility 0s .45s; }
+/* The one word on a drawing. It arrives with its service, and an arrow is drawn from it to the drawing's subject. */
+.studio-note { position: absolute; z-index: 1; display: block; width: max-content; max-width: min(74%, 250px); padding: 10px 16px; border: 1px solid #c9a36b66; border-radius: 12px; background: #35231a; box-shadow: 0 14px 26px -18px #0c0604e6, inset 0 1px 0 #f3e6d314; color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; text-align: left; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .45s ease, transform .6s cubic-bezier(.16,1,.3,1), visibility 0s .45s; }
 .studio-note strong { font: inherit; }
-.studio-note:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 3px; }
 .studio-note.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .studio-note[data-place^="t"] { top: 0; }
 .studio-note[data-place^="b"] { bottom: 0; }
@@ -34,8 +33,9 @@
 .studio-note[data-place$="r"] { right: 0; }
 .studio-note[data-place$="c"] { left: 36%; }
 
-/* Phones and short screens: each service is its own block of title, paragraph and drawing, with room above and below the drawing for one label. */
-.studio:not(.is-pinned) .studio-canvas { padding-block: 60px; }
+/* Phones and short screens: each service is its own block of title, paragraph and drawing, with room above the drawing for its word. */
+.studio:not(.is-pinned) .studio-canvas { margin-top: 24px; padding-top: 52px; }
+.studio:not(.is-pinned) .studio-note { top: 0; right: auto; bottom: auto; left: 0; }
 
 @media (min-width: 1000px) {
     /* Wide but not pinned: words on one side, drawing on the other, service by service. */

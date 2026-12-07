@@ -1,7 +1,8 @@
 /* Mounts each Hairline figure into its slot on the page: [data-hairline-slot="<name>"].
    The page drives the figures (see stage.js and contact.js): each one keeps its
-   projection in window.hairlineFigures so a callout can point at a part of the
-   drawing, and says which part it is answering with a 'hairline:read' event. */
+   projection and its own lap in window.hairlineFigures, so the page can point
+   at a part of the drawing and play its story, and says which part it is
+   answering with a 'hairline:read' event. */
 (() => {
   window.hairlineFigures = {};
   window.hairline = (figure) => {
@@ -22,7 +23,7 @@
       },
     };
     const handle = figure.mount({ stage, svg, read }, figure.range[1]);
-    window.hairlineFigures[figure.name] = { stage, at: handle.at };
+    window.hairlineFigures[figure.name] = { stage, at: handle.at, tour: figure.tour };
     document.dispatchEvent(new CustomEvent("hairline:ready", { detail: figure.name }));
   };
 })();

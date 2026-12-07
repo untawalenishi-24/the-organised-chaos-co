@@ -1,9 +1,9 @@
 (() => {
     'use strict';
     // Contact: a desk drawing sits among the three cards, and each card points at
-    // its thing on the desk: the letter, the globe, the calendar. As the drawing
-    // crosses the screen an unseen pointer visits each in turn; the thing lifts,
-    // its card arrives and an arrow is drawn between them. Hovering a card lifts
+    // its thing on the desk: the letter, the globe, the calendar. When the drawing
+    // is on screen an unseen pointer visits each in turn; the thing lifts, its
+    // card arrives and an arrow is drawn between them. Hovering a card lifts
     // its thing; hovering a thing lights its card. On phones the cards stay in
     // their stack below, and small labels on the drawing take the cards' place.
     const stageElement = document.querySelector('.contact-stage');
@@ -47,7 +47,8 @@
     let stop = -1;
     let hover = -1;
     let shown = null;
-    let pending = false;
+    let played = false;
+    let timer = 0;
 
     // The unseen pointer: the same pointer events a hand would send, at one of the things on the desk.
     function point(index) {
@@ -105,29 +106,33 @@
         });
     }
 
-    function update() {
-        if (reduced.matches) { stop = wide.matches ? SETTLED : -1; apply(); return; }
-        const rect = canvas.getBoundingClientRect();
-        const amount = clamp((innerHeight * .9 - rect.top) / (innerHeight * .68));
-        let next = amount < .12 ? -1 : amount < .34 ? 0 : amount < .56 ? 1 : amount < .78 ? 2 : SETTLED;
-        // Phones show one label at a time, so the last thing keeps its label.
-        if (!wide.matches) next = Math.min(next, SETTLED - 1);
+    // Where the sequence ends: every card out on a wide screen; on a phone, where
+    // one label shows at a time, the last thing keeps its label.
+    const last = () => (wide.matches ? SETTLED : SETTLED - 1);
+    function advance(next) {
         if (next !== stop) hover = -1;
         stop = next;
         apply();
+    }
+    // Once the desk is on screen the three things are visited in turn, once; the cards then stay.
+    function play() {
+        if (played) return;
+        played = true;
+        let next = 0;
+        const visit = () => {
+            advance(next);
+            if (next++ < last()) timer = setTimeout(visit, 700);
+        };
+        timer = setTimeout(visit, 350);
     }
 
     function measure() {
         stageElement.classList.add('is-staged');
         shown = null;
-        update();
+        if (reduced.matches) { clearTimeout(timer); played = true; advance(wide.matches ? SETTLED : -1); }
+        else if (played) { clearTimeout(timer); advance(last()); }
+        else apply();
         drawLeads();
-    }
-
-    function schedule() {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(() => { pending = false; update(); });
     }
 
     cards.forEach(card => {
@@ -145,7 +150,8 @@
     // A hand on the drawing takes over; when it leaves, attention goes back to where scrolling had it.
     slot.addEventListener('pointerleave', event => { if (event.isTrusted) setTimeout(() => apply(true), 40); });
 
-    addEventListener('scroll', schedule, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) play(); }, { threshold: .5 }).observe(canvas);
+    else play();
     addEventListener('resize', measure);
     addEventListener('load', measure);
     document.fonts?.ready.then(measure);

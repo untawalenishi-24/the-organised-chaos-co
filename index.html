@@ -8,23 +8,25 @@
     <title>The Organised Chaos Co. | From chaos to clarity</title>
     <link rel="preload" href="images/logo-cover.svg" as="image">
     <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261205-12">
-    <link rel="stylesheet" href="css/spatial.css?v=20261205-12">
-    <link rel="stylesheet" href="css/process.css?v=20261205-12">
-    <link rel="stylesheet" href="css/cursor.css?v=20261205-12">
-    <link rel="stylesheet" href="css/stage.css?v=20261205-12">
-    <script src="js/site.js?v=20261205-12" defer></script>
-    <script src="js/process.js?v=20261205-12" defer></script>
-    <script src="js/cursor.js?v=20261205-12" defer></script>
-    <script src="js/stage.js?v=20261205-12" defer></script>
-    <script src="js/contact.js?v=20261205-12" defer></script>
-    <script src="js/hairline-kernel.js?v=20261205-12" defer></script>
-    <script src="js/hairline-site.js?v=20261205-12" defer></script>
-    <script src="js/shortlist.js?v=20261205-12" type="module"></script>
-    <script src="js/cabinet.js?v=20261205-12" type="module"></script>
-    <script src="js/sorter.js?v=20261205-12" type="module"></script>
-    <script src="js/steps.js?v=20261205-12" type="module"></script>
-    <script src="js/desk.js?v=20261205-12" type="module"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261207-1">
+    <link rel="stylesheet" href="css/spatial.css?v=20261207-1">
+    <link rel="stylesheet" href="css/process.css?v=20261207-1">
+    <link rel="stylesheet" href="css/cursor.css?v=20261207-1">
+    <link rel="stylesheet" href="css/stage.css?v=20261207-1">
+    <link rel="stylesheet" href="css/pager.css?v=20261207-1">
+    <script src="js/pager.js?v=20261207-1" defer></script>
+    <script src="js/site.js?v=20261207-1" defer></script>
+    <script src="js/process.js?v=20261207-1" defer></script>
+    <script src="js/cursor.js?v=20261207-1" defer></script>
+    <script src="js/stage.js?v=20261207-1" defer></script>
+    <script src="js/contact.js?v=20261207-1" defer></script>
+    <script src="js/hairline-kernel.js?v=20261207-1" defer></script>
+    <script src="js/hairline-site.js?v=20261207-1" defer></script>
+    <script src="js/team.js?v=20261207-1" type="module"></script>
+    <script src="js/chart.js?v=20261207-1" type="module"></script>
+    <script src="js/belt.js?v=20261207-1" type="module"></script>
+    <script src="js/route.js?v=20261207-1" type="module"></script>
+    <script src="js/desk.js?v=20261207-1" type="module"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -42,7 +44,7 @@
         <div class="reading-progress" aria-hidden="true"></div>
     </header>
     <main id="main">
-        <section id="top" class="brand-cover" aria-label="The Organised Chaos Co.">
+        <section id="top" class="brand-cover" data-stop="top" aria-label="The Organised Chaos Co.">
             <div class="cover-texture" aria-hidden="true"></div>
             <div class="cover-inner">
                 <div class="cover-mark">
@@ -55,8 +57,8 @@
                 </div>
             </div>
         </section>
-        <section id="home" class="hero section-shell" aria-labelledby="hero-title">
-            <div class="hero-content">
+        <section id="home" class="hero section-shell" data-stop aria-labelledby="hero-title">
+            <div class="hero-content" data-stop>
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A little structure. A lot of possibility.</p>
                 <h1 id="hero-title" data-title-motion>Turning workplace chaos into <span class="clarity-word">clarity.</span></h1>
                 <p class="hero-text">Better teams. Thoughtful processes. Space to grow. We help ambitious businesses bring it all together.</p>
@@ -65,7 +67,7 @@
                     <a class="text-link" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
                 </div>
             </div>
-            <div class="hero-visual">
+            <div class="hero-visual" data-stop>
                 <div class="hero-photo"><img src="images/hero.jpg" width="1400" height="1750" alt="A laptop on linen-bound books atop a fluted stone plinth, beside a champagne coupe of pearls and soft ivory drapes" data-parallax="18"></div>
                 <div class="hero-seal" aria-hidden="true"><span>Thoughtfully</span><em>organised.</em><span>Always people first</span></div>
                 <div class="photo-note"><span class="note-dot" aria-hidden="true"></span> A calmer way to do business.</div>
@@ -76,15 +78,15 @@
                 <a href="#about">Discover the difference <span aria-hidden="true">↓</span></a>
             </div>
         </section>
-        <section id="about" class="about section-space" aria-labelledby="about-title">
+        <section id="about" class="about section-space" data-stop aria-labelledby="about-title">
           <div class="about-stage section-shell">
            <div class="story-window">
            <div class="about-track">
-            <div class="about-visual" data-reveal>
+            <div class="about-visual" data-reveal data-stop>
                 <div class="about-photo"><img src="images/about.jpg" width="1400" height="1750" loading="lazy" alt="A leather laptop sleeve, perfume, pearls and a gold compact on a walnut desk by candlelight" data-parallax="14"></div>
                 <div class="about-note" data-depth="20"><span class="eyebrow">The art of getting it together</span><p>Thoughtful details.<br>Meaningful change.</p></div>
             </div>
-            <div class="about-content" data-reveal>
+            <div class="about-content" data-reveal data-stop>
                 <p class="eyebrow"><span class="section-number">01</span> Our story</p>
                 <h2 id="about-title" data-title-motion>Good businesses<br>begin with<br>good people.</h2>
                 <p class="lead">Organised HR. Thoughtful recruitment.<br>Better business.</p>
@@ -100,7 +102,7 @@
            </div>
           </div>
         </section>
-        <section class="clarity-journey" aria-labelledby="journey-title">
+        <section class="clarity-journey" data-stop aria-labelledby="journey-title">
             <div class="journey-stage section-shell">
                 <div class="journey-copy">
                     <p class="eyebrow">From moving parts to meaningful progress</p>
@@ -123,58 +125,50 @@
                 </div>
             </div>
         </section>
-        <section id="services" class="services studio" aria-labelledby="services-title">
+        <section id="services" class="services studio" data-stop aria-labelledby="services-title">
             <div class="section-shell studio-pin">
                 <div class="studio-copy">
                     <p class="eyebrow"><span class="section-number">02</span> What we do</p>
                     <div class="studio-panels">
-                        <div class="studio-intro">
+                        <div class="studio-intro" data-stop>
                             <h2 id="services-title" class="studio-title" data-title-motion>Consider it organised.</h2>
                             <p class="studio-text">Thoughtful support for your people, processes and next chapter.</p>
                         </div>
                         <ol class="studio-list" role="list">
-                            <li class="studio-item is-active">
+                            <li class="studio-item is-active" data-stop>
                                 <h3 class="studio-title">Thoughtful recruitment.</h3>
                                 <p class="studio-text">Finding exceptional people who fit your business. A considered approach to building a team that belongs, contributes and grows with you.</p>
                                 <div class="studio-canvas">
-                                    <div class="studio-figure" data-hairline-slot="shortlist"></div>
+                                    <div class="studio-figure" data-hairline-slot="team"></div>
                                     <svg class="studio-leads" aria-hidden="true"></svg>
-                                    <button class="studio-note" type="button" data-place="tr" data-aim="33 2.4 46.6" data-tip="35 14 70">Exceptional people</button>
-                                    <button class="studio-note" type="button" data-place="tl" data-aim="33 30.4 46.6" data-tip="15 42 70">A considered approach</button>
-                                    <button class="studio-note" type="button" data-place="bl" data-aim="33 58.4 46.6" data-tip="3 70 44">A team that belongs</button>
+                                    <span class="studio-note" aria-hidden="true" data-place="bl" data-tip="4.5 16 21">Recruitment</span>
                                 </div>
                             </li>
-                            <li class="studio-item">
+                            <li class="studio-item" data-stop>
                                 <h3 class="studio-title">Human-centred HR support.</h3>
                                 <p class="studio-text">Practical HR guidance for growing organisations. Bring clarity to your workplace processes while keeping your people at the heart of every decision.</p>
                                 <div class="studio-canvas">
-                                    <div class="studio-figure" data-hairline-slot="cabinet"></div>
+                                    <div class="studio-figure" data-hairline-slot="chart"></div>
                                     <svg class="studio-leads" aria-hidden="true"></svg>
-                                    <button class="studio-note" type="button" data-place="tr" data-aim="41.6 19 52" data-tip="55 19 67">Practical HR guidance</button>
-                                    <button class="studio-note" type="button" data-place="br" data-aim="41.6 19 32" data-tip="65.6 19 32">Clearer processes</button>
-                                    <button class="studio-note" type="button" data-place="bl" data-aim="41.6 19 12" data-tip="65.6 30 12">People at the heart</button>
+                                    <span class="studio-note" aria-hidden="true" data-place="tr" data-tip="45 14 19">HR</span>
                                 </div>
                             </li>
-                            <li class="studio-item">
+                            <li class="studio-item" data-stop>
                                 <h3 class="studio-title">Better business operations.</h3>
                                 <p class="studio-text">Creating organised systems that help businesses run smoothly. Turn everyday complexity into considered processes, so you can focus on what comes next.</p>
                                 <div class="studio-canvas">
-                                    <div class="studio-figure" data-hairline-slot="sorter"></div>
+                                    <div class="studio-figure" data-hairline-slot="belt"></div>
                                     <svg class="studio-leads" aria-hidden="true"></svg>
-                                    <button class="studio-note" type="button" data-place="tl" data-aim="15 22 0" data-tip="15 22 40">Everyday complexity</button>
-                                    <button class="studio-note" type="button" data-place="bl" data-aim="75 22 0" data-tip="75 47 0">Organised systems</button>
-                                    <button class="studio-note" type="button" data-place="tr" data-aim="135 22 0" data-tip="135 22 31">Room to focus</button>
+                                    <span class="studio-note" aria-hidden="true" data-place="tr" data-tip="132 20 30">Operations</span>
                                 </div>
                             </li>
-                            <li class="studio-item">
+                            <li class="studio-item" data-stop>
                                 <h3 class="studio-title">People-first strategy.</h3>
                                 <p class="studio-text">Building workplaces where people enjoy coming to work. Connect your business ambitions with a thoughtful approach to your team and its future.</p>
                                 <div class="studio-canvas">
-                                    <div class="studio-figure" data-hairline-slot="steps"></div>
+                                    <div class="studio-figure" data-hairline-slot="route"></div>
                                     <svg class="studio-leads" aria-hidden="true"></svg>
-                                    <button class="studio-note" type="button" data-place="tl" data-aim="9 109 6" data-tip="9 109 64">Workplaces people enjoy</button>
-                                    <button class="studio-note" type="button" data-place="tl" data-aim="9 59 15.5" data-tip="9 59 64">Your business ambitions</button>
-                                    <button class="studio-note" type="button" data-place="tc" data-aim="9 9 27" data-tip="9 9 64">Your team’s future</button>
+                                    <span class="studio-note" aria-hidden="true" data-place="tr" data-tip="7 7 46">Strategy</span>
                                 </div>
                             </li>
                         </ol>
@@ -182,9 +176,9 @@
                 </div>
             </div>
         </section>
-        <section id="why-us" class="why-us process section-space" aria-labelledby="why-title">
+        <section id="why-us" class="why-us process section-space" data-stop aria-labelledby="why-title">
             <div class="process-stage section-shell">
-                <div class="process-head">
+                <div class="process-head" data-stop>
                     <div class="process-intro" data-reveal>
                         <p class="eyebrow"><span class="section-number">03</span> Our approach</p>
                         <h2 id="why-title" data-title-motion>A little more considered.<br>A lot more you.</h2>
@@ -195,7 +189,7 @@
                         <div class="process-note" data-depth="14"><p>Thoughtful support.<br>Tangible progress.</p></div>
                     </div>
                 </div>
-                <div class="process-map">
+                <div class="process-map" data-stop>
                     <div class="process-track" aria-hidden="true"><span class="process-fill"></span><span class="process-bead"></span></div>
                     <ol class="process-steps" role="list">
                     <li class="process-step" style="--i: 0">
@@ -218,45 +212,47 @@
                 </div>
             </div>
         </section>
-        <section id="contact" class="contact section-space" aria-labelledby="contact-title">
+        <section id="contact" class="contact section-space" data-stop aria-labelledby="contact-title">
             <div class="section-shell">
-                <div class="contact-intro">
-                    <div class="contact-heading" data-reveal>
+                <div class="contact-intro" data-stop>
+                    <div class="contact-heading" data-reveal data-stop>
                         <p class="eyebrow"><span class="section-number">04</span> Your next chapter</p>
                         <h2 id="contact-title" data-title-motion>Let’s make room<br>for what’s next.</h2>
                         <p>Building your HR function, hiring your next employee, or finding a better way to work? Let’s organise it, together.</p>
                     </div>
-                    <div class="contact-visual" data-reveal>
+                    <div class="contact-visual" data-reveal data-stop>
                         <div class="contact-photo"><img src="images/contact.jpg" width="1400" height="1750" loading="lazy" alt="A sealed ivory envelope and a gold fountain pen on a walnut desk, with a brass globe, a leather diary and a candle behind" data-parallax="12"></div>
                         <div class="photo-caption" data-depth="12"><span class="note-dot" aria-hidden="true"></span> We look forward to hearing from you.</div>
                     </div>
                 </div>
-                <div class="contact-details contact-stage">
-                    <div class="contact-canvas">
-                        <div class="contact-figure" data-hairline-slot="desk"></div>
-                        <svg class="studio-leads contact-leads" aria-hidden="true"></svg>
+                <div class="contact-board" data-stop>
+                    <div class="contact-details contact-stage">
+                        <div class="contact-canvas" data-stop>
+                            <div class="contact-figure" data-hairline-slot="desk"></div>
+                            <svg class="studio-leads contact-leads" aria-hidden="true"></svg>
+                        </div>
+                        <div class="contact-item is-linked contact-write" data-reveal data-stop data-part="letter" data-place="bl" data-aim="22 62 15" data-tip="22 77 16">
+                            <span class="contact-card-label"><span class="num">01</span> | A conversation starts here</span><h3 class="contact-card-title">Write to us.</h3>
+                            <span class="contact-email">untawale.nishi@<wbr>gmail.com</span>
+                            <span class="contact-actions">
+                                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=untawale.nishi@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
+                                <button class="copy-email" type="button" data-copy="untawale.nishi@gmail.com" hidden>Copy address</button>
+                                <span class="copy-status" role="status" aria-live="polite"></span>
+                            </span>
+                            <a class="contact-card-bottom card-link" href="mailto:untawale.nishi@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="contact-item contact-where" data-reveal data-stop data-part="globe" data-place="tl" data-aim="22 22 29" data-tip="22 22 45">
+                            <span class="contact-card-label"><span class="num">02</span> | Close, wherever you are</span><h3 class="contact-card-title">Here &amp; everywhere.</h3>
+                            <p>Serving clients across India,<br>with online consultancy worldwide.</p><span class="contact-card-bottom">Based in India. Connected worldwide.</span>
+                        </div>
+                        <div class="contact-item is-linked contact-talk" data-reveal data-stop data-part="calendar" data-place="br" data-aim="62 22 16" data-tip="77 22 17">
+                            <span class="contact-card-label"><span class="num">03</span> | A little clarity awaits</span><h3 class="contact-card-title">Let’s talk it through.</h3>
+                            <span>Pick a time that suits you.<br>We’ll explore what comes next.</span>
+                            <a class="contact-card-bottom card-link" href="https://cal.com/theorganisedchaosco" target="_blank" rel="noopener">Book a discovery call <span aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
-                    <div class="contact-item is-linked contact-write" data-reveal data-part="letter" data-place="bl" data-aim="22 62 15" data-tip="22 77 16">
-                        <span class="contact-card-label"><span class="num">01</span> | A conversation starts here</span><h3 class="contact-card-title">Write to us.</h3>
-                        <span class="contact-email">untawale.nishi@<wbr>gmail.com</span>
-                        <span class="contact-actions">
-                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=untawale.nishi@gmail.com" target="_blank" rel="noopener">Open in Gmail</a>
-                            <button class="copy-email" type="button" data-copy="untawale.nishi@gmail.com" hidden>Copy address</button>
-                            <span class="copy-status" role="status" aria-live="polite"></span>
-                        </span>
-                        <a class="contact-card-bottom card-link" href="mailto:untawale.nishi@gmail.com">Send an email <span aria-hidden="true">↗</span></a>
-                    </div>
-                    <div class="contact-item contact-where" data-reveal data-part="globe" data-place="tl" data-aim="22 22 29" data-tip="22 22 45">
-                        <span class="contact-card-label"><span class="num">02</span> | Close, wherever you are</span><h3 class="contact-card-title">Here &amp; everywhere.</h3>
-                        <p>Serving clients across India,<br>with online consultancy worldwide.</p><span class="contact-card-bottom">Based in India. Connected worldwide.</span>
-                    </div>
-                    <div class="contact-item is-linked contact-talk" data-reveal data-part="calendar" data-place="br" data-aim="62 22 16" data-tip="77 22 17">
-                        <span class="contact-card-label"><span class="num">03</span> | A little clarity awaits</span><h3 class="contact-card-title">Let’s talk it through.</h3>
-                        <span>Pick a time that suits you.<br>We’ll explore what comes next.</span>
-                        <a class="contact-card-bottom card-link" href="https://cal.com/theorganisedchaosco" target="_blank" rel="noopener">Book a discovery call <span aria-hidden="true">↗</span></a>
-                    </div>
+                    <p class="contact-note">Calls are booked through Cal.com. No email app? Open the address in Gmail or copy it.</p>
                 </div>
-                <p class="contact-note">Calls are booked through Cal.com. No email app? Open the address in Gmail or copy it.</p>
             </div>
         </section>
     </main>
