@@ -1,47 +1,35 @@
 (() => {
     'use strict';
-    // What we do: the words carry the information and the drawing illustrates it.
-    // Beside each drawing sit a title and a paragraph, nothing else; on the
-    // drawing sits one word naming the service, with an arrow to its subject.
-    // When a service arrives, an unseen pointer plays the drawing's own short
-    // story once and holds on its last picture. A hand on the drawing takes over.
-    // On wide screens the section pins: an opening panel and the four services
-    // share one stage, one step each. Elsewhere each service is its own block.
+    // What we do: an opening panel of words alone, then the four services. Each
+    // service is a title and a paragraph beside a line drawing that tells the
+    // same thing; nothing is written on the drawings. When a service comes to
+    // rest, an unseen pointer plays its drawing's short story once and holds on
+    // the last picture. A hand on the drawing takes over.
+    // On wide screens the section pins and the panels ride the scroll itself:
+    // the words slide past and the drawings turn by on a wheel, so the page
+    // answers every bit of travel. Elsewhere each service is its own block.
     const section = document.querySelector('.studio');
     if (!section) return;
 
-    const NS = 'http://www.w3.org/2000/svg';
     const header = document.querySelector('.site-header');
     const pin = section.querySelector('.studio-pin');
     const copy = section.querySelector('.studio-copy');
+    const intro = section.querySelector('.studio-intro');
     const wide = matchMedia('(min-width: 1000px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-    const numbers = text => text.trim().split(/\s+/).map(Number);
 
-    const items = [...section.querySelectorAll('.studio-item')].map((element, index) => {
-        const leads = element.querySelector('.studio-leads');
-        const label = element.querySelector('.studio-note');
-        const group = document.createElementNS(NS, 'g');
-        const line = document.createElementNS(NS, 'path');
-        const head = document.createElementNS(NS, 'path');
-        line.setAttribute('class', 'lead-line');
-        line.setAttribute('pathLength', '1');
-        head.setAttribute('class', 'lead-head');
-        group.append(line, head);
-        leads.append(group);
-        return {
-            element, index, leads, label, group, line, head,
-            tip: numbers(label.dataset.tip),
-            canvas: element.querySelector('.studio-canvas'),
-            slot: element.querySelector('[data-hairline-slot]'),
-            on: false, timer: 0, held: null,
-        };
-    });
+    const items = [...section.querySelectorAll('.studio-item')].map((element, index) => ({
+        element, index,
+        canvas: element.querySelector('.studio-canvas'),
+        slot: element.querySelector('[data-hairline-slot]'),
+        on: false, timer: 0, held: null,
+    }));
+    // The opening panel, then each service, in the order the scroll meets them.
+    const panels = [intro, ...items.map(item => item.element)].map(element => ({ element, offset: null }));
     const figureOf = item => window.hairlineFigures?.[item.slot.dataset.hairlineSlot];
 
     let pinned = false;
-    let active = -1;
     let wanted = -1;
     let showTimer = 0;
     let pending = false;
@@ -75,101 +63,70 @@
             point(item, item.held);
             if (++next < spots.length) item.timer = setTimeout(visit, DWELL);
         };
-        item.timer = setTimeout(visit, 450);
+        item.timer = setTimeout(visit, 250);
     }
     function show(item, on) {
         if (item.on === on) return;
         item.on = on;
-        item.label.classList.toggle('is-active', on);
-        item.group.classList.toggle('is-active', on);
         if (on) { play(item); return; }
         clearTimeout(item.timer);
         item.held = null;
         point(item, null);
     }
 
-    // The arrow: from the side of the word that faces the drawing's subject, to the subject, in the canvas's own pixels.
-    function drawLeads() {
-        items.forEach(item => {
-            const figure = figureOf(item);
-            const width = item.canvas.offsetWidth, height = item.canvas.offsetHeight;
-            if (!figure || !width) return;
-            // Layout positions, not screen ones: a word waiting to appear is shifted by a transform.
-            const stage = figure.stage;
-            item.leads.setAttribute('viewBox', `0 0 ${width} ${height}`);
-            const [sx, sy] = figure.at(...item.tip);
-            const tip = [stage.offsetLeft + sx / 400 * stage.offsetWidth, stage.offsetTop + sy / 320 * stage.offsetHeight];
-            const card = item.label;
-            const left = card.offsetLeft, right = left + card.offsetWidth, top = card.offsetTop, bottom = top + card.offsetHeight;
-            const midX = (left + right) / 2, midY = (top + bottom) / 2;
-            let start, shoulder;
-            if (tip[0] > right + 12) { start = [right, midY]; shoulder = [right + 14, midY]; }
-            else if (tip[0] < left - 12) { start = [left, midY]; shoulder = [left - 14, midY]; }
-            else if (tip[1] > bottom) { start = [midX, bottom]; shoulder = [midX, bottom + 10]; }
-            else { start = [midX, top]; shoulder = [midX, top - 10]; }
-            const angle = Math.atan2(tip[1] - shoulder[1], tip[0] - shoulder[0]);
-            const end = [tip[0] - Math.cos(angle) * 5, tip[1] - Math.sin(angle) * 5];
-            const wing = turn => [end[0] - Math.cos(angle + turn) * 8, end[1] - Math.sin(angle + turn) * 8];
-            const f = pair => pair.map(value => value.toFixed(1)).join(' ');
-            item.line.setAttribute('d', `M${f(start)}L${f(shoulder)}L${f(end)}`);
-            item.head.setAttribute('d', `M${f(wing(.42))}L${f(end)}L${f(wing(-.42))}`);
-        });
-    }
-
-    // The opening panel's share of the scroll, in services.
-    const INTRO = .5;
+    // The pin holds a little past the last service, so it leaves still in view.
+    const TAIL = .3;
 
     function update() {
         if (!pinned) return;
-        // The opening panel takes a short first stretch; the services share the rest evenly.
+        // One unit of travel per step: 0 is the opening panel, 1 the first service, and so on.
         const travel = Math.max(section.offsetHeight - pin.offsetHeight, 1);
-        const position = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * (items.length + INTRO) - INTRO;
-        const index = clamp(Math.floor(position), 0, items.length - 1);
-        section.classList.toggle('is-intro', position < 0);
-        if (index !== active) {
-            active = index;
-            items.forEach(item => item.element.classList.toggle('is-active', item.index === active));
-        }
+        const place = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * (items.length + TAIL);
+        panels.forEach((panel, index) => {
+            // How far this panel is from its resting place: below 0 it is still to come, above 0 it has gone by.
+            const offset = Math.round((place - index) * 1000) / 1000;
+            if (offset === panel.offset) return;
+            panel.offset = offset;
+            const away = Math.abs(offset);
+            panel.element.classList.toggle('is-near', away < 1);
+            panel.element.classList.toggle('is-here', away < .5);
+            if (away >= 1) return;
+            panel.element.style.setProperty('--t', offset);
+            panel.element.style.setProperty('--words', clamp(1 - away * 2.6).toFixed(3));
+            panel.element.style.setProperty('--drawing', clamp(1 - away * 1.9).toFixed(3));
+        });
         // A service passed on the way to another stays quiet: only the one the page comes to rest on plays.
-        const want = position < 0 ? -1 : index;
+        const nearest = Math.round(place);
+        const want = nearest >= 1 && Math.abs(place - nearest) < .1 ? nearest - 1 : -1;
         if (want === wanted) return;
         wanted = want;
         clearTimeout(showTimer);
         items.forEach(item => { if (item.index !== want) show(item, false); });
-        if (want >= 0) showTimer = setTimeout(() => show(items[want], true), 260);
+        if (want >= 0) showTimer = setTimeout(() => show(items[want], true), 180);
     }
 
     function measure() {
-        section.classList.remove('is-pinned');
         const available = innerHeight - header.offsetHeight;
         pinned = wide.matches && !reduced.matches && available >= 600;
         section.classList.toggle('is-pinned', pinned);
-        // The words must fit beside the stage with one service open, or the section does not pin.
-        if (pinned) {
-            items.forEach(item => item.element.classList.toggle('is-active', item.index === Math.max(active, 0)));
-            if (copy.offsetHeight + 24 > available) { pinned = false; section.classList.remove('is-pinned'); }
-        }
-        active = -1;
+        // The words must fit beside the stage, or the section does not pin.
+        if (pinned && copy.offsetHeight + 24 > available) { pinned = false; section.classList.remove('is-pinned'); }
         wanted = -1;
         clearTimeout(showTimer);
         watcher?.disconnect();
         items.forEach(item => show(item, false));
-        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (items.length + INTRO) * .9)}px`);
-        else {
-            section.classList.remove('is-intro');
-            items.forEach(item => item.element.classList.add('is-active'));
+        panels.forEach(panel => { panel.offset = null; });
+        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (items.length + TAIL) * .9)}px`);
+        else if ('IntersectionObserver' in window) {
             // Not pinned: each drawing plays when most of it is on screen, and rests when it has gone.
-            if ('IntersectionObserver' in window) {
-                watcher = new IntersectionObserver(entries => entries.forEach(entry => {
-                    const item = items.find(candidate => candidate.canvas === entry.target);
-                    if (entry.intersectionRatio >= .55) show(item, true);
-                    else if (entry.intersectionRatio < .15) show(item, false);
-                }), { threshold: [.15, .55] });
-                items.forEach(item => watcher.observe(item.canvas));
-            } else items.forEach(item => show(item, true));
-        }
+            watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+                const item = items.find(candidate => candidate.canvas === entry.target);
+                if (entry.intersectionRatio >= .55) show(item, true);
+                else if (entry.intersectionRatio < .15) show(item, false);
+            }), { threshold: [.15, .55] });
+            items.forEach(item => watcher.observe(item.canvas));
+        } else items.forEach(item => show(item, true));
         update();
-        drawLeads();
     }
 
     function schedule() {
@@ -187,7 +144,7 @@
     window.pager?.scene(section, () => {
         if (!pinned) return null;
         const travel = section.offsetHeight - pin.offsetHeight;
-        return [0, ...items.map(item => (item.index + .5 + INTRO) / (items.length + INTRO) * travel)];
+        return panels.map((_, index) => index / (items.length + TAIL) * travel);
     });
 
     addEventListener('scroll', schedule, { passive: true });
