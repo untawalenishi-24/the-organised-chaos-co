@@ -8,25 +8,26 @@
     <title>The Organised Chaos Co. | From chaos to clarity</title>
     <link rel="preload" href="images/logo-cover.svg" as="image">
     <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=20261209-1">
-    <link rel="stylesheet" href="css/spatial.css?v=20261209-1">
-    <link rel="stylesheet" href="css/process.css?v=20261209-1">
-    <link rel="stylesheet" href="css/cursor.css?v=20261209-1">
-    <link rel="stylesheet" href="css/stage.css?v=20261209-1">
-    <link rel="stylesheet" href="css/pager.css?v=20261209-1">
-    <script src="js/pager.js?v=20261209-1" defer></script>
-    <script src="js/site.js?v=20261209-1" defer></script>
-    <script src="js/process.js?v=20261209-1" defer></script>
-    <script src="js/cursor.js?v=20261209-1" defer></script>
-    <script src="js/stage.js?v=20261209-1" defer></script>
-    <script src="js/contact.js?v=20261209-1" defer></script>
-    <script src="js/hairline-kernel.js?v=20261209-1" defer></script>
-    <script src="js/hairline-site.js?v=20261209-1" defer></script>
-    <script src="js/search.js?v=20261209-1" type="module"></script>
-    <script src="js/heart.js?v=20261209-1" type="module"></script>
-    <script src="js/belt.js?v=20261209-1" type="module"></script>
-    <script src="js/route.js?v=20261209-1" type="module"></script>
-    <script src="js/desk.js?v=20261209-1" type="module"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261209-2">
+    <link rel="stylesheet" href="css/spatial.css?v=20261209-2">
+    <link rel="stylesheet" href="css/process.css?v=20261209-2">
+    <link rel="stylesheet" href="css/cursor.css?v=20261209-2">
+    <link rel="stylesheet" href="css/stage.css?v=20261209-2">
+    <link rel="stylesheet" href="css/pager.css?v=20261209-2">
+    <script src="js/pager.js?v=20261209-2" defer></script>
+    <script src="js/rail.js?v=20261209-2" defer></script>
+    <script src="js/site.js?v=20261209-2" defer></script>
+    <script src="js/process.js?v=20261209-2" defer></script>
+    <script src="js/cursor.js?v=20261209-2" defer></script>
+    <script src="js/stage.js?v=20261209-2" defer></script>
+    <script src="js/contact.js?v=20261209-2" defer></script>
+    <script src="js/hairline-kernel.js?v=20261209-2" defer></script>
+    <script src="js/hairline-site.js?v=20261209-2" defer></script>
+    <script src="js/search.js?v=20261209-2" type="module"></script>
+    <script src="js/heart.js?v=20261209-2" type="module"></script>
+    <script src="js/belt.js?v=20261209-2" type="module"></script>
+    <script src="js/route.js?v=20261209-2" type="module"></script>
+    <script src="js/desk.js?v=20261209-2" type="module"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -41,8 +42,16 @@
                 <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
             </nav>
         </div>
-        <div class="reading-progress" aria-hidden="true"></div>
     </header>
+    <aside class="section-rail" aria-label="Sections">
+        <ol>
+            <li><a href="#top" data-rail="#top #home"><span class="rail-label">Home</span><span class="rail-dot" aria-hidden="true"></span></a></li>
+            <li><a href="#about" data-rail="#about .clarity-journey"><span class="rail-label"><span class="num">01</span> Our story</span><span class="rail-dot" aria-hidden="true"></span></a></li>
+            <li><a href="#services" data-rail="#services"><span class="rail-label"><span class="num">02</span> What we do</span><span class="rail-dot" aria-hidden="true"></span></a></li>
+            <li><a href="#why-us" data-rail="#why-us"><span class="rail-label"><span class="num">03</span> Our approach</span><span class="rail-dot" aria-hidden="true"></span></a></li>
+            <li><a href="#contact" data-rail="#contact .footer"><span class="rail-label"><span class="num">04</span> Let’s talk</span><span class="rail-dot" aria-hidden="true"></span></a></li>
+        </ol>
+    </aside>
     <main id="main">
         <section id="top" class="brand-cover" data-stop="top" aria-label="The Organised Chaos Co.">
             <div class="cover-inner">
@@ -59,7 +68,7 @@
         <section id="home" class="hero section-shell" data-stop aria-labelledby="hero-title">
             <div class="hero-content" data-stop>
                 <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A little structure. A lot of possibility.</p>
-                <h1 id="hero-title" data-title-motion>Turning workplace chaos into <span class="clarity-word">clarity.</span></h1>
+                <h1 id="hero-title" data-title-motion>Turning workplace chaos into clarity.</h1>
                 <p class="hero-text">Better teams. Thoughtful processes. Space to grow. We help ambitious businesses bring it all together.</p>
                 <div class="hero-actions">
                     <a class="button button-dark" href="https://cal.com/theorganisedchaosco" target="_blank" rel="noopener">Book a discovery call <span class="button-arrow" aria-hidden="true">↗</span></a>

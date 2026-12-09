@@ -200,10 +200,11 @@
         else if (!touching) launch(index);
     }
 
-    // The wheel. While a turn is small the page simply follows it, one to one. Once it has clearly gone
-    // somewhere the spring takes the page on to the next stop, at the turn's own speed, and the rest of
-    // that turn (a trackpad keeps sending smaller and smaller ones after the fingers lift) is spent.
-    // The next step waits for a pause, or for the turns to grow again.
+    // The wheel. A light touch is enough: the page follows the first few pixels of a turn one to one, and
+    // as soon as the turn has gone a little way (a tenth of a mouse notch's worth, or a short brush of a
+    // trackpad) the spring takes the page on to the next stop at the turn's own speed. The rest of that
+    // turn (a trackpad keeps sending smaller and smaller ones after the fingers lift) is spent. The next
+    // step needs only a short pause, or a fresh turn that is stronger than the tail of the last.
     let wheelAt = 0, wheelSize = 0, wheelSum = 0, wheelSpeed = 0, spentAt = 0, spent = false, quiet = 0;
     function follow(delta, now, gap) {
         if (mode === 'rest') {
@@ -233,7 +234,7 @@
         const delta = event.deltaY * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? innerHeight : 1);
         const size = Math.abs(delta);
         const gap = now - wheelAt;
-        if (gap > 120 || (spent && now - spentAt > 240 && size > wheelSize * 1.35 + 6)) { spent = false; wheelSum = 0; wheelSpeed = 0; }
+        if (gap > 90 || (spent && now - spentAt > 160 && size > wheelSize * 1.2 + 3)) { spent = false; wheelSum = 0; wheelSpeed = 0; }
         wheelAt = now;
         wheelSize = size;
         if (spent || !delta) return;
@@ -242,7 +243,7 @@
         clearTimeout(quiet);
         if (mode === 'spring') {
             // A new turn while the page is still travelling: on to the stop after, from where the page is.
-            if (Math.abs(wheelSum) < 8) return;
+            if (Math.abs(wheelSum) < 4) return;
             spent = true;
             spentAt = now;
             step(direction);
@@ -250,7 +251,7 @@
         }
         follow(delta, now, gap);
         const next = stops[origin + direction];
-        const far = next ? clamp(Math.abs(next.y - stops[origin].y) * .1, 24, 64) : Infinity;
+        const far = next ? clamp(Math.abs(next.y - stops[origin].y) * .03, 10, 24) : Infinity;
         if (Math.abs(wheelSum) >= far) {
             spent = true;
             spentAt = now;
@@ -258,7 +259,7 @@
             launch(origin + direction, direction * Math.max(Math.abs(wheelSpeed), 900));
             return;
         }
-        quiet = setTimeout(release, 130);
+        quiet = setTimeout(release, 160);
     }, { passive: false });
 
     document.addEventListener('keydown', event => {

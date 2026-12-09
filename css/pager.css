@@ -20,6 +20,8 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
     .is-paged .hero-footnote { margin-top: clamp(14px, 3svh, 44px); }
     .is-paged .about { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
     .is-paged .contact { padding-block: 0; }
+    /* Our approach is one screen: the heading and the whole map together. */
+    .is-paged .process { display: grid; align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
     .is-paged .contact-intro, .is-paged .contact-board { min-height: calc(100svh - var(--header-height)); align-content: center; padding-block: 24px; }
     .is-paged .contact-board { display: grid; }
     .is-paged .contact-board .contact-details { margin-top: 0; }
@@ -39,4 +41,42 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
         @keyframes scene-arrive { from { opacity: .25; scale: .965; } }
         @keyframes scene-recede { to { opacity: .2; scale: .965; } }
     }
+}
+
+/* ------------------------------------------------------------------
+   The section list, always at the right edge: a thin line with one dot per
+   section, the current one lit in gold. On wide screens each dot carries its
+   name; on smaller ones the dots stand alone and a name shows on hover. It
+   arrives with the header once the logo cover has passed.
+   ------------------------------------------------------------------ */
+.section-rail { position: fixed; z-index: 15; top: calc(50% + var(--header-height) / 2); right: 2px; translate: 0 -50%; transition: opacity .4s, translate .5s cubic-bezier(.16,1,.3,1), visibility 0s; }
+.site-header.over-cover ~ .section-rail { opacity: 0; visibility: hidden; translate: 8px -50%; transition: opacity .25s, translate .35s ease-in, visibility 0s .35s; }
+.section-rail ol { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+.section-rail ol::before { content: ""; position: absolute; top: 17px; bottom: 17px; right: 8px; width: 1px; background: #f3e6d326; }
+.section-rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 34px; color: var(--muted); text-decoration: none; }
+.rail-dot { position: relative; flex: none; display: grid; place-items: center; width: 17px; height: 17px; }
+.rail-dot::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #b39a7d; box-shadow: 0 0 0 3px var(--canvas); transition: width .3s, height .3s, background-color .3s, box-shadow .3s; }
+.section-rail a.is-current .rail-dot::before { width: 7px; height: 7px; background: var(--gold); box-shadow: 0 0 0 3px var(--canvas), 0 0 0 4px #c9a36b80; }
+.rail-label { font-size: 10px; font-weight: 500; line-height: 1; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; transition: color .3s, opacity .3s; }
+.rail-label .num { margin-right: 4px; font-size: 12px; letter-spacing: 0; color: var(--gold); }
+.section-rail a.is-current .rail-label { color: var(--ink); }
+.section-rail a:focus-visible { outline: 2px solid #c9a36b; outline-offset: 2px; border-radius: 4px; }
+
+/* Smaller screens: the dots alone; a name shows beside its dot on hover or focus. */
+@media (max-width: 1359px) {
+    .rail-label { position: absolute; right: calc(100% + 6px); padding: 7px 10px; border: 1px solid #f3e6d31a; border-radius: 8px; background: var(--canvas); box-shadow: 0 8px 18px -10px #0c0604cc; opacity: 0; pointer-events: none; }
+    .section-rail a:hover .rail-label, .section-rail a:focus-visible .rail-label { opacity: 1; }
+}
+@media (min-width: 900px) { .section-rail { right: 14px; } }
+
+/* Wide screens: every name is written out, so the sections leave the list its own margin. */
+@media (min-width: 1360px) {
+    .section-rail { right: 30px; }
+    .rail-label { opacity: .62; }
+    .section-rail a:hover .rail-label, .section-rail a.is-current .rail-label { opacity: 1; }
+    .section-shell { width: min(100% - 380px, 1240px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-rail, .site-header.over-cover ~ .section-rail { transition: none; translate: 0 -50%; }
 }

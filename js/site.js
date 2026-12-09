@@ -254,14 +254,12 @@
         framePending = false;
         const viewport = innerHeight;
         const headerHeight = header.offsetHeight;
-        const range = document.documentElement.scrollHeight - viewport;
         let activeSection = null;
         navSections.forEach(section => { if (section.getBoundingClientRect().top <= headerHeight + 100) activeSection = section.id; });
         links.forEach(link => {
             if (link.hash === `#${activeSection}`) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
         });
-        set(header, '--reading-progress', range > 0 ? clamp(scrollY / range) : 0);
         if (reduced.matches) return;
 
         // Read scene geometry first. The camera uses composited transforms.
