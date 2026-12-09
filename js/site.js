@@ -79,9 +79,6 @@
     const heroVisual = $('.hero-visual');
     const heroSeal = $('.hero-seal');
     const heroCaption = $('.photo-note');
-    const contactDetails = $('.contact-details');
-    const contactSection = $('#contact');
-    const contacts = $$('.contact-item');
     const reveals = $$('[data-reveal]');
     const titles = $$('[data-title-motion]');
     const depthLayers = $$('[data-depth]').map(element => ({ element, anchor: element.closest('section'), distance: Number(element.dataset.depth) }));
@@ -89,9 +86,6 @@
     let titleObserver;
     let framePending = false;
     let layoutPending = false;
-    $('.footer').addEventListener('focusin', () => {
-        if (!reduced.matches) scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
-    });
 
     function observeReveals() {
         revealObserver?.disconnect();
@@ -286,13 +280,6 @@
             const progress = pinned ? sceneProgress(scene, headerHeight) : 0;
             return { scene, pinned, progress, position: panelPosition(progress, scene.items.length), distance: Math.max(scene.track.scrollWidth - scene.window.clientWidth, 0), width: scene.window.clientWidth };
         });
-        const contactRect = contactDetails.getBoundingClientRect();
-        const contactFan = 1 - smooth(clamp((viewport - contactSection.getBoundingClientRect().top) / (viewport * .55)));
-        const contactOffsets = contacts.map(card => {
-            const centre = contactRect.top + card.offsetTop + card.offsetHeight / 2;
-            // Keep the text plane flat; depth is carried by framing and a small lift.
-            return clamp((viewport * .6 - centre) / viewport, -.8, .8) * -8;
-        });
         const depthOffsets = depthLayers.map(({ anchor, distance }) => {
             const rect = anchor.getBoundingClientRect();
             return (clamp((viewport - rect.top) / (viewport + rect.height)) - .5) * distance * 2;
@@ -310,11 +297,6 @@
             const storyRect = scenes.story.items[0].getBoundingClientRect();
             set(scenes.story.section, '--story-reveal', smooth(clamp((viewport - storyRect.top) / (viewport * .75))).toFixed(3));
         }
-        contacts.forEach((card, index) => {
-            set(card, '--contact-y', `${contactOffsets[index].toFixed(2)}px`);
-            set(card, '--contact-x', `${((index - 1) * 24 * contactFan).toFixed(2)}px`);
-            set(card, '--contact-fan', `${((index - 1) * -14 * contactFan).toFixed(2)}deg`);
-        });
         positionOrbit(journeyProgress, orbitSize);
 
         sceneStates.forEach(({ scene, pinned, progress, position, distance, width }) => {

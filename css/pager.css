@@ -25,8 +25,7 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
     .is-paged .contact-board .contact-details { margin-top: 0; }
 }
 
-/* On a phone a section is several steps. What we do opens on a screen of its own, like a chapter title. */
-.is-paged .studio:not(.is-pinned) .studio-intro { display: grid; align-content: center; min-height: calc(100svh - var(--header-height) - 128px); }
+/* On a phone a section is several steps: each service is one. */
 .is-paged .studio:not(.is-pinned) .studio-item { margin-top: 0; }
 
 /* As the page travels, the scene being left settles back and the one arriving comes forward. */

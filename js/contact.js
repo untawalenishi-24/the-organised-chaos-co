@@ -1,11 +1,11 @@
 (() => {
     'use strict';
-    // Contact: a desk drawing sits among the three cards, and each card points at
-    // its thing on the desk: the letter, the globe, the calendar. When the drawing
-    // is on screen an unseen pointer visits each in turn; the thing lifts, its
-    // card arrives and an arrow is drawn between them. Hovering a card lifts
-    // its thing; hovering a thing lights its card. On phones the cards stay in
-    // their stack below, and small labels on the drawing take the cards' place.
+    // Contact: three cards stand in a column beside a desk drawing, and each card
+    // points at its thing on the desk: the globe, the letter, the calendar. When
+    // the drawing is on screen an unseen pointer visits each in turn; the thing
+    // lifts, its card arrives and an arrow is drawn between them. Hovering a card
+    // lifts its thing; hovering a thing lights its card. On phones the cards stay
+    // in their stack below, and small labels on the drawing take the cards' place.
     const stageElement = document.querySelector('.contact-stage');
     if (!stageElement) return;
 
@@ -39,7 +39,7 @@
         head.setAttribute('class', 'lead-head');
         group.append(line, head);
         leads.append(group);
-        return { element, index, tag, group, line, head, part: element.dataset.part, aim: numbers(element.dataset.aim), tip: numbers(element.dataset.tip) };
+        return { element, index, tag, group, line, head, part: element.dataset.part, aim: numbers(element.dataset.aim), tip: numbers(element.dataset.tip), tipNarrow: numbers(element.dataset.tipNarrow || element.dataset.tip) };
     });
     const figure = () => window.hairlineFigures?.desk;
     const SETTLED = cards.length;
@@ -83,7 +83,7 @@
         const stage = desk.stage;
         leads.setAttribute('viewBox', `0 0 ${width} ${height}`);
         cards.forEach(card => {
-            const [sx, sy] = desk.at(...card.tip);
+            const [sx, sy] = desk.at(...(wide.matches ? card.tip : card.tipNarrow));
             const tip = [stage.offsetLeft + sx / 400 * stage.offsetWidth, stage.offsetTop + sy / 320 * stage.offsetHeight];
             // Layout positions in the canvas's own pixels; a card is a neighbour of the canvas, a label is inside it.
             const source = wide.matches ? card.element : card.tag;
@@ -93,8 +93,14 @@
             const midX = (left + right) / 2;
             const level = clamp(tip[1], top + 28, bottom - 28);
             let start, shoulder;
-            if (tip[0] > right + 12) { start = [right, level]; shoulder = [right + 16, level]; }
-            else if (tip[0] < left - 12) { start = [left, level]; shoulder = [left - 16, level]; }
+            if (tip[0] > right + 12 || tip[0] < left - 12) {
+                // From a side: level out of the card, then turn and meet the thing on a diagonal.
+                const side = tip[0] > right ? 1 : -1;
+                const edge = side > 0 ? right : left;
+                const drop = Math.abs(tip[1] - level);
+                start = [edge, level];
+                shoulder = [drop >= 8 && drop < Math.abs(tip[0] - edge) - 24 ? tip[0] - side * drop : edge + side * 16, level];
+            }
             else if (tip[1] > bottom) { start = [clamp(tip[0], left + 28, right - 28), bottom]; shoulder = [start[0], bottom + 12]; }
             else { start = [midX, top]; shoulder = [midX, top - 12]; }
             const angle = Math.atan2(tip[1] - shoulder[1], tip[0] - shoulder[0]);

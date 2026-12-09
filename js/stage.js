@@ -1,10 +1,10 @@
 (() => {
     'use strict';
-    // What we do: an opening panel of words alone, then the four services. Each
-    // service is a title and a paragraph beside a line drawing that tells the
-    // same thing; nothing is written on the drawings. When a service comes to
-    // rest, an unseen pointer plays its drawing's short story once and holds on
-    // the last picture. A hand on the drawing takes over.
+    // What we do: the four services, one at a time. Each is a title and a
+    // paragraph beside a line drawing that tells the same thing; nothing is
+    // written on the drawings. When a service comes to rest, an unseen pointer
+    // plays its drawing's short story once and holds on the last picture. A hand
+    // on the drawing takes over.
     // On wide screens the section pins and the panels ride the scroll itself:
     // the words slide past and the drawings turn by on a wheel, so the page
     // answers every bit of travel. Elsewhere each service is its own block.
@@ -14,7 +14,6 @@
     const header = document.querySelector('.site-header');
     const pin = section.querySelector('.studio-pin');
     const copy = section.querySelector('.studio-copy');
-    const intro = section.querySelector('.studio-intro');
     const wide = matchMedia('(min-width: 1000px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -25,15 +24,14 @@
         slot: element.querySelector('[data-hairline-slot]'),
         on: false, timer: 0, held: null,
     }));
-    // The opening panel, then each service, in the order the scroll meets them.
-    // Each carries the pieces that move: its words, with how far they slide, and its drawing.
-    const panels = [
-        { element: intro, words: [[intro, 56]], canvas: null, offset: null },
-        ...items.map(item => ({
-            element: item.element, canvas: item.canvas, offset: null,
-            words: [[item.element.querySelector('.studio-title'), 56], [item.element.querySelector('.studio-text'), 96]],
-        })),
-    ];
+    // Each service, in the order the scroll meets them, with the pieces that move:
+    // its words, with how far they slide, and its drawing.
+    const panels = items.map(item => ({
+        element: item.element, canvas: item.canvas, offset: null,
+        words: [[item.element.querySelector('.studio-title'), 56], [item.element.querySelector('.studio-text'), 96]],
+    }));
+    // Steps of travel from the first service to the last.
+    const SPAN = items.length - 1;
     const figureOf = item => window.hairlineFigures?.[item.slot.dataset.hairlineSlot];
 
     let pinned = false;
@@ -86,9 +84,9 @@
 
     function update() {
         if (!pinned) return;
-        // One unit of travel per step: 0 is the opening panel, 1 the first service, and so on.
+        // One unit of travel per step: 0 is the first service, 1 the second, and so on.
         const travel = Math.max(section.offsetHeight - pin.offsetHeight, 1);
-        const place = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * (items.length + TAIL);
+        const place = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * (SPAN + TAIL);
         panels.forEach((panel, index) => {
             // How far this panel is from its resting place: below 0 it is still to come, above 0 it has gone by.
             const offset = Math.round((place - index) * 1000) / 1000;
@@ -104,14 +102,12 @@
                 element.style.opacity = shown;
                 element.style.translate = `0 ${(-offset * slide).toFixed(1)}px`;
             });
-            if (panel.canvas) {
-                panel.canvas.style.opacity = clamp(1 - away * 1.9).toFixed(3);
-                panel.canvas.style.transform = `translateY(-50%) rotate(${(-offset * 34).toFixed(2)}deg)`;
-            }
+            panel.canvas.style.opacity = clamp(1 - away * 1.9).toFixed(3);
+            panel.canvas.style.transform = `translateY(-50%) rotate(${(-offset * 34).toFixed(2)}deg)`;
         });
         // A service passed on the way to another stays quiet: only the one the page comes to rest on plays.
-        const nearest = Math.round(place);
-        const want = nearest >= 1 && Math.abs(place - nearest) < .1 ? nearest - 1 : -1;
+        const nearest = Math.min(Math.round(place), SPAN);
+        const want = Math.abs(place - nearest) < .1 ? nearest : -1;
         if (want === wanted) return;
         wanted = want;
         clearTimeout(showTimer);
@@ -131,9 +127,9 @@
         items.forEach(item => show(item, false));
         panels.forEach(panel => {
             panel.offset = null;
-            [...panel.words.map(([element]) => element), panel.canvas].forEach(element => element?.removeAttribute('style'));
+            [...panel.words.map(([element]) => element), panel.canvas].forEach(element => element.removeAttribute('style'));
         });
-        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (items.length + TAIL) * .9)}px`);
+        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (SPAN + TAIL) * .9)}px`);
         else if ('IntersectionObserver' in window) {
             // Not pinned: each drawing plays when most of it is on screen, and rests when it has gone.
             watcher = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -157,11 +153,11 @@
         if (event.isTrusted) setTimeout(() => { if (item.held) point(item, item.held); }, 40);
     }));
 
-    // One step for the opening panel, then one for each service.
+    // One step for each service.
     window.pager?.scene(section, () => {
         if (!pinned) return null;
         const travel = section.offsetHeight - pin.offsetHeight;
-        return panels.map((_, index) => index / (items.length + TAIL) * travel);
+        return panels.map((_, index) => index / (SPAN + TAIL) * travel);
     }, true);
 
     addEventListener('scroll', schedule, { passive: true });

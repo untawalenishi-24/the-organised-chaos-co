@@ -1,7 +1,8 @@
 /**
- * Desk: three things on a slab, the three ways to reach someone. A letter on a
- * stand at the front left, a desk calendar at the front right, a globe behind
- * them. At rest they sit still and the letter carries the bright edge. The
+ * Desk: three things on a slab, the three ways to reach someone. A globe at the
+ * back, a letter on a stand at the left, a desk calendar at the front right:
+ * one above the other as seen from the left, where the page's cards stand. At rest
+ * they sit still and the letter carries the bright edge. The
  * pointer picks the thing whose resting centre it is nearest; that one lifts
  * off the desk and takes the bright edge, and the others settle. The slider is
  * how high it lifts.
@@ -15,7 +16,7 @@ const {
 } = HL;
 
 const SIDE = 84, BASE = 5, R = 15, GZ = 14 + R, REACH = 50;
-const LETTER = [22, 62], GLOBE = [22, 22], CAL = [62, 22];
+const LETTER = [22, 62], GLOBE = [22, 22], CAL = [74, 46];
 // Each part's name and resting centre: where it is picked from.
 const PARTS = [["letter", [...LETTER, 15]], ["globe", [...GLOBE, GZ]], ["calendar", [...CAL, 16]]];
 // The direction the camera looks from, to keep only the near half of a line on the globe.
@@ -33,7 +34,7 @@ function mount({ stage, svg, read }, value) {
   const [sr, si] = rings(-6, -6, SIDE + 6, SIDE + 6, 12, 2);
   put(solid(g), prism(P, front, sr, si, -BASE, 0));
 
-  // Back to front: the globe, then the letter and the calendar, which never overlap each other.
+  // Back to front: the globe, then the letter and the calendar in front of it.
   // The globe: a foot, a stem, and a ball with its equator and two meridians.
   const [fr, fi] = rings(GLOBE[0] - 9, GLOBE[1] - 9, GLOBE[0] + 9, GLOBE[1] + 9, 9, 1.2);
   put(solid(g), prism(P, front, fr, fi, 0, 3));
@@ -143,6 +144,6 @@ hairline({
   means: "A desk with a letter, a globe and a calendar; the one nearest the pointer lifts and takes the bright edge.",
   rules: [1, 4, 5, 8],
   range: [4, 8, 12],
-  tour: [[135, 162], [200, 102], [265, 160], null],
+  tour: [[200, 102], [135, 162], [246, 190], null],
   mount,
 });

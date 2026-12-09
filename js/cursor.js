@@ -1,11 +1,11 @@
 (() => {
     'use strict';
-    // On the logo cover, a soft circle of the diamond-dot pattern follows the
-    // cursor, drawn behind the logo and buttons on the cover's own grid.
-    // Mouse and trackpad only.
+    // The softened leather lies under the whole page. Around the cursor a soft
+    // circle of the crisp diamond-dot pattern shows through it, on the same
+    // grid, behind everything that sits on the surface. Mouse and trackpad only.
     //
     // Performance: the layer is small and only ever moves by transform; the
-    // pattern inside the dot layer slides the other way to stay on the grid.
+    // pattern inside it slides the other way to stay on the page's grid.
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches) return;
 
@@ -13,42 +13,26 @@
     const SIZE = 400;
     const HALF = SIZE / 2;
     const root = document.documentElement;
-    const cover = document.querySelector('.brand-cover');
-    const coverTexture = document.querySelector('.cover-texture');
 
-    const make = (className, parent, after) => {
+    const make = (className, parent) => {
         const element = document.createElement('div');
         element.className = className;
         element.setAttribute('aria-hidden', 'true');
-        if (after) after.after(element); else parent.append(element);
+        parent.prepend(element);
         return element;
     };
-    // The dots sit inside the cover, between the leather texture and the logo,
-    // so the lettering stays on top.
-    const dotLayer = coverTexture ? make('cursor-dots', null, coverTexture) : null;
-    const pattern = dotLayer ? make('cursor-dots-pattern', dotLayer) : null;
+    // Behind the whole page, straight on the surface: words, cards and drawings all stay on top.
+    const dotLayer = make('cursor-dots', document.body);
+    const pattern = make('cursor-dots-pattern', dotLayer);
 
     let x = -SIZE;
     let y = -SIZE;
-    let gridX = 0;      // the cover's tile origin, in page coordinates
-    let gridY = 0;
-    let coverTop = 0;   // the cover's extent, in page coordinates
-    let coverBottom = 0;
+    let gridX = 0;      // where a tile of the surface starts across the page; down the page it starts at the top
     let pending = false;
     let visible = false;
 
-    function measure() {
-        if (coverTexture) {
-            const rect = coverTexture.getBoundingClientRect();
-            gridX = rect.left + scrollX + (rect.width - TILE) / 2;
-            gridY = rect.top + scrollY + (rect.height - TILE) / 2;
-        }
-        if (cover) {
-            const rect = cover.getBoundingClientRect();
-            coverTop = rect.top + scrollY;
-            coverBottom = rect.bottom + scrollY;
-        }
-    }
+    // The surface is tiled from the middle of the page's width.
+    function measure() { gridX = (root.clientWidth - TILE) / 2; }
 
     const mod = (value, base) => ((value % base) + base) % base;
 
@@ -56,15 +40,10 @@
         pending = false;
         const left = x - HALF;
         const top = y - HALF;
-        const move = `translate3d(${left}px, ${top}px, 0)`;
-        if (dotLayer) {
-            dotLayer.style.transform = move;
-            const offsetX = mod(gridX - scrollX - left, TILE) - TILE;
-            const offsetY = mod(gridY - scrollY - top, TILE) - TILE;
-            pattern.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
-        }
-        const pageY = y + scrollY;
-        root.classList.toggle('cursor-on-cover', pageY >= coverTop && pageY < coverBottom);
+        dotLayer.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+        const offsetX = mod(gridX - scrollX - left, TILE) - TILE;
+        const offsetY = mod(-scrollY - top, TILE) - TILE;
+        pattern.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
     }
     function schedule() {
         if (pending) return;
@@ -73,7 +52,7 @@
     }
 
     addEventListener('pointermove', event => {
-        if (event.pointerType !== 'mouse') return;
+        if (event.pointerType !== 'mouse' || !event.isTrusted) return;
         x = event.clientX;
         y = event.clientY;
         if (!visible) {
@@ -85,7 +64,6 @@
     addEventListener('scroll', () => { if (visible) schedule(); }, { passive: true });
     addEventListener('resize', () => { measure(); schedule(); });
     addEventListener('load', measure);
-    document.fonts?.ready.then(measure);
     document.addEventListener('mouseleave', () => {
         visible = false;
         root.classList.remove('cursor-visible');
