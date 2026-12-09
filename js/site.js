@@ -6,9 +6,9 @@
     const menu = $('.menu-toggle');
     const nav = $('#site-navigation');
     const wide = matchMedia('(min-width: 900px)');
+    const menuWide = matchMedia('(min-width: 1100px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const links = $$('nav a[href^="#"]');
-    const navSections = links.map(link => $(link.hash));
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
     const smooth = value => value * value * (3 - 2 * value);
     const lerp = (start, end, progress) => start + (end - start) * progress;
@@ -66,7 +66,7 @@
     });
     document.addEventListener('click', event => { if (!header.contains(event.target)) closeMenu(); });
     header.addEventListener('focusout', event => { if (!header.contains(event.relatedTarget)) closeMenu(); });
-    wide.addEventListener('change', closeMenu);
+    menuWide.addEventListener('change', closeMenu);
 
     const scenes = {
         story: { section: $('#about'), stage: $('.about-stage'), window: $('.story-window'), track: $('.about-track'), items: [$('.about-visual'), $('.about-content')], controls: $('.story-controls'), capability: 'story-capable', active: 0 }
@@ -254,12 +254,6 @@
         framePending = false;
         const viewport = innerHeight;
         const headerHeight = header.offsetHeight;
-        let activeSection = null;
-        navSections.forEach(section => { if (section.getBoundingClientRect().top <= headerHeight + 100) activeSection = section.id; });
-        links.forEach(link => {
-            if (link.hash === `#${activeSection}`) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
         if (reduced.matches) return;
 
         // Read scene geometry first. The camera uses composited transforms.

@@ -47,9 +47,6 @@ em, i, cite, address { font-style: normal; font-weight: inherit; }
 .menu-toggle[aria-expanded="true"] .menu-lines::after { top: 6px; transform: rotate(-45deg); }
 nav { width: 100%; padding-block: 12px 22px; display: grid; gap: 2px; border-top: 1px solid var(--line); }
 nav a { padding: 11px 4px; font-size: 13px; }
-nav a[aria-current="location"] { text-decoration: underline; text-underline-offset: 7px; }
-.nav-contact { display: flex; align-items: center; justify-content: space-between; }
-.nav-contact span { font-size: 20px; }
 .nav-enhanced nav { position: absolute; top: 100%; left: 0; background: var(--canvas); padding: 14px 24px 24px; box-shadow: 0 16px 24px #0c060426; }
 .nav-enhanced nav:not(.is-open) { display: none; }
 /* Ivory typography gives the original photograph room to breathe. */
@@ -99,7 +96,6 @@ nav a[aria-current="location"] { text-decoration: underline; text-underline-offs
 .site-header { box-shadow: 0 5px 20px #0c060410, inset 0 -1px 0 #ffffff15; }
 .menu-toggle { border-radius: 28px; padding-inline: 16px; background: var(--canvas); box-shadow: 0 5px 12px -5px #0c06048d; }
 .menu-toggle:active, .menu-toggle[aria-expanded="true"] { box-shadow: var(--soft-inset); }
-.nav-contact { background: var(--canvas); box-shadow: 0 5px 12px -5px #0c06048d; }
 .button-dark { border: 0; background: #f3e6d3; color: #2b1b13; outline: 1px solid #a9855a73; outline-offset: -5px; box-shadow: 0 12px 26px -16px #0c0604f2; }
 .button-dark .button-arrow { color: #8a6a4c; }
 .button-dark:hover { background: #fbf3e6; box-shadow: 0 16px 30px -16px #0c0604f2; }
@@ -171,10 +167,6 @@ nav a[aria-current="location"] { text-decoration: underline; text-underline-offs
     :root { --header-height: 90px; }
     .header-inner { width: min(100% - 80px,1320px); flex-wrap: nowrap; }
     .brand img { height: 58px; }
-    .menu-toggle:not([hidden]) { display: none; }
-    nav, .nav-enhanced nav, .nav-enhanced nav:not(.is-open) { position: static; display: flex; align-items: center; width: auto; gap: 32px; border: 0; padding: 0; background: transparent; box-shadow: none; }
-    nav a { font-size: 11px; padding-inline: 0; }
-    .nav-contact { gap: 25px; border: 1px solid var(--line); border-radius: 30px; padding: 8px 18px; margin-left: 5px; }
     .section-shell { width: min(100% - 100px,1240px); }
     .section-space { padding-block: 120px; }
     .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: 55px; padding-top: 54px; }

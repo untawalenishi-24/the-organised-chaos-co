@@ -84,6 +84,7 @@
 .cover-intro .site-header:not(.over-cover) nav a:nth-child(2) { animation-delay: 120ms; }
 .cover-intro .site-header:not(.over-cover) nav a:nth-child(3) { animation-delay: 180ms; }
 .cover-intro .site-header:not(.over-cover) nav a:nth-child(4) { animation-delay: 240ms; }
+.cover-intro .site-header:not(.over-cover) nav a:nth-child(5) { animation-delay: 300ms; }
 @supports (animation-timeline: view()) {
     .cover-inner { animation: cover-recede linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
     @keyframes cover-recede { to { opacity: .2; transform: translateY(-8%) scale(.92); } }
@@ -128,11 +129,7 @@
 nav a, .menu-toggle { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-variant-numeric: lining-nums; }
 .menu-toggle { font-size: 13px; }
 nav a { font-size: 18px; padding-block: 12px; }
-.nav-contact span { font-family: "Inter", sans-serif; letter-spacing: 0; }
-@media (min-width: 900px) {
-    nav a { font-size: 13px; padding-block: 6px; }
-    .nav-contact { padding: 8px 18px; }
-}
+@media (min-width: 1100px) { nav a { font-size: 13px; padding-block: 6px; } }
 @media (prefers-reduced-motion: reduce) {
     .site-header, .site-header.over-cover { transition: none; }
 }
