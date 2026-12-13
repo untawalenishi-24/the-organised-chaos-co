@@ -23,7 +23,7 @@
       },
     };
     const handle = figure.mount({ stage, svg, read }, figure.range[1]);
-    window.hairlineFigures[figure.name] = { stage, at: handle.at, tour: figure.tour };
+    window.hairlineFigures[figure.name] = { stage, at: handle.at, tour: figure.tour, go: handle.go };
     document.dispatchEvent(new CustomEvent("hairline:ready", { detail: figure.name }));
   };
 })();

@@ -27,13 +27,15 @@ Every page is plain HTML and carries its own copy of the header and footer, so a
 
 `js/pager.js` moves each page one screen at a time. A section marked `data-stop` is a stop, and taller sections get more than one. `css/pages.css` holds the styles for the page sections, and the rest of `css/` covers the header, the drawings and the process map. Each service drawing is its own file in `js/`.
 
+The small drawings on the cards are plain SVG in the pages, each drawn in its finished state. `js/scenes.js` sets them back to their first state before they are seen and lets them go when they are; `css/scenes.css` does the moving. The larger scenes have their own scripts: `js/crew.js` and `js/who.js` (a business growing on Who we help) and `js/drift.js` (loose pieces filing into rows on Our story). They only run while they are on screen.
+
 Reduced motion turns the stepping and the animation off. Without JavaScript the pages read as ordinary documents.
 
 ## Contact
 
 The enquiry form on `lets-talk.html` does not send anything itself. `js/enquiry.js` turns the answers into an email, which the visitor reads over and sends from their own mail app or Gmail.
 
-Email links open a composer addressed to `untawale.nishi@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. Discovery calls are booked at `https://cal.com/theorganisedchaosco`.
+Email links open a composer addressed to `untawale.nishi@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. The Book a discovery call buttons lead to the enquiry form, because `https://cal.com/theorganisedchaosco` does not exist yet. Once that page is set up, point them there.
 
 ## Hosting and domain
 
