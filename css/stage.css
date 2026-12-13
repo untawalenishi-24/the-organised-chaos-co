@@ -35,28 +35,66 @@
 .studio-note[data-place$="l"] { left: 0; }
 .studio-note[data-place$="r"] { right: 0; }
 
-@media (min-width: 1000px) {
-    /* Wide but not pinned: words on one side, drawing on the other, service by service. */
-    .studio:not(.is-pinned) .studio-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
-    .studio:not(.is-pinned) .studio-item > * { grid-column: 1; }
-    .studio:not(.is-pinned) .studio-item > .studio-canvas { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
+/* The picker (stage.js): the six share one screen, and a row of their small drawings chooses which is up. */
+.studio.is-picker { padding-block: 16px; }
+/* Sideways strokes belong to the picker, up and down to the page. */
+.studio.is-picker .studio-pin { position: relative; display: grid; gap: 14px; touch-action: pan-y pinch-zoom; }
+.studio.is-picker .studio-list { display: grid; }
+.studio.is-picker .studio-item { grid-area: 1 / 1; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; pointer-events: none; }
+.studio.is-picker .studio-item.is-here { pointer-events: auto; }
+.studio.is-picker .studio-canvas { order: -1; width: min(100%, 300px); margin: 0 auto 4px; }
+/* Words slide and drawings turn by on a wheel: what has gone by is above, what is to come is below. */
+.studio.is-picker .studio-item > * { --way: 1; opacity: 0; visibility: hidden; transition: opacity .22s, transform .5s cubic-bezier(.4,0,.2,1), visibility 0s .22s; }
+.studio.is-picker .studio-item.is-past > * { --way: -1; }
+.studio.is-picker .studio-item > :not(.studio-canvas) { transform: translateY(calc(var(--way) * 26px)); }
+.studio.is-picker .studio-canvas { transform-origin: -70% 50%; transform: rotate(calc(var(--way) * 20deg)); }
+.studio.is-picker .studio-item.is-here > * { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .12s, transform .7s cubic-bezier(.16,1,.3,1) .08s, visibility 0s; }
+.studio.is-picker .studio-item.is-here > .studio-text { transition-delay: .12s; }
+.studio.is-picker .studio-item.is-here > .studio-points { transition-delay: .16s; }
+.studio.is-picker .studio-item.is-here > .studio-close { transition-delay: .2s; }
 
-    /* Pinned: the stage holds still and the panels ride the scroll. stage.js places each panel's words and drawing
-       by how far the panel is from its resting place, and fades them as they go. */
-    .studio.is-pinned { height: var(--studio-length); padding-block: 0; }
-    .studio.is-pinned .studio-pin { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
-    .studio.is-pinned .studio-copy { grid-column: 1; }
-    .studio.is-pinned .studio-list { display: grid; }
-    .studio.is-pinned .studio-item { grid-area: 1 / 1; align-self: center; margin: 0; padding: 0; border: 0; }
-    .studio.is-pinned .studio-item .studio-title { font-size: var(--fs-title); }
-    /* Words slide past with the scroll, the paragraph a little faster than its title. */
-    .studio.is-pinned .studio-item > :not(.studio-canvas) { opacity: 0; will-change: translate, opacity; }
-    .studio.is-pinned .studio-item:not(.is-near) > * { visibility: hidden; }
-    /* Drawings turn by on a wheel whose hub is over the words: one swings up and away as the next swings in from below. */
-    .studio.is-pinned .studio-canvas { position: absolute; right: 0; top: 50%; width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - 40px) * 1.25); margin: 0; opacity: 0; transform-origin: -70% 50%; transform: translateY(-50%); pointer-events: none; will-change: transform, opacity; }
-    .studio.is-pinned .studio-item.is-here .studio-canvas { pointer-events: auto; }
-    .studio.is-pinned .studio-figure { width: 116%; margin: -6.4% -8%; }
+.studio-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.studio-tab { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 52px; margin: 0; padding: 4px 2px 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; line-height: 1.3; text-align: center; cursor: pointer; transition: color .3s; }
+.studio-tab .vg { width: min(100%, 58px); margin: 0; opacity: .5; transition: opacity .3s, transform .5s cubic-bezier(.16,1,.3,1); }
+.studio-tab-name { max-width: 150px; text-wrap: balance; }
+.studio-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.studio-tab:hover, .studio-tab[aria-selected="true"] { color: var(--ink); }
+.studio-tab:hover .vg, .studio-tab[aria-selected="true"] .vg { opacity: 1; }
+.studio-tab:hover .vg { transform: translateY(-2px); }
+.studio-tab[aria-selected="true"]::after { transform: none; }
+.studio-tab:focus-visible { outline: 2px solid #c9a36b; outline-offset: -2px; border-radius: 8px; }
+@media (max-width: 899px) {
+    /* A phone's row is the drawings alone; the name is the title below. */
+    .studio-tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+@media (min-width: 600px) and (max-width: 899px) { .studio.is-picker .studio-item { max-width: 520px; margin-inline: auto; } }
+
+@media (min-width: 900px) {
+    /* Without the picker: words on one side, drawing on the other, service by service. */
+    .studio:not(.is-picker) .studio-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
+    .studio:not(.is-picker) .studio-item > * { grid-column: 1; }
+    .studio:not(.is-picker) .studio-item > .studio-canvas { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
+
+    .studio.is-picker { --row: 118px; padding-block: 0; }
+    .studio.is-picker .studio-pin { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr) var(--row); gap: 0 56px; min-height: calc(100svh - var(--header-height)); padding-block: 20px 18px; }
+    .studio.is-picker .studio-copy { grid-area: 1 / 1; align-self: center; }
+    .studio.is-picker .studio-item { justify-content: center; }
+    .studio.is-picker .studio-item .studio-title { font-size: var(--fs-title); }
+    .studio.is-picker .studio-canvas { position: absolute; right: 0; top: calc((100% - var(--row)) / 2); width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - var(--row) - 20px) * 1.25); margin: 0; translate: 0 -50%; transform: rotate(calc(var(--way) * 34deg)); }
+    .studio.is-picker .studio-figure { width: 112%; margin: -4.8% -6%; }
+    .studio-tabs { grid-area: 2 / 1 / 3 / -1; border-bottom: 0; border-top: 1px solid var(--line); }
+    .studio-tab { align-content: start; padding: 10px 8px 0; }
+    .studio-tab::after { top: -1px; bottom: auto; }
+    .studio-tab .vg { width: 72px; }
+}
+/* Short laptops: the names alone, and the list in two columns. */
+@media (min-width: 900px) and (max-height: 780px) {
+    .studio.is-picker { --row: 62px; }
+    .studio-tab .vg { display: none; }
+    .studio.is-picker .studio-points { grid-template-columns: 1fr 1fr; column-gap: 20px; max-width: 480px; }
+    .studio.is-picker .studio-points li { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .studio.is-picker .studio-item > *, .studio-tab, .studio-tab * { transition: none; } }
 
 /* ------------------------------------------------------------------
    Contact: three cards of one size stand in a column beside a desk
@@ -170,6 +208,16 @@ a.contact-card-bottom { color: var(--ink); }
     .footer-brand { justify-self: start; width: 168px; }
     .footer-top { justify-self: end; }
     .footer-bottom { flex-direction: row; justify-content: space-between; }
+}
+/* On a laptop the footer is a strip, low enough to share the last screen with the section above it. */
+@media (min-width: 1100px) {
+    .footer { padding-block: 10px 14px; }
+    .footer-frame { padding-top: 22px; }
+    .footer-main { padding-bottom: 18px; }
+    .footer-brand { width: 148px; }
+    .footer-close { grid-auto-flow: column; align-items: center; gap: 36px; text-align: left; }
+    .footer-line { font-size: 24px; }
+    .footer-bottom { padding-block: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
