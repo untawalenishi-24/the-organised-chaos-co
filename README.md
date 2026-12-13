@@ -35,7 +35,7 @@ Reduced motion turns the stepping and the animation off. Without JavaScript the 
 
 The enquiry form on `lets-talk.html` does not send anything itself. `js/enquiry.js` turns the answers into an email, which the visitor reads over and sends from their own mail app or Gmail.
 
-Email links open a composer addressed to `untawale.nishi@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. Discovery calls are booked at `https://cal.com/theorganisedchaosco`.
+Email links open a composer addressed to `untawale.nishi@gmail.com` (temporary, until the domain mailbox is ready); the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. The Book a discovery call buttons lead to the enquiry form, because `https://cal.com/theorganisedchaosco` does not exist yet. Once that page is set up, point them there.
 
 ## Hosting and domain
 
