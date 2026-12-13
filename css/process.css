@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Our approach: a process map. Four tiles settle into notches on a line,
+   A process map (Home and How we work). The tiles settle into notches on a line,
    then a gold bead travels the line and each step lights up in turn. It
    plays by itself when the map comes to rest on screen (process.js).
    Spacing scale: 8 / 12 / 16 / 24 / 32 / 48 / 64
@@ -36,7 +36,7 @@
 @media (min-width: 900px) {
     .process-stage { gap: 64px; }
     .process-map { --node: 84px; }
-    .process-steps { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .process-steps { grid-template-columns: repeat(var(--steps, 4), 1fr); gap: 32px; }
     .process-step { grid-template-columns: 1fr; align-content: start; justify-items: center; text-align: center; gap: 24px; }
     .process-text p { margin-inline: auto; max-width: 260px; }
     .process-track { top: calc(var(--node) / 2); left: var(--track-start, 12.5%); width: var(--track-length, 75%); height: 1px; }

@@ -1,14 +1,16 @@
 /* ------------------------------------------------------------------
-   What we do: the four services, one at a time, under the section's own
-   small label. Each service is a title and a paragraph beside a line
-   drawing that tells the same thing; nothing is written on the drawings.
+   What we do: the six services, one at a time. Each is a title, a line and
+   a short list beside a line drawing that tells the same thing; nothing is
+   written on the drawings.
    Spacing scale: 8 / 12 / 16 / 24 / 32 / 48 / 64
    ------------------------------------------------------------------ */
 .studio { padding-block: 64px; overflow-x: clip; }
-.studio-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -.02em; color: var(--ink); }
+.studio-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
 .studio-text { max-width: 440px; margin: 20px 0 0; color: #d8c3a7; font-size: var(--fs-lead); line-height: 1.6; }
-/* The label sits in the top of the first service's own space, so the two always arrive on screen together. */
-.studio-label { position: relative; margin: 0 0 -24px; font-family: "Inter", sans-serif; }
+.studio-label { margin: 0 0 16px; }
+.studio-points { display: grid; gap: 0; max-width: 440px; margin: 20px 0 0; padding: 0; list-style: none; }
+.studio-points li { padding-block: 8px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+.studio-close { max-width: 440px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 21px; line-height: 1.25; color: var(--gold); }
 .studio-list { margin: 0; padding: 0; list-style: none; }
 .studio-item { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
 .studio-item:first-child { margin-top: 0; border-top: 0; }
@@ -36,21 +38,19 @@
 @media (min-width: 1000px) {
     /* Wide but not pinned: words on one side, drawing on the other, service by service. */
     .studio:not(.is-pinned) .studio-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
-    .studio:not(.is-pinned) .studio-item .studio-title { grid-column: 1; align-self: end; }
-    .studio:not(.is-pinned) .studio-item .studio-text { grid-column: 1; align-self: start; }
-    .studio:not(.is-pinned) .studio-canvas { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .studio:not(.is-pinned) .studio-item > * { grid-column: 1; }
+    .studio:not(.is-pinned) .studio-item > .studio-canvas { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
 
     /* Pinned: the stage holds still and the panels ride the scroll. stage.js places each panel's words and drawing
        by how far the panel is from its resting place, and fades them as they go. */
     .studio.is-pinned { height: var(--studio-length); padding-block: 0; }
     .studio.is-pinned .studio-pin { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
     .studio.is-pinned .studio-copy { grid-column: 1; }
-    .studio.is-pinned .studio-label { margin-bottom: 20px; }
     .studio.is-pinned .studio-list { display: grid; }
-    .studio.is-pinned .studio-item { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; }
+    .studio.is-pinned .studio-item { grid-area: 1 / 1; align-self: center; margin: 0; padding: 0; border: 0; }
     .studio.is-pinned .studio-item .studio-title { font-size: var(--fs-title); }
     /* Words slide past with the scroll, the paragraph a little faster than its title. */
-    .studio.is-pinned .studio-item > .studio-title, .studio.is-pinned .studio-item > .studio-text { opacity: 0; will-change: translate, opacity; }
+    .studio.is-pinned .studio-item > :not(.studio-canvas) { opacity: 0; will-change: translate, opacity; }
     .studio.is-pinned .studio-item:not(.is-near) > * { visibility: hidden; }
     /* Drawings turn by on a wheel whose hub is over the words: one swings up and away as the next swings in from below. */
     .studio.is-pinned .studio-canvas { position: absolute; right: 0; top: 50%; width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - 40px) * 1.25); margin: 0; opacity: 0; transform-origin: -70% 50%; transform: translateY(-50%); pointer-events: none; will-change: transform, opacity; }
@@ -140,9 +140,7 @@ a.contact-card-bottom { color: var(--ink); }
 
 @media (min-width: 900px) {
     .contact-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 95px; align-items: center; }
-    .contact-intro .contact-heading { text-align: left; }
-    .contact-intro .contact-heading > p:last-child { margin-inline: 0; }
-    .contact-visual { width: 100%; max-width: 420px; margin: 0; justify-self: end; }
+        .contact-visual { width: 100%; max-width: 420px; margin: 0; justify-self: end; }
     .photo-caption { left: -26px; bottom: 38px; padding: 18px 22px; }
 }
 

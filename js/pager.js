@@ -114,6 +114,8 @@
         const kept = [];
         list.forEach(stop => { if (!kept.length || stop.y - kept[kept.length - 1].y >= room * .12) kept.push(stop); });
         if (kept[kept.length - 1] !== end) kept[kept.length - 1] = end;
+        // The page opens at its very top, not a pixel below it.
+        if (kept.length && kept[0].y < 3) kept[0].y = 0;
         stops = kept;
         marks.replaceChildren(...stops.map(stop => {
             const mark = document.createElement('span');
@@ -278,6 +280,28 @@
         step(direction);
     });
 
+    // The step an element lives on. Inside a pinned scene with one step per part, that is the part's own step.
+    function find(goal) {
+        const index = stops.findIndex(stop => stop.panel === goal || goal.contains(stop.panel) || stop.panel.contains(goal));
+        if (index < 0) return index;
+        const panel = stops[index].panel;
+        const parts = [...panel.querySelectorAll('[data-stop]')];
+        const part = parts.findIndex(element => element === goal || element.contains(goal));
+        return part > 0 && stops.filter(stop => stop.panel === panel).length === parts.length ? index + part : index;
+    }
+    // Arriving from another page at a section: open there, without travelling.
+    function open() {
+        const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+        if (!goal || !pager.active) return;
+        build();
+        const index = find(goal);
+        if (index < 0) return;
+        mode = 'rest';
+        leave();
+        scrollTo(0, stops[index].y);
+        arrive(index);
+    }
+
     // A link to a section travels to that section's first step.
     document.addEventListener('click', event => {
         if (!pager.active || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -285,7 +309,7 @@
         if (!link || link.classList.contains('skip-link') || link.hash.length < 2) return;
         const goal = document.getElementById(link.hash.slice(1));
         if (!goal) return;
-        const index = stops.findIndex(stop => stop.panel === goal || goal.contains(stop.panel) || stop.panel.contains(goal));
+        const index = find(goal);
         if (index < 0) return;
         event.preventDefault();
         history.pushState(null, '', link.hash);
@@ -333,7 +357,7 @@
         small = probe.offsetHeight;
         schedule();
     });
-    addEventListener('load', schedule);
+    addEventListener('load', () => { schedule(); requestAnimationFrame(() => requestAnimationFrame(open)); });
     addEventListener('pageshow', schedule);
     document.fonts?.ready.then(schedule);
     reduced.addEventListener('change', build);

@@ -6,9 +6,9 @@
     const menu = $('.menu-toggle');
     const nav = $('#site-navigation');
     const wide = matchMedia('(min-width: 900px)');
-    const menuWide = matchMedia('(min-width: 1100px)');
+    const menuWide = matchMedia('(min-width: 1200px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const links = $$('nav a[href^="#"]');
+    const links = $$('nav a');
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
     const smooth = value => value * value * (3 - 2 * value);
     const lerp = (start, end, progress) => start + (end - start) * progress;
@@ -68,9 +68,6 @@
     header.addEventListener('focusout', event => { if (!header.contains(event.relatedTarget)) closeMenu(); });
     menuWide.addEventListener('change', closeMenu);
 
-    const scenes = {
-        story: { section: $('#about'), stage: $('.about-stage'), window: $('.story-window'), track: $('.about-track'), items: [$('.about-visual'), $('.about-content')], controls: $('.story-controls'), capability: 'story-capable', active: 0 }
-    };
     const journey = $('.clarity-journey');
     const journeyStage = $('.journey-stage');
     const orbit = $('.clarity-orbit');
@@ -84,6 +81,8 @@
     const depthLayers = $$('[data-depth]').map(element => ({ element, anchor: element.closest('section'), distance: Number(element.dataset.depth) }));
     let revealObserver;
     let titleObserver;
+    const story = $('.about-visual');
+    const settles = $$('[data-settle]');
     let framePending = false;
     let layoutPending = false;
 
@@ -146,90 +145,19 @@
         titles.filter(title => !title.classList.contains('title-visible')).forEach(title => titleObserver.observe(title));
     }
 
-    function updateControls(scene, index) {
-        scene.active = clamp(index, 0, scene.items.length - 1);
-        const counter = scene.controls.querySelector('.scene-count');
-        const text = `${String(scene.active + 1).padStart(2, '0')} | ${String(scene.items.length).padStart(2, '0')}`;
-        if (counter.textContent !== text) counter.textContent = text;
-        scene.controls.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(scene.active === 0));
-        scene.controls.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(scene.active === scene.items.length - 1));
-    }
-
     function configureLayout() {
         layoutPending = false;
-        const available = innerHeight - header.offsetHeight;
         const motion = !reduced.matches;
-        document.body.classList.toggle('story-ready', motion && !wide.matches);
-        // Measure actual reading content before reserving a sticky camera path.
-        const storyHeight = Math.max(...scenes.story.items.map(item => item.offsetHeight)) + 44 + 18 + 56;
-        const storyFits = motion && !wide.matches && storyHeight <= available + 2;
-        document.body.classList.toggle('story-capable', storyFits);
-        scenes.story.controls.hidden = !(storyFits || document.body.classList.contains('story-ready'));
-        document.body.classList.toggle('journey-capable', motion && journeyStage.offsetHeight <= available + 2);
-        Object.values(scenes).forEach(scene => {
-            const pinned = document.body.classList.contains(scene.capability);
-            scene.controls.querySelector('.scene-hint').textContent = pinned ? 'Scroll from perspective to purpose' : 'Swipe to read our story';
-            if (pinned) scene.window.scrollLeft = 0;
-            else {
-                const distance = scene.track.scrollWidth - scene.window.clientWidth;
-                updateControls(scene, distance > 0 ? Math.round(scene.window.scrollLeft / distance * (scene.items.length - 1)) : 0);
-            }
-        });
-        if (!motion) {
-            positionOrbit(1, orbit.clientWidth);
-            depthLayers.forEach(({ element }) => set(element, '--depth-y', '0px'));
+        if (journey) {
+            document.body.classList.toggle('journey-capable', motion && journeyStage.offsetHeight <= innerHeight - header.offsetHeight + 2);
+            if (!motion) positionOrbit(1, orbit.clientWidth);
         }
+        if (!motion) depthLayers.forEach(({ element }) => set(element, '--depth-y', '0px'));
         scheduleFrame();
     }
     function scheduleLayout() {
         if (!layoutPending) { layoutPending = true; requestAnimationFrame(configureLayout); }
     }
-
-    function sceneProgress(scene, headerHeight) {
-        return clamp((headerHeight - scene.section.getBoundingClientRect().top) / Math.max(scene.section.offsetHeight - scene.stage.offsetHeight, 1));
-    }
-    // Each panel settles before the next camera movement begins.
-    function panelPosition(progress, count) {
-        const position = progress * (count - 1);
-        const whole = Math.floor(position);
-        return Math.min(count - 1, whole + smooth(clamp((position - whole - .14) / .72)));
-    }
-    function selectPanel(scene, index, immediate = false) {
-        index = clamp(index, 0, scene.items.length - 1);
-        if (document.body.classList.contains(scene.capability)) {
-            const top = scene.section.getBoundingClientRect().top + scrollY - header.offsetHeight;
-            const travel = scene.section.offsetHeight - scene.stage.offsetHeight;
-            const goal = top + travel * index / (scene.items.length - 1);
-            if (window.pager?.active && !immediate) window.pager.reach(goal);
-            else scrollTo({ top: goal, behavior: immediate || reduced.matches ? 'instant' : 'smooth' });
-        } else if (scene === scenes.story && wide.matches) {
-            scene.items[index].scrollIntoView({ block: 'center', behavior: reduced.matches ? 'instant' : 'smooth' });
-        } else {
-            const distance = Math.max(scene.track.scrollWidth - scene.window.clientWidth, 0);
-            scene.window.scrollTo({ left: distance * index / (scene.items.length - 1), behavior: immediate || reduced.matches ? 'instant' : 'smooth' });
-        }
-        updateControls(scene, index);
-    }
-    $$('[data-scene]').forEach(button => button.addEventListener('click', () => {
-        const scene = scenes[button.dataset.scene];
-        selectPanel(scene, scene.active + Number(button.dataset.step));
-    }));
-    Object.values(scenes).forEach(scene => {
-        scene.stage.addEventListener('keydown', event => {
-            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-                event.preventDefault();
-                selectPanel(scene, scene.active + (event.key === 'ArrowRight' ? 1 : -1));
-            }
-        });
-        scene.window.addEventListener('scroll', () => {
-            if (!document.body.classList.contains(scene.capability)) {
-                const distance = scene.track.scrollWidth - scene.window.clientWidth;
-                updateControls(scene, distance > 0 ? Math.round(scene.window.scrollLeft / distance * (scene.items.length - 1)) : 0);
-            }
-        }, { passive: true });
-        scene.items.forEach((item, index) => item.addEventListener('focusin', () => selectPanel(scene, index, true)));
-        updateControls(scene, 0);
-    });
 
     // Each tile's slot on the dashed circle, as a fraction of the scene's width.
     const orbitSlots = [[0, -0.35], [0.3031, 0.175], [-0.3031, 0.175]];
@@ -262,67 +190,55 @@
             const progress = clamp((viewport / 2 - rect.top - rect.height / 2) / viewport, -1, 1);
             return { offset: progress * Number(photo.dataset.parallax) * 1.6, progress };
         });
-        const journeyRect = journey.getBoundingClientRect();
-        const journeyProgress = document.body.classList.contains('journey-capable')
-            ? clamp((headerHeight - journeyRect.top) / Math.max(journey.offsetHeight - journeyStage.offsetHeight, 1))
-            : clamp((viewport * .85 - journeyRect.top) / (viewport * .7));
-        const orbitSize = orbit.clientWidth;
-        const sceneStates = Object.values(scenes).map(scene => {
-            const pinned = document.body.classList.contains(scene.capability);
-            const progress = pinned ? sceneProgress(scene, headerHeight) : 0;
-            return { scene, pinned, progress, position: panelPosition(progress, scene.items.length), distance: Math.max(scene.track.scrollWidth - scene.window.clientWidth, 0), width: scene.window.clientWidth };
-        });
+        let journeyProgress = 0, orbitSize = 0;
+        if (journey) {
+            const rect = journey.getBoundingClientRect();
+            journeyProgress = document.body.classList.contains('journey-capable')
+                ? clamp((headerHeight - rect.top) / Math.max(journey.offsetHeight - journeyStage.offsetHeight, 1))
+                : clamp((viewport * .85 - rect.top) / (viewport * .7));
+            orbitSize = orbit.clientWidth;
+        }
         const depthOffsets = depthLayers.map(({ anchor, distance }) => {
             const rect = anchor.getBoundingClientRect();
             return (clamp((viewport - rect.top) / (viewport + rect.height)) - .5) * distance * 2;
         });
+        const storyTop = story ? story.getBoundingClientRect().top : 0;
 
         photos.forEach((photo, index) => {
             set(photo, '--parallax-y', `${photoStates[index].offset.toFixed(2)}px`);
             set(photo, '--photo-scale', (1.14 + Math.abs(photoStates[index].progress) * .025).toFixed(3));
         });
-        set(heroVisual, '--hero-turn', `${(photoStates[0].progress * 3).toFixed(2)}deg`);
-        set(heroSeal, '--seal-y', `${(photoStates[0].progress * -32).toFixed(2)}px`);
-        set(heroCaption, '--caption-y', `${(photoStates[0].progress * 24).toFixed(2)}px`);
-        depthLayers.forEach(({ element }, index) => set(element, '--depth-y', `${depthOffsets[index].toFixed(2)}px`));
-        if (wide.matches) {
-            const storyRect = scenes.story.items[0].getBoundingClientRect();
-            set(scenes.story.section, '--story-reveal', smooth(clamp((viewport - storyRect.top) / (viewport * .75))).toFixed(3));
+        if (heroVisual) {
+            set(heroVisual, '--hero-turn', `${(photoStates[0].progress * 3).toFixed(2)}deg`);
+            set(heroSeal, '--seal-y', `${(photoStates[0].progress * -32).toFixed(2)}px`);
+            set(heroCaption, '--caption-y', `${(photoStates[0].progress * 24).toFixed(2)}px`);
         }
-        positionOrbit(journeyProgress, orbitSize);
-
-        sceneStates.forEach(({ scene, pinned, progress, position, distance, width }) => {
-            if (!pinned) return;
-            updateControls(scene, Math.round(position));
-            set(scene.section, '--scene-progress', progress.toFixed(3));
-            if (scene === scenes.story) {
-                const move = smooth(clamp((progress - .10) / .62));
-                set(scene.track, '--story-camera-x', `${(-width * move).toFixed(2)}px`);
-                set(scene.stage, '--story-photo-turn', `${(lerp(wide.matches ? 12 : 4, -8, move)).toFixed(2)}deg`);
-                set(scene.stage, '--story-photo-scale', lerp(wide.matches ? 1.04 : 1, .92, move).toFixed(3));
-                set(scene.stage, '--story-photo-x', `${lerp(80, -28, move).toFixed(2)}px`);
-                set(scene.stage, '--story-photo-depth', `${(60 * (1 - move)).toFixed(2)}px`);
-                set(scene.stage, '--story-photo-y', `${(16 * move).toFixed(2)}px`);
-                set(scene.stage, '--story-copy-x', `${(75 * (1 - move)).toFixed(2)}px`);
-                set(scene.stage, '--story-copy-y', `${(12 * (1 - move)).toFixed(2)}px`);
-            }
-        });
+        depthLayers.forEach(({ element }, index) => set(element, '--depth-y', `${depthOffsets[index].toFixed(2)}px`));
+        if (story && wide.matches) set(story, '--story-reveal', smooth(clamp((viewport - storyTop) / (viewport * .75))).toFixed(3));
+        if (journey) positionOrbit(journeyProgress, orbitSize);
     }
     function scheduleFrame() {
         if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
     }
-    // The step scroller rests at the start and at the end of each pinned scene.
-    window.pager?.scene(scenes.story.section, () => (document.body.classList.contains('story-capable') ? [0, scenes.story.section.offsetHeight - scenes.story.stage.offsetHeight] : null));
-    window.pager?.scene(journey, () => (document.body.classList.contains('journey-capable') ? [0, journey.offsetHeight - journeyStage.offsetHeight] : null));
+    // The step scroller rests at the start and at the end of the pinned scene.
+    if (journey) window.pager?.scene(journey, () => (document.body.classList.contains('journey-capable') ? [0, journey.offsetHeight - journeyStage.offsetHeight] : null));
+
+    // Pieces that start out scattered (the problems on the home page, the letters of the name, the crowds) are seen
+    // loose for a moment, then settle into their places once most of them are on screen.
+    if (settles.length && 'IntersectionObserver' in window && !reduced.matches) {
+        const settler = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            settler.unobserve(entry.target);
+            setTimeout(() => entry.target.classList.add('is-settled'), 550);
+        }), { threshold: .5 });
+        settles.forEach(element => { element.classList.add('is-loose'); settler.observe(element); });
+    }
     addEventListener('scroll', scheduleFrame, { passive: true });
     addEventListener('resize', scheduleLayout);
     addEventListener('pageshow', scheduleLayout);
     addEventListener('load', scheduleLayout);
     document.fonts?.ready.then(scheduleLayout);
-    if ('ResizeObserver' in window) {
-        const observer = new ResizeObserver(scheduleLayout);
-        [journeyStage, ...scenes.story.items].forEach(element => observer.observe(element));
-    }
+    if (journey && 'ResizeObserver' in window) new ResizeObserver(scheduleLayout).observe(journeyStage);
     reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
     observeReveals();
     prepareTitles();

@@ -18,11 +18,9 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
     .is-paged .hero { min-height: calc(100svh - var(--header-height)); padding-top: clamp(16px, 3svh, 54px); align-content: center; }
     .is-paged .hero-visual { width: min(100%, (100svh - var(--header-height) - 224px) / 1.22); justify-self: center; }
     .is-paged .hero-footnote { margin-top: clamp(14px, 3svh, 44px); }
-    .is-paged .about { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
     .is-paged .contact { padding-block: 0; }
-    /* Our approach is one screen: the heading and the whole map together. */
-    .is-paged .process { display: grid; align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
-    .is-paged .contact-intro, .is-paged .contact-board { min-height: calc(100svh - var(--header-height)); align-content: center; padding-block: 24px; }
+    .is-paged .screen, .is-paged .process { display: grid; align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
+    .is-paged .contact-intro, .is-paged .enquiry, .is-paged .contact-board { min-height: calc(100svh - var(--header-height)); align-content: center; padding-block: 24px; }
     .is-paged .contact-board { display: grid; }
     .is-paged .contact-board .contact-details { margin-top: 0; }
 }
@@ -33,7 +31,7 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
 /* As the page travels, the scene being left settles back and the one arriving comes forward. */
 @supports (animation-timeline: view()) {
     @media (min-width: 900px) {
-        .is-paged .hero-content, .is-paged .hero-visual, .is-paged .about-stage, .is-paged .journey-stage, .is-paged .studio-pin, .is-paged .process-stage, .is-paged .contact-intro, .is-paged .contact-board {
+        .is-paged .hero-content, .is-paged .hero-visual, .is-paged .scene {
             animation: scene-arrive linear both, scene-recede linear both;
             animation-timeline: view(), view();
             animation-range: entry 0% entry 100%, exit 0% exit 100%;
@@ -44,9 +42,9 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
 }
 
 /* ------------------------------------------------------------------
-   The menu is the section list: a timeline at the top right of the header,
-   one dot per section on a thin line, the section you are in lit in gold.
-   Below 1100px it folds into a button that names the current section and
+   The menu is a timeline at the top right of the header: one dot per page
+   on a thin line, the page you are on lit in gold.
+   Below 1200px it folds into a button that names the current page and
    opens the same list, running down.
    ------------------------------------------------------------------ */
 .timeline a { position: relative; display: flex; align-items: center; gap: 14px; color: var(--muted); text-decoration: none; transition: color .3s; }
@@ -61,15 +59,17 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
 .menu-label { display: inline-flex; align-items: baseline; }
 
 /* Tablets: the open list is a panel under its button, not a sheet across the screen. */
-@media (min-width: 600px) and (max-width: 1099px) {
+@media (min-width: 600px) and (max-width: 1199px) {
     .nav-enhanced .timeline { left: auto; right: 20px; width: 300px; border: 1px solid #f3e6d31a; border-top: 0; border-radius: 0 0 16px 16px; }
 }
-@media (min-width: 900px) and (max-width: 1099px) { .nav-enhanced .timeline { right: 40px; } }
+@media (min-width: 900px) and (max-width: 1199px) { .nav-enhanced .timeline { right: 40px; } }
 
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
     .menu-toggle:not([hidden]) { display: none; }
     .timeline, .nav-enhanced .timeline, .nav-enhanced .timeline:not(.is-open) { position: static; display: flex; align-items: center; width: auto; gap: 14px; border: 0; padding: 0; background: transparent; box-shadow: none; }
     .timeline a { gap: 10px; padding-inline: 0; }
     /* Across the header, the line runs from one section to the next. */
-    .timeline a:not(:last-child)::after { position: static; flex: none; width: 26px; height: 1px; margin-left: 4px; }
+    .timeline a:not(:last-child)::after { position: static; flex: none; width: 12px; height: 1px; margin-left: 4px; }
 }
+@media (min-width: 1200px) and (max-width: 1359px) { .timeline, .nav-enhanced .timeline:not(.is-open) { gap: 10px; } .timeline a { gap: 7px; } .timeline .num { margin-right: 6px; } }
+@media (min-width: 1360px) { .timeline a:not(:last-child)::after { width: 22px; } }

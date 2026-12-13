@@ -1,7 +1,7 @@
 (() => {
     'use strict';
-    // What we do: the four services, one at a time. Each is a title and a
-    // paragraph beside a line drawing that tells the same thing; nothing is
+    // What we do: the six services, one at a time. Each is a title, a line and a
+    // short list beside a line drawing that tells the same thing; nothing is
     // written on the drawings. When a service comes to rest, an unseen pointer
     // plays its drawing's short story once and holds on the last picture. A hand
     // on the drawing takes over.
@@ -28,7 +28,7 @@
     // its words, with how far they slide, and its drawing.
     const panels = items.map(item => ({
         element: item.element, canvas: item.canvas, offset: null,
-        words: [[item.element.querySelector('.studio-title'), 56], [item.element.querySelector('.studio-text'), 96]],
+        words: [['.studio-label', 48], ['.studio-title', 56], ['.studio-text', 84], ['.studio-points', 108], ['.studio-close', 128]].map(([part, slide]) => [item.element.querySelector(part), slide]),
     }));
     // Steps of travel from the first service to the last.
     const SPAN = items.length - 1;
