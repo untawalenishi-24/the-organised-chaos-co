@@ -65,7 +65,6 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .hero-seal em { font-family: var(--serif); font-size: 27px; line-height: 1.4; }
 .photo-note { position: absolute; right: -10px; bottom: 60px; display: flex; align-items: center; gap: 9px; padding: 15px 18px; background: #36241af0; border: 1px solid #ffffff0f; box-shadow: 0 10px 30px #0c060435; border-radius: 4px; font-size: 10px; }
 .note-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-.photo-index { position: absolute; bottom: 0; right: 0; font-size: 8px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
 .hero-footnote { border-top: 1px solid var(--line); margin-top: 28px; padding-block: 21px; display: flex; flex-direction: column; gap: 13px; font-size: 9px; text-transform: uppercase; letter-spacing: .09em; }
 .hero-footnote p { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-footnote p span { color: var(--gold); }
@@ -125,8 +124,6 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .orbit-tile[data-orbit="0"], .orbit-slot[data-slot="0"] { --tile-x: 0cqw; --tile-y: -35cqw; }
 .orbit-tile[data-orbit="1"], .orbit-slot[data-slot="1"] { --tile-x: 30.31cqw; --tile-y: 17.5cqw; }
 .orbit-tile[data-orbit="2"], .orbit-slot[data-slot="2"] { --tile-x: -30.31cqw; --tile-y: 17.5cqw; }
-.journey-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.journey-footer .text-link { margin-inline: auto; }
 @media (min-width: 900px) {
     .journey-stage { grid-template-columns: 1fr 1fr; column-gap: 70px; }
     .journey-copy { text-align: left; align-self: center; }
@@ -134,8 +131,6 @@ nav a { padding: 11px 4px; font-size: 13px; }
     .clarity-orbit { width: min(100%,490px); }
     .journey-copy { align-self: end; }
     .clarity-orbit { grid-area: 1 / 2 / span 2; }
-    .journey-footer { grid-column: 1; align-self: start; justify-content: start; margin-top: 8px; }
-    .journey-footer .text-link { margin: 0; }
     .orbit-core > span { font-size: 8px; }
     .orbit-tile { border-radius: 16px; }
     .orbit-slot { border-radius: 18px; }

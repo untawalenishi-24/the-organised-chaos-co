@@ -1,24 +1,62 @@
 /* ------------------------------------------------------------------
-   What we do: the six services, one at a time. Each is a title, a line and
-   a short list beside a line drawing that tells the same thing; nothing is
-   written on the drawings.
+   What we do: the six services, three to a screen. Each is a line drawing
+   that tells the same thing as the title, the line and the short list under
+   it; nothing is written on the drawings.
    Spacing scale: 8 / 12 / 16 / 24 / 32 / 48 / 64
    ------------------------------------------------------------------ */
-.studio { padding-block: 64px; overflow-x: clip; }
-.studio-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
-.studio-text { max-width: 440px; margin: 20px 0 0; color: #d8c3a7; font-size: var(--fs-lead); line-height: 1.6; }
-.studio-label { margin: 0 0 16px; }
-.studio-points { display: grid; gap: 0; max-width: 440px; margin: 20px 0 0; padding: 0; list-style: none; }
-.studio-points li { padding-block: 8px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
-.studio-close { max-width: 440px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 21px; line-height: 1.25; color: var(--gold); }
-.studio-list { margin: 0; padding: 0; list-style: none; }
-.studio-item { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
-.studio-item:first-child { margin-top: 0; border-top: 0; }
-.studio-item .studio-title { font-size: var(--fs-subtitle); }
+.studio { overflow-x: clip; }
+.studio-row + .studio-row { margin-top: 40px; }
+.studio-list { display: grid; gap: 40px; margin: 32px 0 0; padding: 0; list-style: none; }
+.studio-title { font-size: clamp(24px, .4vw + 20px, 27px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; color: var(--ink); }
+.studio-title .num { display: block; margin-bottom: 6px; font-size: 16px; letter-spacing: 0; color: var(--gold); }
+.studio-text { color: #d8c3a7; font-size: 15px; line-height: 1.5; }
+.studio-points { margin: 0; padding: 0; list-style: none; }
+.studio-points li { border-top: 1px solid var(--line); line-height: 1.4; }
+.studio-close { font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--gold); }
 
-/* The drawing, cream on the section's brown. */
-.studio-canvas { position: relative; margin-top: 24px; --hairline-plate: #2b1b13; --hairline-hi: #f3e6d3; --hairline-edge: #d2bc9f; --hairline-mid: #94786a; --hairline-lo: #4f3b2e; --hairline-stroke: 1.1; }
-.studio-figure { width: 100%; }
+/* The drawing, cream on the section's brown. It is drawn past its box, whose margins are empty. */
+.studio-canvas { position: relative; --hairline-plate: #2b1b13; --hairline-hi: #f3e6d3; --hairline-edge: #d2bc9f; --hairline-mid: #94786a; --hairline-lo: #4f3b2e; --hairline-stroke: 1.1; }
+.studio-figure { width: 140%; margin: -18% -20%; }
+
+@media (max-width: 899px) {
+    /* The drawing beside the title, the list in two columns: two services to a phone's screen. */
+    .studio-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40%); column-gap: 16px; align-items: center; }
+    .studio-canvas { grid-area: 1 / 2; }
+    .studio-title { grid-area: 1 / 1; }
+    .studio-item > :not(.studio-canvas, .studio-title) { grid-column: 1 / -1; }
+    .studio-text { margin-top: 6px; }
+    .studio-points { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+    .studio-points li { padding-block: 7px; font-size: 13.5px; text-wrap: balance; }
+    .studio-close { margin-top: 12px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .studio-list { gap: 56px; } .studio-points { grid-template-columns: repeat(3, 1fr); } .studio-canvas { max-width: 230px; justify-self: end; } }
+@media (min-width: 900px) {
+    /* Three abreast, their titles, lists and last lines level with each other. */
+    .studio-list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; gap: 0 clamp(32px, 4vw, 64px); margin-top: 0; }
+    .studio-item { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    .is-paged .studio { padding-block: 0; }
+    .is-paged .studio-row { display: grid; align-content: center; min-height: calc(100svh - var(--header-height)); margin-top: 0; padding-block: 16px; gap: clamp(0px, 2svh, 24px); }
+    .studio-title .num { position: absolute; top: 12px; left: 0; margin: 0; }
+    .studio-title { margin-top: 4px; }
+    .studio-text { margin-top: 8px; }
+    .studio-points { margin-top: 14px; }
+    .studio-points li { padding-block: 6px; font-size: 14.5px; }
+    .studio-close { padding-top: 12px; border-top: 1px solid var(--line); }
+    /* The drawings take the height the words leave. */
+    .studio-canvas { margin-inline: auto; width: min(100%, 340px, max(150px, (100svh - var(--header-height) - 420px) * 1.1)); }
+    .studio-row:first-child .studio-canvas { width: min(100%, 300px, max(130px, (100svh - var(--header-height) - 545px) * 1.1)); }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+    .studio .copy h2 { margin-top: 6px; font-size: 38px; }
+    .studio .copy > p:not(.eyebrow) { font-size: 15px; line-height: 1.5; }
+    .studio-title { font-size: 25px; }
+    .studio-text { font-size: 14px; line-height: 1.45; }
+    .studio-points { margin-top: 10px; }
+    .studio-points li { padding-block: 4px; font-size: 13.5px; }
+    .studio-close { padding-top: 8px; font-size: 18px; }
+    .studio-canvas { width: min(100%, 320px, max(150px, (100svh - var(--header-height) - 345px) * 1.1)); }
+    .studio-row:first-child .studio-canvas { width: min(100%, 300px, max(130px, (100svh - var(--header-height) - 455px) * 1.1)); }
+}
 
 /* Arrows and the small labels they start from: used by the Contact desk below. */
 .studio-leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -34,67 +72,6 @@
 .studio-note[data-place^="b"] { bottom: 0; }
 .studio-note[data-place$="l"] { left: 0; }
 .studio-note[data-place$="r"] { right: 0; }
-
-/* The picker (stage.js): the six share one screen, and a row of their small drawings chooses which is up. */
-.studio.is-picker { padding-block: 16px; }
-/* Sideways strokes belong to the picker, up and down to the page. */
-.studio.is-picker .studio-pin { position: relative; display: grid; gap: 14px; touch-action: pan-y pinch-zoom; }
-.studio.is-picker .studio-list { display: grid; }
-.studio.is-picker .studio-item { grid-area: 1 / 1; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; pointer-events: none; }
-.studio.is-picker .studio-item.is-here { pointer-events: auto; }
-.studio.is-picker .studio-canvas { order: -1; width: min(100%, 300px); margin: 0 auto 4px; }
-/* Words slide and drawings turn by on a wheel: what has gone by is above, what is to come is below. */
-.studio.is-picker .studio-item > * { --way: 1; opacity: 0; visibility: hidden; transition: opacity .22s, transform .5s cubic-bezier(.4,0,.2,1), visibility 0s .22s; }
-.studio.is-picker .studio-item.is-past > * { --way: -1; }
-.studio.is-picker .studio-item > :not(.studio-canvas) { transform: translateY(calc(var(--way) * 26px)); }
-.studio.is-picker .studio-canvas { transform-origin: -70% 50%; transform: rotate(calc(var(--way) * 20deg)); }
-.studio.is-picker .studio-item.is-here > * { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .12s, transform .7s cubic-bezier(.16,1,.3,1) .08s, visibility 0s; }
-.studio.is-picker .studio-item.is-here > .studio-text { transition-delay: .12s; }
-.studio.is-picker .studio-item.is-here > .studio-points { transition-delay: .16s; }
-.studio.is-picker .studio-item.is-here > .studio-close { transition-delay: .2s; }
-
-.studio-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-.studio-tab { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 0; min-height: 52px; margin: 0; padding: 4px 2px 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; line-height: 1.3; text-align: center; cursor: pointer; transition: color .3s; }
-.studio-tab .vg { width: min(100%, 58px); margin: 0; opacity: .5; transition: opacity .3s, transform .5s cubic-bezier(.16,1,.3,1); }
-.studio-tab-name { max-width: 150px; text-wrap: balance; }
-.studio-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .5s cubic-bezier(.16,1,.3,1); }
-.studio-tab:hover, .studio-tab[aria-selected="true"] { color: var(--ink); }
-.studio-tab:hover .vg, .studio-tab[aria-selected="true"] .vg { opacity: 1; }
-.studio-tab:hover .vg { transform: translateY(-2px); }
-.studio-tab[aria-selected="true"]::after { transform: none; }
-.studio-tab:focus-visible { outline: 2px solid #c9a36b; outline-offset: -2px; border-radius: 8px; }
-@media (max-width: 899px) {
-    /* A phone's row is the drawings alone; the name is the title below. */
-    .studio-tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@media (min-width: 600px) and (max-width: 899px) { .studio.is-picker .studio-item { max-width: 520px; margin-inline: auto; } }
-
-@media (min-width: 900px) {
-    /* Without the picker: words on one side, drawing on the other, service by service. */
-    .studio:not(.is-picker) .studio-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
-    .studio:not(.is-picker) .studio-item > * { grid-column: 1; }
-    .studio:not(.is-picker) .studio-item > .studio-canvas { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
-
-    .studio.is-picker { --row: 118px; padding-block: 0; }
-    .studio.is-picker .studio-pin { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr) var(--row); gap: 0 56px; min-height: calc(100svh - var(--header-height)); padding-block: 20px 18px; }
-    .studio.is-picker .studio-copy { grid-area: 1 / 1; align-self: center; }
-    .studio.is-picker .studio-item { justify-content: center; }
-    .studio.is-picker .studio-item .studio-title { font-size: var(--fs-title); }
-    .studio.is-picker .studio-canvas { position: absolute; right: 0; top: calc((100% - var(--row)) / 2); width: min((100% - 56px) * 7 / 12, (100svh - var(--header-height) - var(--row) - 20px) * 1.25); margin: 0; translate: 0 -50%; transform: rotate(calc(var(--way) * 34deg)); }
-    .studio.is-picker .studio-figure { width: 112%; margin: -4.8% -6%; }
-    .studio-tabs { grid-area: 2 / 1 / 3 / -1; border-bottom: 0; border-top: 1px solid var(--line); }
-    .studio-tab { align-content: start; padding: 10px 8px 0; }
-    .studio-tab::after { top: -1px; bottom: auto; }
-    .studio-tab .vg { width: 72px; }
-}
-/* Short laptops: the names alone, and the list in two columns. */
-@media (min-width: 900px) and (max-height: 780px) {
-    .studio.is-picker { --row: 62px; }
-    .studio-tab .vg { display: none; }
-    .studio.is-picker .studio-points { grid-template-columns: 1fr 1fr; column-gap: 20px; max-width: 480px; }
-    .studio.is-picker .studio-points li { font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) { .studio.is-picker .studio-item > *, .studio-tab, .studio-tab * { transition: none; } }
 
 /* ------------------------------------------------------------------
    Contact: three cards of one size stand in a column beside a desk
@@ -222,4 +199,13 @@ a.contact-card-bottom { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
     .footer-top:hover span { transform: none; }
+}
+
+/* Phones: the desk and its three cards are two screens, and the form follows its heading directly. */
+@media (max-width: 599px) {
+    .contact-canvas { padding-block: 40px; }
+    .contact-details { gap: 0; margin-top: 16px; }
+    .contact-cards { gap: 10px; }
+    .contact-card-title { margin-top: 4px; font-size: 25px; }
+    .contact-item { padding: 20px 26px 10px; }
 }

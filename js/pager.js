@@ -94,7 +94,7 @@
         const held = current >= 0 ? stops[current] : null;
         const count = stops.length;
         const list = [];
-        const add = (y, panel) => list.push({ y: clamp(Math.round(y), 0, limit), panel });
+        const add = (y, panel, parts = [panel]) => list.push({ y: clamp(Math.round(y), 0, limit), panel, parts });
         const walk = (element, bounds) => {
             if (!element.offsetParent) return;
             const start = topOf(element) - head;
@@ -106,20 +106,50 @@
             // A part is centred on the screen, but never so far that the neighbouring section shows.
             if (height <= room + 8) { add(bounds && bounds[1] > bounds[0] ? clamp(centre, bounds[0], bounds[1]) : centre, element); return; }
             const parts = [...element.querySelectorAll('[data-stop]')].filter(part => part.parentElement.closest('[data-stop]') === element);
-            if (parts.length) { parts.forEach(part => walk(part, bounds || [start, start + height - room])); return; }
+            if (parts.length) { gather(parts, bounds || [start, start + height - room]); return; }
             // Taller than the screen with nothing inside to stop on: walk down it a screen at a time.
             const extra = Math.ceil((height - room) / (room * .8));
             for (let k = 0; k <= extra; k++) add(start + (height - room) * k / extra, element);
         };
+        // Neighbouring parts that fit on one screen together are one stop.
+        const gather = (parts, bounds) => {
+            let group = null;
+            const close = () => {
+                if (!group) return;
+                if (group.parts.length === 1) walk(group.parts[0], bounds);
+                else add(clamp(group.top - head - (room - group.bottom + group.top) / 2, ...bounds), group.parts[0], group.parts);
+                group = null;
+            };
+            parts.filter(part => part.offsetParent).map(part => ({ part, top: topOf(part), bottom: topOf(part) + part.offsetHeight }))
+                .sort((a, b) => a.top - b.top).forEach(({ part, top, bottom }) => {
+                    if (group && !scenes.has(part) && Math.max(group.bottom, bottom) - group.top <= room - 16) {
+                        group.parts.push(part);
+                        group.bottom = Math.max(group.bottom, bottom);
+                        return;
+                    }
+                    close();
+                    group = { parts: [part], top, bottom };
+                });
+            close();
+        };
         [...document.querySelectorAll('[data-stop]')].filter(element => !element.parentElement.closest('[data-stop]')).forEach(element => walk(element));
-        const end = { y: limit, panel: footer || document.body };
+        const end = { y: limit, panel: footer || document.body, parts: [footer || document.body] };
         list.push(end);
         list.sort((a, b) => a.y - b.y);
         const kept = [];
         list.forEach(stop => { if (!kept.length || stop.y - kept[kept.length - 1].y >= room * .12) kept.push(stop); });
         if (kept[kept.length - 1] !== end) kept[kept.length - 1] = end;
+        // A stop that shows nothing its neighbours do not already show whole is left out.
+        const shows = (stop, part) => {
+            const top = topOf(part) - head;
+            return top >= stop.y - 4 && top + part.offsetHeight <= stop.y + room + 4;
+        };
+        for (let index = kept.length - 2; index > 0; index--) {
+            const before = kept[index - 1], after = kept[index + 1];
+            if (after.y - before.y < room && kept[index].parts.every(part => shows(before, part) || shows(after, part))) kept.splice(index, 1);
+        }
         // The last section shares its screen with the footer when both fit: one stop for the two.
-        if (closing && kept.length > 1 && last.contains(kept[kept.length - 2].panel)) { end.panel = last; kept.splice(-2, 1); }
+        if (closing && kept.length > 1 && last.contains(kept[kept.length - 2].panel)) { end.panel = last; end.parts = [last]; kept.splice(-2, 1); }
         // The page opens at its very top, not a pixel below it.
         if (kept.length && kept[0].y < 3) kept[0].y = 0;
         stops = kept;
@@ -308,7 +338,8 @@
 
     // The step an element lives on. Inside a pinned scene with one step per part, that is the part's own step.
     function find(goal) {
-        const index = stops.findIndex(stop => stop.panel === goal || goal.contains(stop.panel) || stop.panel.contains(goal));
+        let index = stops.findIndex(stop => stop.parts.some(part => goal.contains(part) || part.contains(goal)));
+        if (index < 0) index = nearest(clamp(topOf(goal) - header.offsetHeight, 0, stops[stops.length - 1].y));
         if (index < 0) return index;
         const panel = stops[index].panel;
         const parts = [...panel.querySelectorAll('[data-stop]')];
