@@ -2,51 +2,6 @@
 .contact .contact-heading[data-reveal] { opacity: 1; }
 .motion-enabled main { position: relative; z-index: 1; }
 
-/* Controls provide a direct route through every scene, including by keyboard. */
-.spatial-controls[hidden] { display: none; }
-.spatial-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; }
-.scene-hint { font-size: 11px; line-height: 1.5; color: #d8c3a7; max-width: 175px; }
-.scene-buttons { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
-.scene-button { width: 44px; height: 44px; border: 1px solid #ffffff15; border-radius: 50%; background: var(--canvas); box-shadow: 0 4px 10px -4px #0c060469; font-size: 22px; cursor: pointer; }
-.scene-button:active { box-shadow: var(--soft-inset); }
-.scene-button[aria-disabled="true"] { color: #c2a98b; box-shadow: var(--soft-inset); cursor: default; }
-.scene-count { min-width: 44px; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
-
-/* Story: move from a photographic plane into a reading plane. */
-.about { display: block; }
-.about-track { display: grid; gap: 52px; }
-.about-content > p:not(.eyebrow) { font-size: 16px; line-height: 1.7; }
-.about-content > .lead { font-size: var(--fs-lead); }
-.story-capable .about { height: 160svh; padding-block: 0; }
-.story-ready .about-stage { display: flex; flex-direction: column; gap: 18px; }
-.story-ready .story-window { width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #c9a36b #4a3124; padding-block: 12px; }
-.story-ready .about-track { grid-template-columns: repeat(2,100%); align-items: center; gap: 0; }
-.story-ready .about-visual, .story-ready .about-content { scroll-snap-align: start; }
-.story-capable .about-stage { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); padding-block: 16px; display: flex; flex-direction: column; justify-content: center; gap: 18px; overflow: clip; overflow-clip-margin: 8px; perspective: 1400px; }
-.story-capable .story-window { width: 100%; overflow: clip; scroll-snap-type: none; perspective: 1400px; padding-block: 12px; }
-.story-capable .about-track { grid-template-columns: repeat(2,100%); gap: 0; align-items: center; perspective: 1400px; transform: translate3d(var(--story-camera-x,0px),0,0); }
-.story-capable .about-track .about-visual { margin-inline: 14px 24px; opacity: 1; transform: rotateY(var(--story-photo-turn,0deg)) scale(var(--story-photo-scale,1)); transform-origin: center; }
-.story-capable .about-track .about-content { opacity: 1; padding-inline: 8px; transform: translate3d(0,var(--story-copy-y,0px),0); }
-.story-capable .about-photo { max-height: 62svh; }
-.story-capable .about-photo img { min-height: 0; }
-
-/* Services: the camera travels sideways through a set of dimensional panels. */
-
-
-@media (min-width: 900px) {
-    .about-track { grid-template-columns: 1fr 1fr; gap: 95px; align-items: center; }
-    .story-capable .about-track { grid-template-columns: 1fr 1fr; gap: 70px; transform: none; }
-    .story-capable .about-track .about-visual { margin-left: 8px; transform: translate3d(var(--story-photo-x,0px),var(--story-photo-y,0px),var(--story-photo-depth,0px)) rotateY(var(--story-photo-turn,0deg)) scale(var(--story-photo-scale,1)); }
-    .story-capable .about-track .about-content { transform: translate3d(var(--story-copy-x,0px),var(--story-copy-y,0px),0); }
-    .scene-hint { max-width: none; font-size: 13px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .story-capable .about { height: auto; }
-    .story-capable .about-stage { position: static; height: auto; min-height: 0; }
-    .story-capable .about-track { display: grid; grid-template-columns: 1fr; transform: none; }
-    .story-capable .about-visual, .story-capable .about-content { transform: none; }
-}
-
 /* Cover: the full logo, debossed into the leather folio, opens the page. The leather is the page's own surface. */
 .brand-cover { position: relative; isolation: isolate; display: grid; place-items: center; min-height: calc(100svh - var(--header-height)); padding: 40px 16px; overflow: clip; }
 .brand-cover::before { content: ""; position: absolute; inset: clamp(10px,2.2vw,22px); border: 1px solid #1f100dba; border-radius: 16px; box-shadow: 0 1px 1px #f1d6b62e, inset 0 1px 3px #160a0780; pointer-events: none; z-index: -1; }
@@ -85,6 +40,7 @@
 .cover-intro .site-header:not(.over-cover) nav a:nth-child(3) { animation-delay: 180ms; }
 .cover-intro .site-header:not(.over-cover) nav a:nth-child(4) { animation-delay: 240ms; }
 .cover-intro .site-header:not(.over-cover) nav a:nth-child(5) { animation-delay: 300ms; }
+.cover-intro .site-header:not(.over-cover) nav a:nth-child(6) { animation-delay: 360ms; }
 @supports (animation-timeline: view()) {
     .cover-inner { animation: cover-recede linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
     @keyframes cover-recede { to { opacity: .2; transform: translateY(-8%) scale(.92); } }
@@ -104,7 +60,7 @@
 }
 
 /* Intro paragraphs sit one clear step between headings and body copy. */
-.journey-copy > p:last-child, .contact-heading > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
+.journey-copy > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
 
 
 /* Headings rise in word by word as they enter, from one stable reading position. */
@@ -119,17 +75,16 @@
 }
 
 /* Every number on the site is set in Times New Roman, full height and even width. */
-.num, .section-number, .scene-count, .orbit-tile > span { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
+.num, .section-number, .orbit-tile > span { font-family: "Times New Roman", Times, Tinos, serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
 .num, .section-number { font-size: 1.3em; letter-spacing: .04em; line-height: 1; }
-.scene-count { font-size: 15px; letter-spacing: .03em; }
 .orbit-tile > span { font-size: 12px; letter-spacing: .04em; }
-@media (min-width: 900px) { .orbit-tile > span { font-size: 14px; } .scene-count { font-size: 16px; } }
+@media (min-width: 900px) { .orbit-tile > span { font-size: 14px; } }
 
 /* The menu speaks in the logo's voice: Cormorant capitals with open tracking. */
 nav a, .menu-toggle { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; font-variant-numeric: lining-nums; }
 .menu-toggle { font-size: 13px; }
 nav a { font-size: 18px; padding-block: 12px; }
-@media (min-width: 1100px) { nav a { font-size: 13px; padding-block: 6px; } }
+@media (min-width: 1200px) { nav a { font-size: 13px; padding-block: 6px; } }
 @media (prefers-reduced-motion: reduce) {
     .site-header, .site-header.over-cover { transition: none; }
 }

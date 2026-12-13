@@ -1,8 +1,8 @@
 (() => {
     'use strict';
-    // Our approach as a process map, passed in one step of the page (two on a short
+    // A process map (Home and How we work), passed in one step of the page (two on a short
     // screen or a phone). When the map comes to rest on screen it plays by itself:
-    // on desktop the four tiles settle into their notches, then a gold bead travels
+    // on desktop the tiles settle into their notches, then a gold bead travels
     // the line and lights each step as it reaches it. On phones the map runs down
     // the page and the bead walks it the same way. Reduced motion shows every step lit.
     const section = document.querySelector('.process');
@@ -92,9 +92,11 @@
         };
         requestAnimationFrame(frame);
     }
-    document.addEventListener('pager:arrive', event => {
-        const panel = event.detail.panel;
-        if (panel && (panel === map || panel.contains(map))) walk();
+    document.addEventListener('pager:arrive', () => {
+        // The heading and the map can share a step, so what counts is whether the map is on screen.
+        const rect = map.getBoundingClientRect();
+        const shown = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+        if (shown > Math.min(rect.height, innerHeight) * .6) walk();
     });
 
     function schedule() {
