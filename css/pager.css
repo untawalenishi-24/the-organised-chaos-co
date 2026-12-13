@@ -9,8 +9,8 @@ html.is-paged::-webkit-scrollbar { display: none; }
 html.is-paged.is-gliding { scroll-snap-type: none; }
 .pager-marks { position: absolute; top: 0; left: 0; width: 1px; height: 0; pointer-events: none; }
 .pager-marks span { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-/* A firm stop always catches a swipe; the others let a strong swipe carry past. */
-.pager-marks .is-firm { scroll-snap-stop: always; }
+/* Stops behind a moving finger, switched off so it is never pulled back. */
+.pager-marks .is-off { scroll-snap-align: none; }
 .pager-probe { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
 
 /* On a desktop each section is exactly one screen under the header, so a step always lands on a whole scene. */
@@ -19,14 +19,15 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
     .is-paged .hero-visual { width: min(100%, (100svh - var(--header-height) - 224px) / 1.22); justify-self: center; }
     .is-paged .hero-footnote { margin-top: clamp(14px, 3svh, 44px); }
     .is-paged .contact { padding-block: 0; }
+    .is-paged .clarity-journey { padding-block: 0; }
+    .is-paged .journey-stage { min-height: calc(100svh - var(--header-height)); align-content: center; }
     .is-paged .screen, .is-paged .process { display: grid; align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
     .is-paged .contact-intro, .is-paged .enquiry, .is-paged .contact-board { min-height: calc(100svh - var(--header-height)); align-content: center; padding-block: 24px; }
     .is-paged .contact-board { display: grid; }
+    /* The last section leaves room for the footer when both fit on one screen. */
+    .is-paged main > .is-closing { min-height: calc(100svh - var(--header-height) - var(--footer-height, 0px)); padding-block: 12px; }
     .is-paged .contact-board .contact-details { margin-top: 0; }
 }
-
-/* On a phone a section is several steps: each service is one. */
-.is-paged .studio:not(.is-pinned) .studio-item { margin-top: 0; }
 
 /* As the page travels, the scene being left settles back and the one arriving comes forward. */
 @supports (animation-timeline: view()) {

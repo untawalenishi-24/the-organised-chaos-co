@@ -1,44 +1,25 @@
 (() => {
     'use strict';
-    // What we do: the six services, one at a time. Each is a title, a line and a
-    // short list beside a line drawing that tells the same thing; nothing is
-    // written on the drawings. When a service comes to rest, an unseen pointer
-    // plays its drawing's short story once and holds on the last picture. A hand
-    // on the drawing takes over.
-    // On wide screens the section pins and the panels ride the scroll itself:
-    // the words slide past and the drawings turn by on a wheel, so the page
-    // answers every bit of travel. Elsewhere each service is its own block.
+    // What we do: the six services on one screen. A row of small drawings picks
+    // the service, and its words and its large drawing turn into place. When a
+    // service comes up, an unseen pointer plays its drawing's short story once
+    // and holds on the last picture; a hand on the drawing takes over.
+    // Without JavaScript the six follow one another down the page.
     const section = document.querySelector('.studio');
     if (!section) return;
 
-    const header = document.querySelector('.site-header');
     const pin = section.querySelector('.studio-pin');
-    const copy = section.querySelector('.studio-copy');
-    const wide = matchMedia('(min-width: 1000px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-
     const items = [...section.querySelectorAll('.studio-item')].map((element, index) => ({
-        element, index,
-        canvas: element.querySelector('.studio-canvas'),
+        element, index, id: element.id,
+        title: element.querySelector('.studio-title'),
         slot: element.querySelector('[data-hairline-slot]'),
         on: false, timer: 0, held: null,
     }));
-    // Each service, in the order the scroll meets them, with the pieces that move:
-    // its words, with how far they slide, and its drawing.
-    const panels = items.map(item => ({
-        element: item.element, canvas: item.canvas, offset: null,
-        words: [['.studio-label', 48], ['.studio-title', 56], ['.studio-text', 84], ['.studio-points', 108], ['.studio-close', 128]].map(([part, slide]) => [item.element.querySelector(part), slide]),
-    }));
-    // Steps of travel from the first service to the last.
-    const SPAN = items.length - 1;
     const figureOf = item => window.hairlineFigures?.[item.slot.dataset.hairlineSlot];
-
-    let pinned = false;
-    let wanted = -1;
+    let chosen = -1;
+    let seen = false;
     let showTimer = 0;
-    let pending = false;
-    let watcher;
 
     // The unseen pointer: the same pointer events a hand would send, at a point of the drawing's own frame.
     function point(item, spot) {
@@ -68,7 +49,7 @@
             point(item, item.held);
             if (++next < spots.length) item.timer = setTimeout(visit, DWELL);
         };
-        item.timer = setTimeout(visit, 250);
+        item.timer = setTimeout(visit, 100);
     }
     function show(item, on) {
         if (item.on === on) return;
@@ -78,94 +59,100 @@
         item.held = null;
         point(item, null);
     }
-
-    // The pin holds a little past the last service, so it leaves still in view.
-    const TAIL = .3;
-
-    function update() {
-        if (!pinned) return;
-        // One unit of travel per step: 0 is the first service, 1 the second, and so on.
-        const travel = Math.max(section.offsetHeight - pin.offsetHeight, 1);
-        const place = clamp((header.offsetHeight - section.getBoundingClientRect().top) / travel) * (SPAN + TAIL);
-        panels.forEach((panel, index) => {
-            // How far this panel is from its resting place: below 0 it is still to come, above 0 it has gone by.
-            const offset = Math.round((place - index) * 1000) / 1000;
-            if (offset === panel.offset) return;
-            panel.offset = offset;
-            const away = Math.abs(offset);
-            panel.element.classList.toggle('is-near', away < 1);
-            panel.element.classList.toggle('is-here', away < .5);
-            if (away >= 1) return;
-            // Set on the moving pieces themselves, so nothing else on the stage is restyled as the page travels.
-            const shown = clamp(1 - away * 2.6).toFixed(3);
-            panel.words.forEach(([element, slide]) => {
-                element.style.opacity = shown;
-                element.style.translate = `0 ${(-offset * slide).toFixed(1)}px`;
-            });
-            panel.canvas.style.opacity = clamp(1 - away * 1.9).toFixed(3);
-            panel.canvas.style.transform = `translateY(-50%) rotate(${(-offset * 34).toFixed(2)}deg)`;
-        });
-        // A service passed on the way to another stays quiet: only the one the page comes to rest on plays.
-        const nearest = Math.min(Math.round(place), SPAN);
-        const want = Math.abs(place - nearest) < .1 ? nearest : -1;
-        if (want === wanted) return;
-        wanted = want;
+    // Only the chosen service plays, and only while the section is on screen.
+    function perform() {
         clearTimeout(showTimer);
-        items.forEach(item => { if (item.index !== want) show(item, false); });
-        if (want >= 0) showTimer = setTimeout(() => show(items[want], true), 180);
+        items.forEach((item, index) => { if (index !== chosen || !seen) show(item, false); });
+        if (seen) showTimer = setTimeout(() => show(items[chosen], true), reduced.matches ? 0 : 420);
     }
 
-    function measure() {
-        const available = innerHeight - header.offsetHeight;
-        pinned = wide.matches && !reduced.matches && available >= 600;
-        section.classList.toggle('is-pinned', pinned);
-        // The words must fit beside the stage, or the section does not pin.
-        if (pinned && copy.offsetHeight + 24 > available) { pinned = false; section.classList.remove('is-pinned'); }
-        wanted = -1;
-        clearTimeout(showTimer);
-        watcher?.disconnect();
-        items.forEach(item => show(item, false));
-        panels.forEach(panel => {
-            panel.offset = null;
-            [...panel.words.map(([element]) => element), panel.canvas].forEach(element => element.removeAttribute('style'));
+    // The row of services: each button wears the small drawing its service has in the list above.
+    const row = document.createElement('div');
+    row.className = 'studio-tabs';
+    row.setAttribute('role', 'tablist');
+    row.setAttribute('aria-label', 'Our six services');
+    const tabs = items.map((item, index) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'studio-tab';
+        tab.id = `tab-${item.id}`;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', item.id);
+        const drawing = document.querySelector(`.index a[href="#${item.id}"] .vg`)?.cloneNode(true);
+        drawing?.classList.remove('is-armed');
+        const name = document.createElement('span');
+        name.className = 'studio-tab-name';
+        name.textContent = item.title.textContent;
+        if (drawing) tab.append(drawing);
+        tab.append(name);
+        tab.addEventListener('click', () => choose(index));
+        item.element.setAttribute('role', 'tabpanel');
+        item.element.setAttribute('aria-labelledby', tab.id);
+        return tab;
+    });
+    row.append(...tabs);
+    section.querySelector('.studio-list').setAttribute('role', 'presentation');
+    pin.prepend(row);
+    section.classList.add('is-picker');
+
+    function choose(index) {
+        if (index === chosen) return;
+        chosen = index;
+        items.forEach(({ element }, i) => {
+            element.classList.toggle('is-here', i === index);
+            element.classList.toggle('is-past', i < index);
+            element.inert = i !== index;
         });
-        if (pinned) section.style.setProperty('--studio-length', `${Math.round(available + innerHeight * (SPAN + TAIL) * .9)}px`);
-        else if ('IntersectionObserver' in window) {
-            // Not pinned: each drawing plays when most of it is on screen, and rests when it has gone.
-            watcher = new IntersectionObserver(entries => entries.forEach(entry => {
-                const item = items.find(candidate => candidate.canvas === entry.target);
-                if (entry.intersectionRatio >= .55) show(item, true);
-                else if (entry.intersectionRatio < .15) show(item, false);
-            }), { threshold: [.15, .55] });
-            items.forEach(item => watcher.observe(item.canvas));
-        } else items.forEach(item => show(item, true));
-        update();
+        tabs.forEach((tab, i) => {
+            tab.setAttribute('aria-selected', String(i === index));
+            tab.tabIndex = i === index ? 0 : -1;
+        });
+        perform();
     }
+    row.addEventListener('keydown', event => {
+        const to = { ArrowRight: chosen + 1, ArrowLeft: chosen - 1, Home: 0, End: items.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        const index = (to + items.length) % items.length;
+        choose(index);
+        tabs[index].focus({ preventScroll: true });
+    });
 
-    function schedule() {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(() => { pending = false; update(); });
-    }
+    // A finger drawn sideways turns to the next service, or back.
+    let from = null;
+    pin.addEventListener('touchstart', event => { from = event.touches.length === 1 ? [event.touches[0].clientX, event.touches[0].clientY] : null; }, { passive: true });
+    pin.addEventListener('touchend', event => {
+        if (!from) return;
+        const x = event.changedTouches[0].clientX - from[0], y = event.changedTouches[0].clientY - from[1];
+        from = null;
+        if (Math.abs(x) < 48 || Math.abs(x) < Math.abs(y) * 1.6) return;
+        const index = chosen - Math.sign(x);
+        if (items[index]) choose(index);
+    }, { passive: true });
+
+    // A link to a service opens it; pager.js takes the page there.
+    const named = hash => items.findIndex(item => `#${item.id}` === hash);
+    const follow = () => { const index = named(location.hash); if (index >= 0) choose(index); };
+    document.addEventListener('click', event => {
+        const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+        const index = link ? named(link.hash) : -1;
+        if (index >= 0) choose(index);
+    }, true);
+    addEventListener('hashchange', follow);
+    addEventListener('popstate', follow);
 
     // A hand on the drawing takes over; when it leaves, the drawing goes back to the picture it was holding.
     items.forEach(item => item.slot.addEventListener('pointerleave', event => {
         if (event.isTrusted) setTimeout(() => { if (item.held) point(item, item.held); }, 40);
     }));
 
-    // One step for each service.
-    window.pager?.scene(section, () => {
-        if (!pinned) return null;
-        const travel = section.offsetHeight - pin.offsetHeight;
-        return panels.map((_, index) => index / (SPAN + TAIL) * travel);
-    }, true);
-
-    addEventListener('scroll', schedule, { passive: true });
-    addEventListener('resize', measure);
-    addEventListener('load', measure);
-    document.fonts?.ready.then(measure);
-    document.addEventListener('hairline:ready', measure);
-    wide.addEventListener('change', measure);
-    reduced.addEventListener('change', measure);
-    measure();
+    choose(Math.max(named(location.hash), 0));
+    document.addEventListener('hairline:ready', event => {
+        if (event.detail === items[chosen].slot.dataset.hairlineSlot) { show(items[chosen], false); perform(); }
+    });
+    if (!('IntersectionObserver' in window)) { seen = true; perform(); return; }
+    new IntersectionObserver(entries => {
+        const now = entries[entries.length - 1].intersectionRatio >= .4;
+        if (now !== seen) { seen = now; perform(); }
+    }, { threshold: [.15, .4, .6] }).observe(pin);
 })();

@@ -126,21 +126,16 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .orbit-tile[data-orbit="1"], .orbit-slot[data-slot="1"] { --tile-x: 30.31cqw; --tile-y: 17.5cqw; }
 .orbit-tile[data-orbit="2"], .orbit-slot[data-slot="2"] { --tile-x: -30.31cqw; --tile-y: 17.5cqw; }
 .journey-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.journey-scroll-cue { display: none; align-items: center; gap: 12px; color: #d8c3a7; font-size: 9px; }
-.journey-dial { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#c9a36b calc(var(--journey-progress,0) * 1turn), #4a3124 0); padding: 2px; }
-.journey-dial > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--canvas); box-shadow: var(--soft-inset); font-size: 18px; }
 .journey-footer .text-link { margin-inline: auto; }
-.journey-capable .clarity-journey { height: 185svh; padding: 0; }
-.journey-capable .journey-stage { position: sticky; top: var(--header-height); min-height: calc(100svh - var(--header-height)); }
-.journey-capable .journey-scroll-cue { display: flex; }
-.journey-capable .journey-footer .text-link { margin: 0; font-size: 10px; gap: 10px; }
 @media (min-width: 900px) {
     .journey-stage { grid-template-columns: 1fr 1fr; column-gap: 70px; }
     .journey-copy { text-align: left; align-self: center; }
     .journey-copy > p:last-child { margin-left: 0; font-size: 14px; }
     .clarity-orbit { width: min(100%,490px); }
-    .journey-footer { grid-column: 1 / -1; margin-top: 5px; }
-    .journey-scroll-cue { font-size: 11px; }
+    .journey-copy { align-self: end; }
+    .clarity-orbit { grid-area: 1 / 2 / span 2; }
+    .journey-footer { grid-column: 1; align-self: start; justify-content: start; margin-top: 8px; }
+    .journey-footer .text-link { margin: 0; }
     .orbit-core > span { font-size: 8px; }
     .orbit-tile { border-radius: 16px; }
     .orbit-slot { border-radius: 18px; }
@@ -185,8 +180,5 @@ nav a { padding: 11px 4px; font-size: 13px; }
     .motion-enabled [data-reveal] { opacity: 1; transform: none; }
     .hero-photo img, .about-photo img { transform: scale(1.1); }
     .hero-seal { transform: rotate(-9deg); }
-    .journey-capable .clarity-journey { height: auto; }
-    .journey-capable .journey-stage { position: static; min-height: 0; }
-    .journey-scroll-cue { display: none !important; }
     .button:hover, .text-link:hover span { transform: none; }
 }

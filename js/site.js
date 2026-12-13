@@ -149,8 +149,7 @@
         layoutPending = false;
         const motion = !reduced.matches;
         if (journey) {
-            document.body.classList.toggle('journey-capable', motion && journeyStage.offsetHeight <= innerHeight - header.offsetHeight + 2);
-            if (!motion) positionOrbit(1, orbit.clientWidth);
+            positionOrbit(motion ? journeyAt : 1, orbit.clientWidth);
         }
         if (!motion) depthLayers.forEach(({ element }) => set(element, '--depth-y', '0px'));
         scheduleFrame();
@@ -190,14 +189,6 @@
             const progress = clamp((viewport / 2 - rect.top - rect.height / 2) / viewport, -1, 1);
             return { offset: progress * Number(photo.dataset.parallax) * 1.6, progress };
         });
-        let journeyProgress = 0, orbitSize = 0;
-        if (journey) {
-            const rect = journey.getBoundingClientRect();
-            journeyProgress = document.body.classList.contains('journey-capable')
-                ? clamp((headerHeight - rect.top) / Math.max(journey.offsetHeight - journeyStage.offsetHeight, 1))
-                : clamp((viewport * .85 - rect.top) / (viewport * .7));
-            orbitSize = orbit.clientWidth;
-        }
         const depthOffsets = depthLayers.map(({ anchor, distance }) => {
             const rect = anchor.getBoundingClientRect();
             return (clamp((viewport - rect.top) / (viewport + rect.height)) - .5) * distance * 2;
@@ -215,13 +206,27 @@
         }
         depthLayers.forEach(({ element }, index) => set(element, '--depth-y', `${depthOffsets[index].toFixed(2)}px`));
         if (story && wide.matches) set(story, '--story-reveal', smooth(clamp((viewport - storyTop) / (viewport * .75))).toFixed(3));
-        if (journey) positionOrbit(journeyProgress, orbitSize);
     }
     function scheduleFrame() {
         if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
     }
-    // The step scroller rests at the start and at the end of the pinned scene.
-    if (journey) window.pager?.scene(journey, () => (document.body.classList.contains('journey-capable') ? [0, journey.offsetHeight - journeyStage.offsetHeight] : null));
+    // People, process and possibility lie scattered, then find their places by themselves once the scene is on screen.
+    let journeyAt = 1, journeyStart = 0;
+    function gather(now) {
+        journeyStart ||= now;
+        journeyAt = clamp((now - journeyStart) / 1700);
+        positionOrbit(journeyAt, orbit.clientWidth);
+        if (journeyAt < 1) requestAnimationFrame(gather);
+    }
+    if (journey && 'IntersectionObserver' in window && !reduced.matches) {
+        journeyAt = 0;
+        const gatherer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            gatherer.disconnect();
+            setTimeout(() => requestAnimationFrame(gather), 450);
+        }, { threshold: .6 });
+        gatherer.observe(orbit);
+    }
 
     // Pieces that start out scattered (the problems on the home page, the letters of the name, the crowds) are seen
     // loose for a moment, then settle into their places once most of them are on screen.
