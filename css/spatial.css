@@ -60,7 +60,7 @@
 }
 
 /* Intro paragraphs sit one clear step between headings and body copy. */
-.journey-copy > p:last-child { font-size: var(--fs-lead); line-height: 1.6; }
+.journey-copy > p:not(.eyebrow) { font-size: var(--fs-lead); line-height: 1.6; }
 
 
 /* Headings rise in word by word as they enter, from one stable reading position. */

@@ -5,9 +5,7 @@
     // on desktop the tiles settle into their notches, then a gold bead travels
     // the line and lights each step as it reaches it. On phones the map runs down
     // the page and the bead walks it the same way. Reduced motion shows every step lit.
-    const section = document.querySelector('.process');
-    if (!section) return;
-
+    document.querySelectorAll('.process').forEach(section => {
     const map = section.querySelector('.process-map');
     const steps = [...section.querySelectorAll('.process-step')];
     const tiles = steps.map(step => step.querySelector('.process-tile'));
@@ -112,4 +110,5 @@
     wide.addEventListener('change', measure);
     reduced.addEventListener('change', measure);
     measure();
+    });
 })();
