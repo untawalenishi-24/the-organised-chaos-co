@@ -114,10 +114,9 @@
     document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
     reduced.addEventListener('change', () => { width = 0; build(); wake(); });
     new ResizeObserver(build).observe(strip);
-    whenSeen(strip, .4, () => {
+    whenSeen(strip, .3, () => {
         seen = true;
-        // A moment in full disorder first, so there is something to put right.
-        if (!gathered) { gathered = true; next = performance.now() + 4200; }
+        if (!gathered) { gathered = true; next = performance.now() + 500; }
         last = performance.now();
         wake();
     }, () => { seen = false; });

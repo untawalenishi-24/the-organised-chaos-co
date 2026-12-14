@@ -32,14 +32,14 @@
         const cards = [...group.children].map(card => ({ card, scene: card.querySelector('.vg'), played: false })).filter(({ scene }) => scene);
         cards.forEach(entry => {
             arm(entry.scene);
-            when(entry.card, .5, () => {
+            when(entry.card, .3, pace => {
                 entry.scene.unpauseAnimations();
                 if (entry.played) return;
                 entry.played = true;
-                // Those that come on screen together play in order.
-                const wait = cards.filter(other => other.due > performance.now()).length * 170;
-                entry.due = performance.now() + wait + 200;
-                setTimeout(() => release(entry.scene), wait + 200);
+                // Those that come on screen together play in order, close behind one another.
+                const wait = cards.filter(other => other.due > performance.now()).length * 90 * pace;
+                entry.due = performance.now() + wait;
+                setTimeout(() => release(entry.scene), wait);
             }, () => entry.scene.pauseAnimations());
             touch(entry.card, () => { if (entry.played && performance.now() > entry.due + 1400) stir(entry.scene); });
         });
@@ -50,15 +50,14 @@
         cards.forEach(card => {
             const scene = card.querySelector('.vg');
             arm(scene);
-            touch(card, () => { if (group.classList.contains('is-settled')) stir(scene); });
+            touch(card, () => { if (card.classList.contains('is-settled')) stir(scene); });
         });
-        // site.js says when the cards themselves settle; the drawings follow.
-        const follow = new MutationObserver(() => {
-            if (!group.classList.contains('is-settled')) return;
-            follow.disconnect();
-            cards.forEach((card, index) => setTimeout(() => card.querySelector('.vg').classList.remove('is-armed'), 260 + index * 130));
-        });
-        follow.observe(group, { attributes: true, attributeFilter: ['class'] });
+        // site.js says when a card itself settles; its drawing follows.
+        cards.forEach(card => new MutationObserver((_, watch) => {
+            if (!card.classList.contains('is-settled')) return;
+            watch.disconnect();
+            setTimeout(() => card.querySelector('.vg').classList.remove('is-armed'), 90);
+        }).observe(card, { attributes: true, attributeFilter: ['class'] }));
     });
 
     const ns = 'http://www.w3.org/2000/svg';
@@ -72,11 +71,6 @@
             icon.append(ghost, ink);
         }));
         group.classList.add('draw-ready');
-        let done = false;
-        when(group, .45, () => {
-            if (done) return;
-            done = true;
-            rows.forEach((row, index) => setTimeout(() => row.classList.add('is-drawn'), 250 + index * 260));
-        });
+        rows.forEach(row => { let drawn = false; when(row, .4, () => { if (!drawn) { drawn = true; row.classList.add('is-drawn'); } }); });
     });
 })();

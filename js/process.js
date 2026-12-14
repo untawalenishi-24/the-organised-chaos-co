@@ -77,18 +77,19 @@
     // Once the map is on screen it plays by itself, once, and stays lit.
     let walked = 0;
     let walking = false;
-    function walk() {
+    function walk(pace = 1, time = Infinity) {
         if (walking || walked >= 1 || reduced.matches) return;
         walking = true;
+        const length = Math.max(420, Math.min(wide.matches ? 1600 : 1450, time * .5));
         const from = walked, start = performance.now();
         const frame = now => {
-            walked = Math.min(1, from + (now - start) / (wide.matches ? 3000 : 2600));
+            walked = Math.min(1, from + (now - start) / length);
             update();
             if (walked < 1) requestAnimationFrame(frame); else walking = false;
         };
         requestAnimationFrame(frame);
     }
-    whenSeen(map, .5, walk);
+    whenSeen(map, .4, walk);
 
     function schedule() {
         if (pending) return;

@@ -121,15 +121,15 @@
         apply();
     }
     // Once the desk is on screen the three things are visited in turn, once; the cards then stay.
-    function play() {
+    function play(pace = 1) {
         if (played) return;
         played = true;
         let next = 0;
         const visit = () => {
             advance(next);
-            if (next++ < last()) timer = setTimeout(visit, 700);
+            if (next++ < last()) timer = setTimeout(visit, 520 * pace);
         };
-        timer = setTimeout(visit, 350);
+        visit();
     }
 
     function measure() {
@@ -156,7 +156,7 @@
     // A hand on the drawing takes over; when it leaves, attention goes back to where scrolling had it.
     slot.addEventListener('pointerleave', event => { if (event.isTrusted) setTimeout(() => apply(true), 40); });
 
-    if ('IntersectionObserver' in window) whenSeen(canvas, .5, play);
+    if ('IntersectionObserver' in window) whenSeen(canvas, .35, play);
     else play();
     addEventListener('resize', measure);
     addEventListener('load', measure);
