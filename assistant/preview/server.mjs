@@ -50,6 +50,12 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
         const path = new URL(request.url, site).pathname;
         const body = await new Promise(done => { let text = ''; request.on('data', part => { text += part; }).on('end', () => done(text)); });
         if (path.startsWith('/cal/')) { const [status, data] = request.method === 'POST' ? calendar.book(body) : calendar.slots(); response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(data)); return; }
+        // With ANSWERS set to the Worker's address, the real Worker answers, as it would on the website.
+        if (path === '/answers' && process.env.ANSWERS) {
+            const result = await fetch(process.env.ANSWERS, { method: 'POST', headers: { Origin: 'https://theorganisedchaosco.com', 'Content-Type': 'application/json' }, body });
+            response.writeHead(result.status, { 'Content-Type': 'application/json' }).end(await result.text());
+            return;
+        }
         if (path === '/answers') {
             const result = await handle(new Request(site + path, { method: request.method, headers: { Origin: request.headers.origin || site, 'Content-Type': 'application/json' }, ...(body ? { body } : {}) }), { ...localModel, ORIGINS: site }, { allowed: async () => true });
             response.writeHead(result.status, Object.fromEntries(result.headers)).end(await result.text());
