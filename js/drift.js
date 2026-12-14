@@ -114,13 +114,12 @@
     document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
     reduced.addEventListener('change', () => { width = 0; build(); wake(); });
     new ResizeObserver(build).observe(strip);
-    new IntersectionObserver(entries => {
-        seen = entries[entries.length - 1].isIntersecting;
-        if (!seen) return;
+    whenSeen(strip, .4, () => {
+        seen = true;
         // A moment in full disorder first, so there is something to put right.
         if (!gathered) { gathered = true; next = performance.now() + 4200; }
         last = performance.now();
         wake();
-    }, { threshold: .4 }).observe(strip);
+    }, () => { seen = false; });
     build();
 })();

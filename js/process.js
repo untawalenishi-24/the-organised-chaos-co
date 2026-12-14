@@ -1,7 +1,6 @@
 (() => {
     'use strict';
-    // A process map (Home and How we work), passed in one step of the page (two on a short
-    // screen or a phone). When the map comes to rest on screen it plays by itself:
+    // A process map (Home and How we work). When the map is on screen it plays by itself:
     // on desktop the tiles settle into their notches, then a gold bead travels
     // the line and lights each step as it reaches it. On phones the map runs down
     // the page and the bead walks it the same way. Reduced motion shows every step lit.
@@ -75,8 +74,7 @@
         render(all, Math.max(walked, clamp((innerHeight * .62 - rect.top) / Math.max(rect.height, 1))));
     }
 
-    // Stepping through the page, the map comes to rest on screen whole: it then
-    // plays by itself, once, and stays lit.
+    // Once the map is on screen it plays by itself, once, and stays lit.
     let walked = 0;
     let walking = false;
     function walk() {
@@ -90,12 +88,7 @@
         };
         requestAnimationFrame(frame);
     }
-    document.addEventListener('pager:arrive', () => {
-        // The heading and the map can share a step, so what counts is whether the map is on screen.
-        const rect = map.getBoundingClientRect();
-        const shown = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
-        if (shown > Math.min(rect.height, innerHeight) * .6) walk();
-    });
+    whenSeen(map, .5, walk);
 
     function schedule() {
         if (pending) return;
@@ -103,7 +96,8 @@
         requestAnimationFrame(() => { pending = false; update(); });
     }
 
-    addEventListener('scroll', schedule, { passive: true });
+    // Only a phone's map follows the scrolling; on a desktop there is nothing to do while the page moves.
+    addEventListener('scroll', () => { if (!wide.matches) schedule(); }, { passive: true });
     addEventListener('resize', measure);
     addEventListener('load', measure);
     document.fonts?.ready.then(measure);

@@ -1,19 +1,12 @@
+
 /* ------------------------------------------------------------------
-   One step at a time. With pager.js running, the page rests only on its
-   stops: a wheel or a key is carried to the next one on a spring, a finger
-   is snapped to it by the browser. The marks below are those stops.
-   Without the script, or with reduced motion, the page scrolls as usual.
+   Ordinary scrolling. pager.js knows where each screen of the page is, for
+   the menu, the links and the drawings; it never holds the page.
    ------------------------------------------------------------------ */
-html.is-paged { scroll-snap-type: y mandatory; scroll-padding-top: 0; scroll-behavior: auto; scrollbar-width: none; }
-html.is-paged::-webkit-scrollbar { display: none; }
-html.is-paged.is-gliding { scroll-snap-type: none; }
-.pager-marks { position: absolute; top: 0; left: 0; width: 1px; height: 0; pointer-events: none; }
-.pager-marks span { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-/* Stops behind a moving finger, switched off so it is never pulled back. */
-.pager-marks .is-off { scroll-snap-align: none; }
+html { scrollbar-width: thin; scrollbar-color: #7a5c45 #2b1b13; }
 .pager-probe { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
 
-/* On a desktop each section is exactly one screen under the header, so a step always lands on a whole scene. */
+/* On a desktop each section is exactly one screen under the header. */
 @media (min-width: 900px) {
     .is-paged .hero { min-height: calc(100svh - var(--header-height)); padding-top: clamp(16px, 3svh, 54px); align-content: center; }
     .is-paged .hero-visual { width: min(100%, (100svh - var(--header-height) - 224px) / 1.22); justify-self: center; }
@@ -27,19 +20,6 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
     /* The last section leaves room for the footer when both fit on one screen. */
     .is-paged main > .is-closing { min-height: calc(100svh - var(--header-height) - var(--footer-height, 0px)); padding-block: 12px; }
     .is-paged .contact-board .contact-details { margin-top: 0; }
-}
-
-/* As the page travels, the scene being left settles back and the one arriving comes forward. */
-@supports (animation-timeline: view()) {
-    @media (min-width: 900px) {
-        .is-paged .hero-content, .is-paged .hero-visual, .is-paged .scene {
-            animation: scene-arrive linear both, scene-recede linear both;
-            animation-timeline: view(), view();
-            animation-range: entry 0% entry 100%, exit 0% exit 100%;
-        }
-        @keyframes scene-arrive { from { opacity: .25; scale: .965; } }
-        @keyframes scene-recede { to { opacity: .2; scale: .965; } }
-    }
 }
 
 /* ------------------------------------------------------------------

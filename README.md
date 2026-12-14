@@ -27,17 +27,17 @@ The whole site is one page, `index.html`, read from top to bottom. Nothing on it
 
 The header lists the parts, travels to them, and lights the one on screen (`js/site.js`). `our-story.html`, `what-we-do.html`, `how-we-work.html`, `who-we-help.html` and `lets-talk.html` hold no content: the site had six pages for a short while, and these send their old addresses to the matching part. Every CSS and JavaScript link ends in `?v=<date>-<n>`; change it whenever a stylesheet or script changes.
 
-`js/pager.js` moves the page one screen at a time. A section marked `data-stop` is a stop. A section taller than the screen stops on the `data-stop` parts inside it; parts that fit on one screen together share a stop, and a stop that would show nothing new is left out. A light touch moves one stop, a strong swipe or a wheel that keeps turning travels several, and a finger always goes on in the direction it was heading. The last section shares its screen with the footer when both fit. `css/pages.css` holds the styles for most sections, and the rest of `css/` covers the header, the drawings and the process map.
+The page scrolls the ordinary way: the browser moves it and nothing holds it or pulls it back. `js/pager.js` only knows where each screen of the page is. A section marked `data-stop` is a screen; a section taller than the window uses the `data-stop` parts inside it. Links and the menu travel to these, drawings wait until the page has slowed down before they start, and a wheel or trackpad that stops within a tenth of a screen of the next one is eased onto it, always onwards. `css/pages.css` holds the styles for most sections, and the rest of `css/` covers the header, the drawings and the process map.
 
 Each of the six service drawings is its own file in `js/`; `js/stage.js` plays each one's short story when it comes on screen. The small drawings on the cards are plain SVG in the page, each drawn in its finished state. `js/scenes.js` sets them back to their first state before they are seen and lets them go when they are; `css/scenes.css` does the moving. The larger scenes have their own scripts: `js/crew.js` and `js/who.js` (a business growing, in Who we help) and `js/drift.js` (loose pieces filing into rows, in Our story). They only run while they are on screen.
 
-Reduced motion turns the stepping and the animation off. Without JavaScript the page reads as an ordinary document.
+Reduced motion turns the animation off. Without JavaScript the page reads as an ordinary document.
 
 ## Contact
 
 The enquiry form in Let's talk does not send anything itself. `js/enquiry.js` turns the answers into an email, which the visitor reads over and sends from their own mail app or Gmail.
 
-Email links open a composer addressed to `controlroom@theorganisedchaosco.com`; the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. The Book a discovery call buttons lead to the enquiry form, because `https://cal.com/theorganisedchaosco` does not exist yet. Once that page is set up, point them there.
+Email links open a composer addressed to `controlroom@theorganisedchaosco.com`; the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. The Book a discovery call buttons open `https://cal.com/nishi-untawale-yuy2ib`, where call lengths and free times are set.
 
 ## Hosting and domain
 
