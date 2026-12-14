@@ -149,6 +149,30 @@
             whenSeen(piece, .35, () => piece.classList.add('is-settled'));
         }));
     }
+    // Headings rise into place word by word as they arrive. Each word sits in a frame of its own size, so nothing
+    // around it moves, and the heading keeps its whole text for screen readers.
+    if (window.whenSeen && !reduced.matches) {
+        $$('main h1[id], main h2[id]').forEach(title => {
+            title.setAttribute('aria-label', title.innerText.replace(/\s+/g, ' ').trim());
+            const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT), nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            let count = 0;
+            nodes.forEach(node => node.replaceWith(...node.textContent.split(/(\s+)/).filter(Boolean).map(word => {
+                if (/^\s+$/.test(word)) return word;
+                const frame = document.createElement('span'), inner = document.createElement('span');
+                frame.className = 'word';
+                frame.setAttribute('aria-hidden', 'true');
+                inner.textContent = word;
+                set(inner, '--word', count++);
+                frame.append(inner);
+                return frame;
+            })));
+            // A long heading takes no longer to arrive than a short one.
+            set(title, '--step', `${Math.min(75, 520 / count).toFixed(0)}ms`);
+            title.classList.add('is-waiting');
+            whenSeen(title, .35, () => title.classList.remove('is-waiting'));
+        });
+    }
     addEventListener('scroll', scheduleFrame, { passive: true });
     addEventListener('resize', scheduleLayout);
     addEventListener('pageshow', scheduleLayout);
