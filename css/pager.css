@@ -43,9 +43,9 @@ html.is-paged.is-gliding { scroll-snap-type: none; }
 }
 
 /* ------------------------------------------------------------------
-   The menu is a timeline at the top right of the header: one dot per page
-   on a thin line, the page you are on lit in gold.
-   Below 1200px it folds into a button that names the current page and
+   The menu is a timeline at the top right of the header: one dot per part of the page
+   on a thin line, the part on screen lit in gold.
+   Below 1200px it folds into a button that names the current part and
    opens the same list, running down.
    ------------------------------------------------------------------ */
 .timeline a { position: relative; display: flex; align-items: center; gap: 14px; color: var(--muted); text-decoration: none; transition: color .3s; }

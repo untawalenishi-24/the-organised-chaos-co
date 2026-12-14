@@ -37,14 +37,8 @@
 .jumble li:nth-child(6) .note { transition-delay: 240ms, 0s; }
 
 /* ---- Home: the services ---- */
-.offer-card { grid-template-columns: 84px 1fr auto; }
-.offer-card .num { display: none; }
-.offer-card .vg { grid-column: 1; grid-row: 1 / span 2; width: 84px; }
 
 /* ---- What we do: the list of services ---- */
-.index .vg { flex: none; width: 74px; margin-block: -2px; }
-.index .num { width: 18px; }
-.index-name { text-wrap: balance; }
 
 /* ---- How we work: the three ways of working ---- */
 .model .vg { width: min(100%, 300px); margin: -6px auto 12px; }
@@ -66,9 +60,6 @@
 .drift canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ---- Home: the crowds lean in when pointed at ---- */
-@media (hover: hover) {
-    .stage-group:hover .crowd g { animation: hop .6s cubic-bezier(.3,0,.3,1) calc(var(--k) * 35ms); }
-}
 @keyframes hop { 40% { transform: translateY(-9px); } 70% { transform: none; } 84% { transform: translateY(-2px); } }
 
 /* ---- Who we help: a business grows as its group is chosen ---- */
@@ -79,19 +70,13 @@
 .grow-figure { transition: transform .9s cubic-bezier(.22,1,.3,1); }
 .grow-list { margin: 24px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
 .grow-item { position: relative; padding-block: 14px; border-top: 1px solid var(--line); }
-.grow-item h2 { font-size: clamp(23px, .9vw + 17px, 30px); line-height: 1.15; letter-spacing: -.01em; }
+.grow-item h3 { font-size: clamp(23px, .9vw + 17px, 30px); line-height: 1.15; letter-spacing: -.01em; }
 .grow-item .num { display: inline-block; width: 44px; font-size: 16px; letter-spacing: 0; color: var(--gold); }
 .grow-item p { max-width: 460px; margin: 6px 0 0 44px; font-size: 15px; line-height: 1.55; color: #d8c3a7; }
-.grow-button { display: flex; align-items: baseline; width: 100%; min-height: 48px; padding: 10px 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; color: #c2a98b; cursor: pointer; transition: color .3s; }
-.grow-button:hover, .is-open .grow-button { color: var(--ink); }
-.grow.is-live .grow-item { display: grid; grid-template-rows: auto 0fr; padding-block: 0; transition: grid-template-rows .55s cubic-bezier(.22,1,.3,1); }
-.grow.is-live .grow-item.is-open { grid-template-rows: auto 1fr; }
-.grow.is-live .grow-item p { min-height: 0; margin-block: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .4s; }
-.grow.is-live .grow-item.is-open p { visibility: visible; opacity: 1; transition: opacity .5s .15s, visibility 0s; }
-.grow.is-live .grow-item.is-open p::after { content: ""; display: block; height: 16px; }
 /* A gold line along the top of the group being shown. */
 .grow-item::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.22,1,.3,1); }
-.grow.is-live .grow-item.is-open::before { transform: none; }
+.grow-item.is-shown::before { transform: none; }
+@media (min-width: 900px) { .who .copy h2 { font-size: clamp(38px, 1.7vw + 22px, 56px); } .grow-item { padding-block: clamp(7px, 1.4svh, 16px); } .grow-item p { margin-top: 3px; line-height: 1.5; } }
 
 /* ---- Let's talk: the answers write themselves on a letter ---- */
 .letter { display: none; }
@@ -103,25 +88,30 @@
     .jumble .note { gap: 0; padding: 4px 10px 10px; }
     .jumble .note p { font-size: 15.5px; }
     .jumble .vg { width: 80px; }
-    .offer-card { grid-template-columns: 78px 1fr auto; column-gap: 12px; padding: 8px 12px 8px 10px; }
-    .offer-card .vg { width: 78px; }
-    .offer-card h3 { font-size: 18px; }
-    .index a { gap: 12px; }
-    .index .vg { width: 66px; }
-    .index .num { display: none; }
-    .index-name { font-size: 20px; }
     .drift { height: 78px; margin-top: 24px; }
     .grow { gap: 8px; }
     .grow-canvas { order: -1; width: 92%; margin: -38px auto -26px; }
     .grow .copy { text-align: center; }
-    .model .vg { width: 240px; margin-bottom: 4px; }
+    /* The drawing beside the name, so a way of working is half a screen rather than a whole one. */
+    .model { display: grid; grid-template-columns: minmax(0, 1fr) 124px; column-gap: 8px; align-content: start; }
+    .model > * { grid-column: 1 / -1; }
+    .model .vg { grid-area: 1 / 2 / 3 / 3; width: 150px; margin: -8px -10px -6px -16px; }
+    .model .model-kind { grid-area: 1 / 1; align-self: end; }
+    .model h3 { grid-area: 2 / 1; margin-top: 4px; font-size: 36px; }
+    .model .model-for { margin: 8px 0 6px; font-size: 20px; }
+    .model p { font-size: 14px; line-height: 1.5; }
+    .model .model-fee { padding-top: 8px; }
+    .model-cards { gap: 14px; }
+    .hris-steps li { padding-block: 11px; }
+    .hris-steps strong { font-size: 22px; }
+    .hris-steps p { font-size: 14.5px; }
+    .profile > div { padding-block: 13px; }
+    .profile dd { font-size: 20px; }
+    .grow-item { padding-block: 12px; }
+    .grow-item p { margin-left: 34px; font-size: 14px; line-height: 1.5; }
+    .grow-item .num { width: 34px; }
     .profile .line-icon { width: 34px; height: 34px; }
     .profile > div { grid-template-columns: 34px 1fr; column-gap: 16px; }
-}
-@media (min-width: 600px) {
-    .offer-card { grid-template-columns: 104px 1fr; }
-    .offer-card .vg { width: 104px; }
-    .offer-card .card-arrow { display: none; }
 }
 @media (min-width: 900px) {
     .jumble { gap: 16px; }
@@ -129,15 +119,6 @@
     .jumble .note { gap: clamp(2px, 1.2svh, 12px); padding: 10px 18px 14px; }
     .jumble .note p { font-size: clamp(17px, 2.3svh, 20px); }
     .jumble .vg { width: clamp(88px, 15.5svh, 138px); }
-
-    .offer-card { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; justify-items: start; padding: 14px 24px 22px; }
-    .offer-card .num { grid-area: auto; position: absolute; top: 16px; left: 24px; display: block; }
-    .offer-card .vg { grid-column: 1; grid-row: 1; justify-self: center; width: clamp(130px, 19.5svh, 196px); }
-    .offer-card .card-arrow { grid-area: auto; display: grid; position: absolute; top: 14px; right: 14px; margin: 0; }
-    .offer-card h3 { grid-row: 2; margin-top: 4px; font-size: 25px; }
-    .offer-card p { grid-row: 3; margin-top: 6px; }
-
-    .index .vg { width: clamp(76px, 12svh, 104px); margin-block: -4px; }
     .hris-steps li { padding-block: clamp(10px, 1.9svh, 17px); gap: 24px; }
     .line-icon { width: 46px; height: 46px; }
     .profile > div { grid-template-columns: 46px 1fr; column-gap: 24px; }
@@ -176,22 +157,19 @@
     .letter.is-sealed .letter-seal { opacity: 1; transform: none; transition: opacity .3s .95s, transform .5s cubic-bezier(.22,1,.3,1) .95s; }
 }
 @media (min-width: 900px) and (max-height: 800px) {
-    .offer-cards { gap: 12px; }
-    .offer-card { grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-content: center; column-gap: 16px; padding: 14px 18px 14px 14px; }
-    .offer-card .vg { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: clamp(112px, 18svh, 136px); }
-    .offer-card .num, .offer-card .card-arrow { display: none; }
-    .offer-card h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 22px; }
-    .offer-card p { grid-column: 2; grid-row: 2; }
     .model .vg { width: 210px; margin-block: -10px 2px; }
-    .model h2 { font-size: 36px; }
+    .model h3 { font-size: 36px; }
     .letter { height: 210px; width: 260px; }
     .letter-paper { left: 24px; right: 24px; }
 }
-@media (min-width: 900px) and (max-width: 1199px) and (max-height: 800px) {
-    .offer-card { column-gap: 10px; padding: 12px 14px 12px 10px; }
-    .offer-card .vg { width: 88px; }
-    .offer-card h3 { font-size: 20px; text-wrap: wrap; }
-    .offer-card p { font-size: 13px; }
+@media (min-width: 900px) and (max-height: 800px) {
+    .grow.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .who .copy h2 { margin-top: 8px; font-size: 38px; }
+    .who .copy > p:not(.eyebrow) { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+    .grow-list { margin-top: 14px; }
+    .grow-item { padding-block: 7px; }
+    .grow-item h3 { font-size: 23px; }
+    .grow-item p { max-width: 480px; font-size: 13.5px; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
     .vg *, .jumble .note, .grow *, .grow-item::before, .letter *, .icon-ink > * { transition: none !important; animation: none !important; }

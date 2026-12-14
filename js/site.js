@@ -68,6 +68,23 @@
     header.addEventListener('focusout', event => { if (!header.contains(event.relatedTarget)) closeMenu(); });
     menuWide.addEventListener('change', closeMenu);
 
+    // The header follows the page: the part crossing the middle of the screen is lit, and the folded menu names it.
+    const parts = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) })).filter(({ section }) => section);
+    const menuLabel = $('.menu-label');
+    let here = parts.find(({ link }) => link.classList.contains('is-current'));
+    function follow() {
+        const now = parts.filter(({ section }) => section.getBoundingClientRect().top <= innerHeight / 2).pop() || parts[0];
+        if (!now || now === here) return;
+        here?.link.classList.remove('is-current');
+        here?.link.removeAttribute('aria-current');
+        here = now;
+        now.link.classList.add('is-current');
+        now.link.setAttribute('aria-current', 'true');
+        const label = now.link.querySelector('.rail-label');
+        menuLabel.replaceChildren(...[...label.childNodes].map(node => node.cloneNode(true)));
+        menu.setAttribute('aria-label', `Menu, you are at ${label.lastChild.textContent}`);
+    }
+
     const journey = $('.clarity-journey');
     const journeyStage = $('.journey-stage');
     const orbit = $('.clarity-orbit');
@@ -179,6 +196,7 @@
 
     function updateScroll() {
         framePending = false;
+        follow();
         const viewport = innerHeight;
         const headerHeight = header.offsetHeight;
         if (reduced.matches) return;
