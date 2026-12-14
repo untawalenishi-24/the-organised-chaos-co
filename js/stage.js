@@ -5,11 +5,11 @@
     // short story once and it holds on the last picture; a hand on the drawing
     // takes over. Drawings that arrive together start one after another.
     const items = [...document.querySelectorAll('.studio-item')].map(element => ({
-        slot: element.querySelector('[data-hairline-slot]'), seen: false, told: false, timer: 0, held: null,
+        slot: element.querySelector('[data-hairline-slot]'), seen: false, told: false, timer: 0, held: null, time: Infinity,
     }));
     if (!items.length) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const DWELL = 1500, APART = 900;
+    const DWELL = 700, APART = 90;
     const figureOf = item => window.hairlineFigures?.[item.slot.dataset.hairlineSlot];
     let free = 0;
 
@@ -24,20 +24,24 @@
             clientX: rect.left + spot[0] / 400 * rect.width, clientY: rect.top + spot[1] / 320 * rect.height,
         }));
     }
-    function play(item) {
+    function play(item, time = item.time) {
+        item.time = time;
         const figure = figureOf(item);
         if (!figure || !item.seen || item.told) return;
         const spots = (figure.tour || []).filter(Boolean);
         item.told = true;
         if (!spots.length) return;
         if (reduced.matches) { point(item, spots[spots.length - 1]); return; }
+        // Passing quickly there is time for one picture, the last; otherwise the whole story.
+        const dwell = Math.min(DWELL, (time * .6 - 450) / Math.max(spots.length - 1, 1));
+        const stops = dwell < 260 ? spots.slice(-1) : spots;
         const now = performance.now();
-        const start = Math.max(now + 250, free);
+        const start = Math.max(now, free);
         free = start + APART;
         let next = 0;
         const visit = () => {
-            point(item, spots[next]);
-            if (++next < spots.length) item.timer = setTimeout(visit, DWELL);
+            point(item, stops[next]);
+            if (++next < stops.length) item.timer = setTimeout(visit, dwell);
         };
         item.timer = setTimeout(visit, start - now);
     }
@@ -54,5 +58,5 @@
         if (item) play(item);
     });
     if (!('IntersectionObserver' in window)) { items.forEach(item => { item.seen = true; play(item); }); return; }
-    items.forEach(item => whenSeen(item.slot, .6, () => { item.seen = true; play(item); }));
+    items.forEach(item => whenSeen(item.slot, .35, (pace, time) => { item.seen = true; play(item, time); }));
 })();

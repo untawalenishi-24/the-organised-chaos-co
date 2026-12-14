@@ -6,7 +6,7 @@
     //   a link or the menu travels to a whole screen, centred under the header;
     //   a wheel or trackpad that stops just short of a screen is eased over the last
     //     small stretch, always onwards in the direction it was already going;
-    //   drawings wait until the page has slowed down before they start.
+    //   drawings start as their part of the page arrives, sooner and quicker when it is passing fast.
     // A finger, the keyboard and the scrollbar are left entirely to the browser.
     const root = document.documentElement;
     const header = document.querySelector('.site-header');
@@ -22,7 +22,7 @@
     document.body.append(probe);
 
     const EASE = .1;        // how much of a screen the page may finish by itself
-    const CALM = .7;        // pixels a millisecond: slower than this, a drawing may start
+    const AHEAD = 120;      // milliseconds: a drawing starts this long before a passing page brings it into view
     const QUIET = 130;      // milliseconds without movement before the page counts as at rest
     let stops = [];
     let room = 0;
@@ -38,6 +38,8 @@
 
     function build() {
         pending = false;
+        watched.forEach(place);
+        glance();
         const on = !reduced.matches;
         root.classList.toggle('is-paged', on);
         pager.active = on;
@@ -114,57 +116,97 @@
         requestAnimationFrame(build);
     }
 
-    // What waits for the page to slow down.
-    const waiting = new Set();
-    let moving = false, speed = 0, way = 0, before = scrollY, beforeAt = performance.now(), quiet = 0, wheeled = false;
-    const begin = () => { const ready = [...waiting]; waiting.clear(); ready.forEach(start => start()); };
+    // What plays as it comes into view. Places are measured when the layout changes, never while scrolling.
+    const watched = [];
+    const place = item => { item.top = topOf(item.element); item.height = item.element.offsetHeight; };
+    let speed = 0, way = 0, before = scrollY, beforeAt = performance.now(), quiet = 0, wheeled = false, goal = null, looking = false;
+    function look() {
+        looking = false;
+        const view = innerHeight, head = header.offsetHeight, y = scrollY;
+        // Where the page will be by the time the drawing has got going.
+        const lead = Math.min(speed * AHEAD, view * .3) * way;
+        const ready = [];
+        watched.forEach(item => {
+            if (!item.height) return;
+            const top = item.top - y, bottom = top + item.height, shown = Math.min(item.height * item.part, view * .25);
+            if (item.on) {
+                if (bottom < -40 || top > view + Math.max(lead, 0) + 40) { item.on = false; item.leave?.(); }
+                return;
+            }
+            const ahead = Math.max(lead, 0), behind = Math.min(lead, 0);
+            if (top > view - shown + ahead || bottom < head + shown + behind) return;
+            // On the way to a link's section, what lies between is passed over and keeps its turn.
+            if (goal !== null && (item.top > goal + view - shown || item.top + item.height < goal + head + shown)) return;
+            item.on = true;
+            ready.push(item);
+        });
+        if (!ready.length) return;
+        // How long each will be in view at this speed; what plays is made to fit, so that it is done while it can be seen.
+        ready.forEach(item => {
+            const time = goal === null && speed > .05 ? (view - head + item.height) / speed : Infinity;
+            const pace = Math.max(.32, Math.min(.85, time * .55 / 1000));
+            item.element.style.setProperty('--pace', pace.toFixed(2));
+            item.start(pace, time);
+        });
+    }
+    const glance = () => { if (!looking) { looking = true; requestAnimationFrame(look); } };
+    // Calls start(pace, time in view) as an element comes into view and leave() once it has gone; part is how much of it must show.
+    window.whenSeen = (element, part, start, leave) => {
+        const item = { element, part, start, leave, on: false };
+        place(item);
+        watched.push(item);
+        glance();
+    };
+
     function rest() {
-        moving = false;
         speed = 0;
-        begin();
+        goal = null;
+        glance();
         if (!wheeled || !pager.active) return;
         wheeled = false;
         const next = way > 0 ? stops.find(stop => stop.y > scrollY + 5) : [...stops].reverse().find(stop => stop.y < scrollY - 5);
         if (next && Math.abs(next.y - scrollY) <= room * EASE) scrollTo({ top: next.y, behavior: 'smooth' });
     }
-    addEventListener('wheel', event => { if (!event.ctrlKey) wheeled = true; }, { passive: true });
-    addEventListener('touchstart', () => { wheeled = false; }, { passive: true });
+    addEventListener('wheel', event => { if (!event.ctrlKey) { wheeled = true; goal = null; } }, { passive: true });
+    addEventListener('touchstart', () => { wheeled = false; goal = null; }, { passive: true });
     addEventListener('scroll', () => {
-        const now = performance.now(), y = scrollY;
+        const now = performance.now(), y = scrollY, gap = now - beforeAt;
         if (y !== before) {
+            const turned = Math.sign(y - before) !== way;
             way = Math.sign(y - before);
-            speed = Math.abs(y - before) / Math.max(now - beforeAt, 8);
+            // Even out single frames; the first movement after a rest says nothing about the pace yet.
+            const step = gap > 100 ? 0 : Math.abs(y - before) / Math.max(gap, 8);
+            speed = turned ? step : speed * .7 + step * .3;
         }
-        // The first movement after a rest says nothing about the pace yet.
-        if (!moving) speed = Infinity;
         before = y;
         beforeAt = now;
-        moving = true;
-        if (speed < CALM && waiting.size) begin();
+        glance();
         clearTimeout(quiet);
         quiet = setTimeout(rest, QUIET);
     }, { passive: true });
 
     // The stop an element lives on.
-    function find(goal) {
-        const index = stops.findIndex(stop => stop.parts.some(part => goal.contains(part) || part.contains(goal)));
-        return index < 0 && stops.length ? nearest(clamp(topOf(goal) - header.offsetHeight, 0, stops[stops.length - 1].y)) : index;
+    function find(aim) {
+        const index = stops.findIndex(stop => stop.parts.some(part => aim.contains(part) || part.contains(aim)));
+        return index < 0 && stops.length ? nearest(clamp(topOf(aim) - header.offsetHeight, 0, stops[stops.length - 1].y)) : index;
     }
     function travel(index, behavior = 'smooth') {
         if (!stops[index]) return false;
         wheeled = false;
-        scrollTo({ top: stops[index].y, behavior });
+        goal = stops[index].y;
+        scrollTo({ top: goal, behavior });
         return true;
     }
 
     // To the screen a thing lives on; or, where that screen would leave it low down or cut off, to the thing itself.
-    function visit(goal, behavior) {
-        const index = find(goal);
+    function visit(aim, behavior) {
+        const index = find(aim);
         if (!stops[index]) return false;
-        const head = header.offsetHeight, top = topOf(goal) - head, height = goal.offsetHeight, from = top - stops[index].y;
+        const head = header.offsetHeight, top = topOf(aim) - head, height = aim.offsetHeight, from = top - stops[index].y;
         if (from < room * .45 && (from + height <= room + 8 || from < 8)) return travel(index, behavior);
         wheeled = false;
-        scrollTo({ top: Math.max(height < room ? top - (room - height) / 2 : top, 0), behavior: behavior || 'smooth' });
+        goal = Math.max(height < room ? top - (room - height) / 2 : top, 0);
+        scrollTo({ top: goal, behavior: behavior || 'smooth' });
         return true;
     }
 
@@ -195,20 +237,6 @@
         // Travel to the screen an element lives on.
         show(element) { return pager.active && visit(element); },
     };
-    // Calls on() once an element is on screen and the page has slowed down, and off() when it leaves.
-    window.whenSeen = (element, threshold, on, off) => {
-        let inside = false;
-        const observer = new IntersectionObserver(entries => {
-            const now = entries[entries.length - 1].intersectionRatio >= threshold;
-            if (now === inside) return;
-            inside = now;
-            if (!inside) { if (!waiting.delete(on)) off?.(); return; }
-            if (moving && speed >= CALM) waiting.add(on); else on();
-        }, { threshold: [0, threshold] });
-        observer.observe(element);
-        return observer;
-    };
-
     addEventListener('resize', schedule);
     addEventListener('load', () => { schedule(); requestAnimationFrame(() => requestAnimationFrame(open)); });
     addEventListener('pageshow', schedule);

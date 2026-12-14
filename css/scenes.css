@@ -13,9 +13,9 @@
 .vg .dash { stroke: #94786a; stroke-dasharray: 3 4; }
 .vg clipPath path { stroke: none; }
 
-.vg .m { transform-box: fill-box; transform-origin: 50% 50%; transition: transform var(--t, 900ms) cubic-bezier(.22,1,.3,1) var(--d, 0ms), opacity .35s ease var(--d, 0ms); }
-.vg .ln { stroke-dasharray: 1 1; transition: stroke-dashoffset 1s cubic-bezier(.5,0,.2,1) .5s, opacity 0s .5s; }
-.vg .hand { transition: transform 2.4s cubic-bezier(.12,.8,.2,1); }
+.vg .m { transform-box: fill-box; transform-origin: 50% 50%; transition: transform calc(var(--t, 900ms) * var(--pace, 1)) cubic-bezier(.22,1,.3,1) calc(var(--d, 0ms) * var(--pace, 1)), opacity calc(.35s * var(--pace, 1)) ease calc(var(--d, 0ms) * var(--pace, 1)); }
+.vg .ln { stroke-dasharray: 1 1; transition: stroke-dashoffset calc(.9s * var(--pace, 1)) cubic-bezier(.5,0,.2,1) calc(.3s * var(--pace, 1)), opacity 0s calc(.3s * var(--pace, 1)); }
+.vg .hand { transition: transform calc(1.6s * var(--pace, 1)) cubic-bezier(.12,.8,.2,1); }
 .vg .tangle { opacity: 0; transition: opacity .4s; }
 .vg.is-armed .m { transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); opacity: var(--o, 1); }
 .vg.is-armed .ln:not(.lo) { stroke-dashoffset: 1.02; opacity: 0; }
@@ -26,15 +26,13 @@
 .vg.is-armed.is-stirred :is(.m, .ln, .hand, .tangle) { transition-duration: .4s; transition-delay: 0s; }
 
 /* ---- Home: the problems, each a small mess on its own card ---- */
-.jumble .note { display: grid; align-content: center; justify-items: center; gap: 8px; margin: 2px; padding: 12px; border: 1px solid #f3e6d31f; border-radius: 14px; background: var(--canvas); box-shadow: 0 8px 18px -12px #0c0604e6; text-align: center; transition: transform .9s cubic-bezier(.16,1,.3,1), border-color .3s; }
+.jumble .note { display: grid; align-content: center; justify-items: center; gap: 8px; margin: 2px; padding: 12px; border: 1px solid #f3e6d31f; border-radius: 14px; background: var(--canvas); box-shadow: 0 8px 18px -12px #0c0604e6; text-align: center; transition: transform calc(.95s * var(--pace, 1)) cubic-bezier(.16,1,.3,1), border-color .3s; }
 .jumble .note:hover { border-color: #c9a36b80; }
 .jumble .note p { display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 16px; line-height: 1.18; text-wrap: balance; }
 .jumble .vg { width: 92px; }
-.jumble.is-loose:not(.is-settled) .note { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-.jumble.is-loose:not(.is-settled) .note p { transform: none; }
-.jumble li:is(:nth-child(2), :nth-child(3)) .note { transition-delay: 80ms, 0s; }
-.jumble li:is(:nth-child(4), :nth-child(5)) .note { transition-delay: 160ms, 0s; }
-.jumble li:nth-child(6) .note { transition-delay: 240ms, 0s; }
+.jumble .is-loose:not(.is-settled) .note { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.jumble .is-loose:not(.is-settled) .note p { transform: none; }
+.jumble li:nth-child(even) .note { transition-delay: calc(90ms * var(--pace, 1)), 0s; }
 
 /* ---- Home: the services ---- */
 
@@ -46,9 +44,9 @@
 /* ---- Line icons, drawn in turn ---- */
 .line-icon { flex: none; width: 40px; height: 40px; color: #c2a98b; transition: color .4s; }
 .draw-ready .icon-ghost { opacity: .34; }
-.draw-ready .icon-ink > * { stroke-dasharray: 1 1; stroke-dashoffset: 1.02; transition: stroke-dashoffset .8s cubic-bezier(.5,0,.2,1); }
-.draw-ready .icon-ink > :nth-child(n+3) { transition-delay: .2s; }
-.draw-ready .icon-ink > :nth-child(n+5) { transition-delay: .35s; }
+.draw-ready .icon-ink > * { stroke-dasharray: 1 1; stroke-dashoffset: 1.02; transition: stroke-dashoffset calc(.8s * var(--pace, 1)) cubic-bezier(.5,0,.2,1); }
+.draw-ready .icon-ink > :nth-child(n+3) { transition-delay: calc(.15s * var(--pace, 1)); }
+.draw-ready .icon-ink > :nth-child(n+5) { transition-delay: calc(.28s * var(--pace, 1)); }
 .draw-ready .is-drawn .icon-ink > * { stroke-dashoffset: 0; }
 .draw-ready .is-drawn .line-icon { color: var(--gold); }
 .hris-steps li { align-items: center; padding-block: 12px; }

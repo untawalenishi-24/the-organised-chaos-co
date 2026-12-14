@@ -129,26 +129,25 @@
         if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
     }
     // People, process and possibility lie scattered, then find their places by themselves once the scene is on screen.
-    let journeyAt = 1, journeyStart = 0;
+    let journeyAt = 1, journeyStart = 0, journeyTime = 1200;
     function gather(now) {
         journeyStart ||= now;
-        journeyAt = clamp((now - journeyStart) / 1700);
+        journeyAt = clamp((now - journeyStart) / journeyTime);
         positionOrbit(journeyAt, orbit.clientWidth);
         if (journeyAt < 1) requestAnimationFrame(gather);
     }
-    if (journey && 'IntersectionObserver' in window && !reduced.matches) {
+    if (journey && window.whenSeen && !reduced.matches) {
         journeyAt = 0;
-        let gathered = false;
-        whenSeen(orbit, .6, () => { if (!gathered) { gathered = true; setTimeout(() => requestAnimationFrame(gather), 250); } });
+        whenSeen(orbit, .3, pace => { if (!journeyAt && !journeyStart) { journeyTime = 1500 * pace; requestAnimationFrame(gather); } });
     }
 
-    // Pieces that start out scattered (the problems on the home page, the letters of the name, the crowds) are seen
-    // loose for a moment, then settle into their places once most of them are on screen.
-    if (settles.length && 'IntersectionObserver' in window && !reduced.matches) {
-        settles.forEach(element => {
-            element.classList.add('is-loose');
-            whenSeen(element, .5, () => setTimeout(() => element.classList.add('is-settled'), 350));
-        });
+    // Pieces that start out scattered (the problems on the home page, the letters of the name, the crowds) settle
+    // into their places as they come into view: one by one when they are a list, so the last is seen as well as the first.
+    if (settles.length && window.whenSeen && !reduced.matches) {
+        settles.forEach(group => [...group.children].forEach(piece => {
+            piece.classList.add('is-loose');
+            whenSeen(piece, .35, () => piece.classList.add('is-settled'));
+        }));
     }
     addEventListener('scroll', scheduleFrame, { passive: true });
     addEventListener('resize', scheduleLayout);

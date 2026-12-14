@@ -6,7 +6,7 @@
         // Where calls are booked: the event https://cal.com/<username>/<event>. No key is needed.
         calendar: { api: 'https://api.cal.com/v2', username: 'nishi-untawale-yuy2ib', event: '30min', minutes: 30 },
         // The Cloudflare Worker in assistant/worker. Left empty, the guide answers from the browser alone.
-        answers: '',
+        answers: 'https://site-guide.aditya-rai7297.workers.dev/',
     };
     const script = document.currentScript;
     const version = new URL(script.src).search;

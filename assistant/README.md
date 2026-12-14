@@ -2,13 +2,13 @@
 
 The Ask us button opens a chat that answers questions from the website's own content, takes the visitor to the section it is talking about, gives a short tour, and books discovery calls.
 
-It works in three parts. Only the first two are needed, and both are already connected.
+It works in three parts, all connected. If the third is unreachable or over its daily limit, the first two carry on without it.
 
 | Part | Where it runs | Cost |
 | --- | --- | --- |
 | Answers, tour, conversation | The visitor's browser (`js/guide.js`, `js/guide/`) | Free |
 | Booking | Cal.com, through its public booking interface. No key. | Free plan |
-| Longer answers (optional, off) | A Cloudflare Worker with a small AI model (`worker/`) | Cloudflare's free daily allowance |
+| Looser questions | A Cloudflare Worker with a small AI model (`worker/`) | Cloudflare's free daily allowance |
 
 `js/guide.js` and its stylesheet load with the page. The rest loads the first time someone reaches for the button.
 
@@ -20,15 +20,13 @@ Every answer is written in `js/guide/knowledge.js`, with example questions and t
 
 `SERVICES.calendar` in `js/guide.js` names the Cal.com account and event. Free times, the call's length, notice and the video link are all set in Cal.com. If the event changes length, change `minutes` too. Nothing is booked until the visitor sees the details and presses Confirm.
 
-## Turning on longer answers
+## Looser questions
 
-Questions the browser is unsure of can go to a small AI model that rewords the same answers. Any Cloudflare account will do; it does not need to own the domain, and the domain and email stay where they are.
+Questions the browser is unsure of go to a small AI model that rewords the same answers. It runs as the Worker `site-guide` on Aditya's Cloudflare account. The domain and email have nothing to do with it.
 
-1. `cd assistant/worker`
-2. `npx wrangler login`, and sign in to the Cloudflare account to use
-3. `npx wrangler deploy`
-4. Put the address it prints (it ends in `workers.dev`) into `SERVICES.answers` in `js/guide.js`, raise the version tag in `index.html`, and publish
-5. Change the privacy answer in `js/guide/knowledge.js` to say that some questions are sent to Cloudflare to be answered
+- After changing `js/guide/knowledge.js`, or anything in `assistant/worker`, put it up again: `cd assistant/worker && npx wrangler deploy`
+- To turn it off, empty `SERVICES.answers` in `js/guide.js` and take the Cloudflare sentence out of the privacy answer in `js/guide/knowledge.js`
+- To move it to another account, `npx wrangler login` there, deploy, and put the new address into `SERVICES.answers`
 
 The Worker only accepts this website, allows 8 questions a minute from one visitor and 300 a day in all, and stores nothing. On a paid Workers plan, use beyond the free allowance would be billed, which is what the 300 a day is for.
 
@@ -40,4 +38,4 @@ The Worker only accepts this website, allows 8 questions a minute from one visit
 
 ## Trying it without booking anything
 
-`node assistant/preview/server.mjs`, then open http://127.0.0.1:8770/. It uses a pretend diary, and a model in Ollama if one is running.
+`node assistant/preview/server.mjs`, then open http://127.0.0.1:8770/. It uses a pretend diary, and a model in Ollama if one is running. With `ANSWERS=https://…workers.dev/` in front, the real Worker answers instead.
