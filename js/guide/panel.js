@@ -62,15 +62,21 @@ export function createPanel({ button, services, email, brain: { createBrain, int
         const top = lastTurn ? lastTurn.offsetTop - 8 : 0;
         log.scrollTop = Math.min(top, log.scrollHeight - log.clientHeight);
     }
+    // The window changes height while it folds; the newest answer stays in view throughout.
+    if ('ResizeObserver' in window) new ResizeObserver(toEnd).observe(log);
     function add(node) { log.append(node); lastTurn = node; toEnd(); return node; }
     function heard(text) { add(el('p', 'guide-you', text)); }
     function clearOffers() { log.querySelectorAll('.guide-offers').forEach(node => node.remove()); }
+    // Figures keep the site's own numerals.
+    function figures(node, text) {
+        text.split(/(\d+(?:[:.]\d+)?)/).forEach((piece, at) => { if (piece) node.append(at % 2 ? el('span', 'num', piece) : piece); });
+        return node;
+    }
     // An address in an answer becomes a link; nothing else does.
     function write(node, text) {
         text.split(email).forEach((part, index) => {
             if (index) node.append(Object.assign(el('a', '', email), { href: `mailto:${email}` }));
-            // Figures keep the site's own numerals.
-            part.split(/(\d+(?:[:.]\d+)?)/).forEach((piece, at) => { if (piece) node.append(at % 2 ? el('span', 'num', piece) : piece); });
+            figures(node, part);
         });
     }
     function say(text, offers = [], extra = null) {
@@ -83,7 +89,9 @@ export function createPanel({ button, services, email, brain: { createBrain, int
         if (offers.length) {
             const list = el('div', 'guide-offers');
             offers.forEach(offer => {
-                const node = offer.href ? Object.assign(el('a', 'guide-offer', offer.label), { href: offer.href }, offer.out ? { target: '_blank', rel: 'noopener noreferrer' } : {}) : Object.assign(el('button', 'guide-offer', offer.label), { type: 'button' });
+                const label = figures(el('span'), offer.label);
+                const node = offer.href ? Object.assign(el('a', 'guide-offer'), { href: offer.href }, offer.out ? { target: '_blank', rel: 'noopener noreferrer' } : {}) : Object.assign(el('button', 'guide-offer'), { type: 'button' });
+                node.append(label);
                 if (offer.main) node.classList.add('is-main');
                 node.addEventListener('click', () => {
                     if (offer.href) { offer.run?.(); return; }
@@ -149,7 +157,7 @@ export function createPanel({ button, services, email, brain: { createBrain, int
     function book() {
         memory.tour = -1;
         compact(false);
-        booking = createBooking({ el, say, pause, email, calendar: services.calendar, notes: { needs: [...memory.needs], size: memory.size }, done: () => { booking = null; }, after: () => offersFor(['process', 'services']) });
+        booking = createBooking({ el, figures, say, pause, email, calendar: services.calendar, notes: { needs: [...memory.needs], size: memory.size }, done: () => { booking = null; }, after: () => offersFor(['process', 'services']) });
         booking.begin();
     }
 

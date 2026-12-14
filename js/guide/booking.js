@@ -1,10 +1,11 @@
-// Arranging a discovery call, one question at a time. With a calendar connected the visitor picks a time
-// that is really free and the call goes into the calendar, after they have seen everything and pressed
-// Confirm. Without one, the same answers become an email asking for the call.
+// Arranging a discovery call, one question at a time. The free times come from Cal.com, and the call is
+// booked there only after the visitor has seen everything and pressed Confirm. If Cal.com cannot be
+// reached, the same answers become an email asking for the call.
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const PARTS = ['Morning', 'Afternoon', 'Evening'];
 const HOME = 'Asia/Kolkata';
+const AHEAD = 21;
 const zone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || HOME; } catch { return HOME; } };
 const there = zone() === 'Asia/Calcutta' ? HOME : zone();
 const day = date => date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: there });
@@ -45,9 +46,9 @@ function findTime(text, slots) {
     return minutes(sorted[0]) === wanted ? { exact: sorted[0] } : { exact: null, some: sorted.slice(0, 3).sort((a, b) => a - b) };
 }
 
-export function createBooking({ el, say, pause, email, calendar, notes, done, after }) {
+export function createBooking({ el, figures, say, pause, email, calendar, notes, done, after }) {
     const call = { day: null, slot: null, part: '', name: '', email: '', company: '', about: '' };
-    let step = '', days = [], live = false, length = 30, over = false, sending = false;
+    let step = '', days = [], live = false, over = false, sending = false;
     const finish = () => { over = true; done(); };
     const skip = run => ({ label: 'Skip this', run });
 
@@ -60,16 +61,19 @@ export function createBooking({ el, say, pause, email, calendar, notes, done, af
         }
         return list;
     }
+    const page = calendar ? `https://cal.com/${calendar.username}/${calendar.event}` : '';
+    const ask = (path, version, options = {}) => fetch(`${calendar.api}/${path}`, { ...options, headers: { 'cal-api-version': version, ...options.headers }, signal: AbortSignal.timeout?.(15000) });
     async function slots() {
-        const response = await fetch(calendar, { signal: AbortSignal.timeout?.(12000) });
-        const data = await response.json();
-        if (!data.ok || !Array.isArray(data.slots)) throw new Error('no times');
-        length = Number(data.minutes) || 30;
+        const date = ahead => new Date(Date.now() + ahead * 864e5).toISOString().slice(0, 10);
+        const query = new URLSearchParams({ username: calendar.username, eventTypeSlug: calendar.event, start: date(0), end: date(AHEAD), timeZone: there });
+        const response = await ask(`slots?${query}`, '2024-09-04');
+        const { status, data } = await response.json();
+        if (status !== 'success') throw new Error('no times');
         const groups = new Map();
-        data.slots.map(text => new Date(text)).filter(date => date > new Date()).forEach(date => {
-            const short = shortDay(date);
-            if (!groups.has(short)) groups.set(short, { long: day(date), short, slots: [] });
-            groups.get(short).slots.push(date);
+        Object.values(data).flat().map(slot => new Date(slot.start)).filter(time => time > new Date()).sort((a, b) => a - b).forEach(time => {
+            const short = shortDay(time);
+            if (!groups.has(short)) groups.set(short, { long: day(time), short, slots: [] });
+            groups.get(short).slots.push(time);
         });
         return [...groups.values()];
     }
@@ -83,7 +87,7 @@ export function createBooking({ el, say, pause, email, calendar, notes, done, af
             pause(false);
         }
         if (!live) days = ordinary();
-        askDay(live ? `A discovery call takes ${length} minutes, over video. Which day suits you?` : 'Let’s set up a discovery call. I’ll put your request together and you send it by email. Which day would suit you?');
+        askDay(live ? `A discovery call takes ${calendar.minutes} minutes, over video. Which day suits you?` : 'Let’s set up a discovery call. I’ll put your request together and you send it by email. Which day would suit you?');
     }
     function askDay(text = 'Which day suits you?') {
         step = 'day';
@@ -114,7 +118,7 @@ export function createBooking({ el, say, pause, email, calendar, notes, done, af
         step = 'review';
         const rows = [['When', live ? `${call.day.long}, ${clock(call.slot)}, ${zoneName}` : `${call.day.long}, ${call.part}`], ['Name', call.name], live && ['Invitation to', call.email], call.company && ['Company', call.company], notes.size && ['Team', `${notes.size} people`], call.about && ['About', call.about]].filter(Boolean);
         const list = el('dl', 'guide-review');
-        rows.forEach(([name, value]) => { const row = el('div'); row.append(el('dt', '', name), el('dd', '', value)); list.append(row); });
+        rows.forEach(([name, value]) => { const row = el('div'); row.append(el('dt', '', name), name === 'Invitation to' ? el('dd', '', value) : figures(el('dd'), value)); list.append(row); });
         const change = { label: 'Change the time', run: () => askDay() };
         const leave = { label: 'Cancel', run: () => { finish(); say('No problem, nothing was booked.', after()); } };
         if (live) { say(text || 'Here’s what I have. Shall I book it?', [{ label: 'Confirm the call', main: true, run: confirm }, change, leave], list); return; }
@@ -128,25 +132,30 @@ export function createBooking({ el, say, pause, email, calendar, notes, done, af
         sending = true;
         step = 'wait';
         pause(true);
-        let result = null;
+        let booked = null, reason = '';
         try {
-            // Sent as plain text so the browser needs no permission round trip, which Apps Script cannot answer.
-            const response = await fetch(calendar, { method: 'POST', body: JSON.stringify({ start: call.slot.toISOString(), name: call.name, email: call.email, company: call.company, team: notes.size, about: call.about, zone: there }) });
-            result = await response.json();
+            const notes_ = [call.company && `Company: ${call.company}`, notes.size && `Team: ${notes.size} people`, call.about && `About: ${call.about}`, 'Booked through the website chat.'].filter(Boolean).join('\n');
+            const response = await ask('bookings', '2026-02-25', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+                username: calendar.username, eventTypeSlug: calendar.event, start: call.slot.toISOString(),
+                attendee: { name: call.name, email: call.email, timeZone: there }, bookingFieldsResponses: { notes: notes_ },
+            }) });
+            const result = await response.json();
+            if (result.status === 'success') booked = result.data; else reason = String(result.error?.message || '');
         } catch { /* told below */ }
         sending = false;
         if (over) return;
         pause(false);
-        if (result?.ok) { finish(); say(`Booked: ${call.day.long}, ${clock(call.slot)}, ${zoneName}. The invitation is on its way to ${call.email}, with the link for the call.`, after()); return; }
-        if (result?.error === 'taken') {
+        const when = `${call.day.long}, ${clock(call.slot)}, ${zoneName}`;
+        if (booked?.status === 'accepted') { finish(); say(`Booked: ${when}. The invitation is on its way to ${call.email}, with the link for the call.`, after()); return; }
+        if (booked) { finish(); say(`Your request for ${when} is in. You’ll get an email at ${call.email} as soon as it’s confirmed.`, after()); return; }
+        if (/not available|no longer|already (has|booked|been)|conflict|unavailable|past/i.test(reason)) {
             try { days = await slots(); } catch { /* keep the list */ }
             call.slot = null;
-            if (days.length) { askDay('Someone has just taken that time. Which other day suits you?'); return; }
+            if (days.length) { askDay('That time has just gone. Which other day suits you?'); return; }
         }
-        if (result?.error === 'already') { finish(); say('There’s already a call booked with that address. To move it, reply to the invitation you received.', after()); return; }
         finish();
         // Never claim a booking that may not have happened.
-        say(`I couldn’t confirm that booking, so please don’t count on it. Write to ${email} and we’ll arrange it.`, after());
+        say('I couldn’t confirm that booking, so please don’t count on it. You can pick the time on our booking page instead.', [{ label: 'Open the booking page', main: true, href: page, out: true }, ...after()]);
     }
 
     // A typed answer. False when it does not answer the question that was asked.

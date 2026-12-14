@@ -2,11 +2,11 @@
 // the page; the rest arrives the first time someone opens it. See assistant/README.md.
 (() => {
     'use strict';
-    // Addresses of the two optional services. Left empty, the guide answers from the browser alone and a
-    // call is requested by email.
     const SERVICES = {
-        calendar: '', // the Google Apps Script web app in assistant/calendar
-        answers: '',  // the Cloudflare Worker in assistant/worker
+        // Where calls are booked: the event https://cal.com/<username>/<event>. No key is needed.
+        calendar: { api: 'https://api.cal.com/v2', username: 'nishi-untawale-yuy2ib', event: '30min', minutes: 30 },
+        // The Cloudflare Worker in assistant/worker. Left empty, the guide answers from the browser alone.
+        answers: '',
     };
     const script = document.currentScript;
     const version = new URL(script.src).search;
@@ -33,13 +33,4 @@
     button.addEventListener('click', () => open());
     // A hand on its way to the button is enough to start fetching.
     button.addEventListener('pointerenter', () => load().catch(() => {}), { once: true });
-
-    // With a calendar connected, the Book a discovery call buttons do exactly that.
-    if (services.calendar) document.addEventListener('click', event => {
-        const link = event.target instanceof Element && event.target.closest('a[href="#enquiry"]');
-        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || !/book a discovery call/i.test(link.textContent)) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        open('book');
-    }, true);
 })();

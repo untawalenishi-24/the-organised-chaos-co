@@ -39,6 +39,10 @@ The enquiry form in Let's talk does not send anything itself. `js/enquiry.js` tu
 
 Email links open a composer addressed to `controlroom@theorganisedchaosco.com`; the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. The Book a discovery call buttons open `https://cal.com/nishi-untawale-yuy2ib`, where call lengths and free times are set.
 
+## The guide
+
+The Ask us button opens a chat that answers from the site's own content, shows the matching section and books discovery calls on Cal.com. See [assistant/README.md](assistant/README.md).
+
 ## Hosting and domain
 
 GoDaddy manages the domain registration and DNS. The repository's `CNAME` declares `theorganisedchaosco.com`, which is consistent with a GitHub Pages custom domain.
