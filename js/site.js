@@ -89,86 +89,13 @@
     const journeyStage = $('.journey-stage');
     const orbit = $('.clarity-orbit');
     const orbitTiles = $$('[data-orbit]');
-    const photos = $$('[data-parallax]');
-    const heroVisual = $('.hero-visual');
-    const heroSeal = $('.hero-seal');
-    const heroCaption = $('.photo-note');
-    const reveals = $$('[data-reveal]');
-    const titles = $$('[data-title-motion]');
-    const depthLayers = $$('[data-depth]').map(element => ({ element, anchor: element.closest('section'), distance: Number(element.dataset.depth) }));
-    let revealObserver;
-    let titleObserver;
-    const story = $('.about-visual');
     const settles = $$('[data-settle]');
     let framePending = false;
     let layoutPending = false;
 
-    function observeReveals() {
-        revealObserver?.disconnect();
-        const enabled = !reduced.matches && 'IntersectionObserver' in window;
-        document.body.classList.toggle('motion-enabled', enabled);
-        if (!enabled) { reveals.forEach(element => element.classList.add('is-visible')); return; }
-        revealObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
-            });
-        }, { threshold: .06 });
-        reveals.forEach(element => revealObserver.observe(element));
-    }
-
-    // Preserve each heading's full accessible name while its visual words settle.
-    // Word masks occupy their original space, so the reveal never reflows a scene.
-    function prepareTitles() {
-        titles.forEach(title => {
-            title.setAttribute('aria-label', title.innerText.replace(/\s+/g, ' ').trim());
-            const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
-            const nodes = [];
-            while (walker.nextNode()) nodes.push(walker.currentNode);
-            let index = 0;
-            nodes.forEach(node => {
-                const fragment = document.createDocumentFragment();
-                node.textContent.split(/(\s+)/).filter(Boolean).forEach(word => {
-                    if (/^\s+$/.test(word)) { fragment.append(document.createTextNode(word)); return; }
-                    const mask = document.createElement('span');
-                    const inner = document.createElement('span');
-                    mask.className = 'motion-word';
-                    mask.setAttribute('aria-hidden', 'true');
-                    set(mask, '--word-index', index++);
-                    inner.className = 'motion-word-inner';
-                    inner.textContent = word;
-                    mask.append(inner);
-                    fragment.append(mask);
-                });
-                node.replaceWith(fragment);
-            });
-            title.classList.add('title-prepared');
-        });
-    }
-
-    function observeTitles() {
-        titleObserver?.disconnect();
-        if (reduced.matches || !('IntersectionObserver' in window)) {
-            titles.forEach(title => title.classList.add('title-visible'));
-            return;
-        }
-        titleObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('title-visible');
-                    titleObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: .12 });
-        titles.filter(title => !title.classList.contains('title-visible')).forEach(title => titleObserver.observe(title));
-    }
-
     function configureLayout() {
         layoutPending = false;
-        const motion = !reduced.matches;
-        if (journey) {
-            positionOrbit(motion ? journeyAt : 1, orbit.clientWidth);
-        }
-        if (!motion) depthLayers.forEach(({ element }) => set(element, '--depth-y', '0px'));
+        if (journey) positionOrbit(reduced.matches ? 1 : journeyAt, orbit.clientWidth);
         scheduleFrame();
     }
     function scheduleLayout() {
@@ -197,33 +124,6 @@
     function updateScroll() {
         framePending = false;
         follow();
-        const viewport = innerHeight;
-        const headerHeight = header.offsetHeight;
-        if (reduced.matches) return;
-
-        // Read scene geometry first. The camera uses composited transforms.
-        const photoStates = photos.map(photo => {
-            const rect = photo.parentElement.getBoundingClientRect();
-            const progress = clamp((viewport / 2 - rect.top - rect.height / 2) / viewport, -1, 1);
-            return { offset: progress * Number(photo.dataset.parallax) * 1.6, progress };
-        });
-        const depthOffsets = depthLayers.map(({ anchor, distance }) => {
-            const rect = anchor.getBoundingClientRect();
-            return (clamp((viewport - rect.top) / (viewport + rect.height)) - .5) * distance * 2;
-        });
-        const storyTop = story ? story.getBoundingClientRect().top : 0;
-
-        photos.forEach((photo, index) => {
-            set(photo, '--parallax-y', `${photoStates[index].offset.toFixed(2)}px`);
-            set(photo, '--photo-scale', (1.14 + Math.abs(photoStates[index].progress) * .025).toFixed(3));
-        });
-        if (heroVisual) {
-            set(heroVisual, '--hero-turn', `${(photoStates[0].progress * 3).toFixed(2)}deg`);
-            set(heroSeal, '--seal-y', `${(photoStates[0].progress * -32).toFixed(2)}px`);
-            set(heroCaption, '--caption-y', `${(photoStates[0].progress * 24).toFixed(2)}px`);
-        }
-        depthLayers.forEach(({ element }, index) => set(element, '--depth-y', `${depthOffsets[index].toFixed(2)}px`));
-        if (story && wide.matches) set(story, '--story-reveal', smooth(clamp((viewport - storyTop) / (viewport * .75))).toFixed(3));
     }
     function scheduleFrame() {
         if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); }
@@ -238,23 +138,17 @@
     }
     if (journey && 'IntersectionObserver' in window && !reduced.matches) {
         journeyAt = 0;
-        const gatherer = new IntersectionObserver(entries => {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            gatherer.disconnect();
-            setTimeout(() => requestAnimationFrame(gather), 450);
-        }, { threshold: .6 });
-        gatherer.observe(orbit);
+        let gathered = false;
+        whenSeen(orbit, .6, () => { if (!gathered) { gathered = true; setTimeout(() => requestAnimationFrame(gather), 250); } });
     }
 
     // Pieces that start out scattered (the problems on the home page, the letters of the name, the crowds) are seen
     // loose for a moment, then settle into their places once most of them are on screen.
     if (settles.length && 'IntersectionObserver' in window && !reduced.matches) {
-        const settler = new IntersectionObserver(entries => entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            settler.unobserve(entry.target);
-            setTimeout(() => entry.target.classList.add('is-settled'), 550);
-        }), { threshold: .5 });
-        settles.forEach(element => { element.classList.add('is-loose'); settler.observe(element); });
+        settles.forEach(element => {
+            element.classList.add('is-loose');
+            whenSeen(element, .5, () => setTimeout(() => element.classList.add('is-settled'), 350));
+        });
     }
     addEventListener('scroll', scheduleFrame, { passive: true });
     addEventListener('resize', scheduleLayout);
@@ -262,9 +156,6 @@
     addEventListener('load', scheduleLayout);
     document.fonts?.ready.then(scheduleLayout);
     if (journey && 'ResizeObserver' in window) new ResizeObserver(scheduleLayout).observe(journeyStage);
-    reduced.addEventListener('change', () => { observeReveals(); observeTitles(); configureLayout(); });
-    observeReveals();
-    prepareTitles();
-    observeTitles();
+    reduced.addEventListener('change', configureLayout);
     configureLayout();
 })();

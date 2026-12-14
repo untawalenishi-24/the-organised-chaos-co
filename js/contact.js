@@ -156,7 +156,7 @@
     // A hand on the drawing takes over; when it leaves, attention goes back to where scrolling had it.
     slot.addEventListener('pointerleave', event => { if (event.isTrusted) setTimeout(() => apply(true), 40); });
 
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) play(); }, { threshold: .5 }).observe(canvas);
+    if ('IntersectionObserver' in window) whenSeen(canvas, .5, play);
     else play();
     addEventListener('resize', measure);
     addEventListener('load', measure);

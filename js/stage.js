@@ -18,6 +18,7 @@
         item.held = spot;
         const { stage } = figureOf(item);
         const rect = stage.getBoundingClientRect();
+        if (!rect.width) return;
         stage.dispatchEvent(new PointerEvent('pointermove', {
             pointerType: 'mouse', pointerId: 1, bubbles: true,
             clientX: rect.left + spot[0] / 400 * rect.width, clientY: rect.top + spot[1] / 320 * rect.height,
@@ -53,12 +54,5 @@
         if (item) play(item);
     });
     if (!('IntersectionObserver' in window)) { items.forEach(item => { item.seen = true; play(item); }); return; }
-    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        watcher.unobserve(entry.target);
-        const item = items.find(({ slot }) => slot === entry.target);
-        item.seen = true;
-        play(item);
-    }), { threshold: .6 });
-    items.forEach(({ slot }) => watcher.observe(slot));
+    items.forEach(item => whenSeen(item.slot, .6, () => { item.seen = true; play(item); }));
 })();

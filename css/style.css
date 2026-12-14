@@ -59,7 +59,7 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .hero-actions .text-link { margin-left: 2px; }
 .hero-visual { position: relative; margin: 42px 10px 0; padding-bottom: 30px; }
 .hero-photo { aspect-ratio: 1 / 1.12; overflow: hidden; border-radius: 48% 48% 8px 8px; background: #3a261b; box-shadow: 0 18px 35px #0c060428; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y,0px)) scale(1.08); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover;  }
 .hero-seal { position: absolute; top: 52%; left: -16px; width: 111px; height: 111px; border: 1px solid #8a6a4c; outline: 5px solid var(--canvas); border-radius: 50%; background: var(--canvas); display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 6px 14px #0c060420; transform: rotate(-9deg); }
 .hero-seal span { font-size: 7px; text-transform: uppercase; letter-spacing: .09em; }
 .hero-seal em { font-family: var(--serif); font-size: 27px; line-height: 1.4; }
@@ -72,15 +72,13 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .hero-footnote a span { font-size: 19px; }
 .about-visual { position: relative; margin-right: 22px; padding-bottom: 26px; }
 .about-photo { aspect-ratio: 4 / 4.4; overflow: hidden; border-radius: 7px; }
-.about-photo img { width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--parallax-y,0px)) scale(1.07); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover;  }
 .about-note { position: absolute; bottom: 0; right: -22px; padding: 21px 25px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 25px #0c060420; }
 .about-note .eyebrow { font-size: 7px; }
 .about-note p { font-family: var(--serif); font-size: var(--fs-subtitle); line-height: 1.1; margin-top: 10px; }
 /* What we do, and the contact cards and their desk: see stage.css. How the page steps through them: pager.css. */
 .contact-note { text-align: center; max-width: 420px; margin: 24px auto 0; font-size: 12px; color: #d8c3a7; }
 /* Content stays visible without JavaScript or when motion is disabled. */
-.motion-enabled [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
-.motion-enabled [data-reveal].is-visible { opacity: 1; transform: none; }
 
 /* Sculpted ivory: raised surfaces share a light source, controls press inward. */
 :root { --soft-raised: 0 18px 36px -18px #0c0604b3, 0 2px 6px #0c060440; --soft-inset: inset 0 2px 6px #0c060499, inset 0 -1px 0 #ffffff0a; }
@@ -94,12 +92,12 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .button-dark:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .button:active { transform: translateY(0); box-shadow: 0 6px 14px -10px #0c0604e6; }
 .hero-visual { perspective: 1000px; }
-.hero-visual .hero-photo { padding: 9px; background: var(--canvas); box-shadow: 0 14px 30px -12px #0c06048d, inset 0 1px 0 #ffffff1f; transform: rotateY(var(--hero-turn,0deg)); }
-.hero-photo img { border-radius: inherit; transform: translateY(var(--parallax-y,0px)) scale(var(--photo-scale,1.14)); }
-.hero-seal { box-shadow: 0 7px 16px -6px #0c06048b, inset 0 1px 0 #ffffff1f, inset 0 -3px 6px #0c0604a6; transform: translateY(var(--seal-y,0px)) rotate(-9deg); }
-.photo-note { background: var(--canvas); border-radius: 12px; box-shadow: 0 7px 18px -7px #0c060441, inset 0 1px 0 #ffffff1f; transform: translateY(var(--caption-y,0px)); }
+.hero-visual .hero-photo { padding: 9px; background: var(--canvas); box-shadow: 0 14px 30px -12px #0c06048d, inset 0 1px 0 #ffffff1f; }
+.hero-photo img { border-radius: inherit; transform: scale(1.14); }
+.hero-seal { box-shadow: 0 7px 16px -6px #0c06048b, inset 0 1px 0 #ffffff1f, inset 0 -3px 6px #0c0604a6; transform: rotate(-9deg); }
+.photo-note { background: var(--canvas); border-radius: 12px; box-shadow: 0 7px 18px -7px #0c060441, inset 0 1px 0 #ffffff1f; }
 .about-visual .about-photo { padding: 9px; border-radius: 24px; background: var(--canvas); box-shadow: var(--soft-raised), inset 0 1px 0 #ffffff1f; }
-.about-photo img { border-radius: 16px; transform: translateY(var(--parallax-y,0px)) scale(var(--photo-scale,1.14)); }
+.about-photo img { border-radius: 16px; transform: scale(1.14); }
 .about-note { border: 1px solid #ffffff0f; border-radius: 18px; background: var(--canvas); box-shadow: 0 8px 20px -8px #0c060441, inset 0 1px 0 #ffffff1f; }
 
 /* Native, scroll-driven choreography works with a finger or a wheel. */
@@ -172,7 +170,6 @@ nav a { padding: 11px 4px; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .motion-enabled [data-reveal] { opacity: 1; transform: none; }
     .hero-photo img, .about-photo img { transform: scale(1.1); }
     .hero-seal { transform: rotate(-9deg); }
     .button:hover, .text-link:hover span { transform: none; }
