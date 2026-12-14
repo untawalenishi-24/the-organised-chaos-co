@@ -30,10 +30,10 @@
     document.addEventListener('hairline:ready', event => { if (event.detail === 'crew') window.hairlineFigures.crew.go(chosen); });
     if (reduced.matches || !('IntersectionObserver' in window)) { show(items.length - 1); return; }
     show(0);
-    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        watcher.disconnect();
+    let begun = false;
+    whenSeen(stage.querySelector('.grow-canvas'), .5, () => {
+        if (begun) return;
+        begun = true;
         timer = setTimeout(() => play(1), PAUSE * .6);
-    }), { threshold: .5 });
-    watcher.observe(stage.querySelector('.grow-canvas'));
+    });
 })();

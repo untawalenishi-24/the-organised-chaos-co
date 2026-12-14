@@ -22,7 +22,8 @@
         return element;
     };
     // Behind the whole page, straight on the surface: words, cards and drawings all stay on top.
-    const dotLayer = make('cursor-dots', document.body);
+    const field = make('cursor-field', document.body);
+    const dotLayer = make('cursor-dots', field);
     const pattern = make('cursor-dots-pattern', dotLayer);
 
     let x = -SIZE;
@@ -36,14 +37,14 @@
 
     const mod = (value, base) => ((value % base) + base) % base;
 
+    // Everything is placed in the page, not on the screen, so the browser carries the dots along
+    // with the surface when it scrolls and they can never slip against it.
     function frame() {
         pending = false;
-        const left = x - HALF;
-        const top = y - HALF;
+        const left = x + scrollX - HALF;
+        const top = y + scrollY - HALF;
         dotLayer.style.transform = `translate3d(${left}px, ${top}px, 0)`;
-        const offsetX = mod(gridX - scrollX - left, TILE) - TILE;
-        const offsetY = mod(-scrollY - top, TILE) - TILE;
-        pattern.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+        pattern.style.transform = `translate3d(${mod(gridX - left, TILE) - TILE}px, ${mod(-top, TILE) - TILE}px, 0)`;
     }
     function schedule() {
         if (pending) return;
