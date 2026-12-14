@@ -420,6 +420,8 @@
         // Travel to the step nearest a scroll position.
         reach(y) { if (stops.length) go(nearest(y)); },
         step,
+        // Travel to the step an element lives on.
+        show(element) { const index = pager.active && stops.length ? find(element) : -1; if (index >= 0) go(index); return index >= 0; },
     };
 
     let width = innerWidth;

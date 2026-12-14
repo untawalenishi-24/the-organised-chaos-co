@@ -1,0 +1,62 @@
+/* The guide: a button in the corner and the conversation it opens. While it shows a part of the page it
+   folds down to its last reply, so the page has the screen. */
+.guide-button { position: fixed; z-index: 30; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border: 1px solid #c9a36b66; border-radius: 999px; background: #36241a; box-shadow: 0 14px 26px -12px #0c0604e6, inset 0 1px 0 #ffffff14; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity .3s, transform .4s cubic-bezier(.16,1,.3,1), border-color .3s, visibility 0s; }
+.guide-button:hover { border-color: var(--gold); transform: translateY(-1px); }
+.guide-button svg, .guide button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.guide-button svg { color: var(--gold); }
+.guide-button.is-away, .guide-button.is-open { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+
+.guide { position: fixed; z-index: 31; right: 20px; bottom: 20px; display: flex; flex-direction: column; width: min(384px, calc(100vw - 24px)); height: min(580px, 100svh - 128px); border: 1px solid #f3e6d326; border-radius: 18px; background: #302017; box-shadow: 0 30px 60px -20px #0c0604, 0 0 0 1px #0c060440, inset 0 1px 0 #ffffff12; overflow: hidden; opacity: 0; transform: translateY(14px); transition: opacity .25s, transform .45s cubic-bezier(.16,1,.3,1), height .45s cubic-bezier(.16,1,.3,1); overscroll-behavior: contain; }
+.guide[hidden] { display: none; }
+.guide.is-open { opacity: 1; transform: none; }
+.guide.is-compact { height: min(336px, 46svh); }
+.guide-head { display: flex; align-items: center; gap: 2px; flex: none; padding: 10px 8px 10px 20px; border-bottom: 1px solid var(--line); }
+.guide-head h2 { flex: 1; font-size: 23px; line-height: 1.2; letter-spacing: -.01em; }
+.guide-head button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: color .2s; }
+.guide-head button[hidden] { display: none; }
+.guide-head button:hover { color: var(--ink); }
+.guide-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 20px; scrollbar-width: thin; scrollbar-color: #c2a98b55 transparent; font-size: 15px; line-height: 1.6; touch-action: pan-y; }
+.guide-log:focus-visible { outline-offset: -3px; }
+.guide-you { width: fit-content; max-width: 86%; margin: 18px 0 12px auto; padding: 8px 14px; border-radius: 14px 14px 4px 14px; background: #4a3325; overflow-wrap: anywhere; }
+.guide-turn { animation: guide-in .5s cubic-bezier(.16,1,.3,1) both; }
+.guide-turn + .guide-turn { margin-top: 18px; }
+.guide-says { color: var(--ink); overflow-wrap: break-word; }
+.guide-says a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.guide-offers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.guide-offer { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 15px; border: 1px solid #c9a36b59; border-radius: 20px; background: none; font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; transition: border-color .2s, background .2s; }
+.guide-offer:hover { border-color: var(--gold); background: #c9a36b1a; }
+.guide-offer.is-main { border-color: var(--ink); background: var(--ink); color: var(--canvas); font-weight: 500; }
+.guide :focus-visible, .guide-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.guide-review { margin: 12px 0 0; border-top: 1px solid var(--line); }
+.guide-review div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.guide-review dt { color: var(--muted); }
+.guide-review dd { margin: 0; overflow-wrap: anywhere; }
+.guide-wait { display: flex; gap: 6px; margin-top: 16px; }
+.guide-wait span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: guide-wait 1.1s infinite alternate ease-in-out; }
+.guide-wait span:nth-child(2) { animation-delay: .2s; }
+.guide-wait span:nth-child(3) { animation-delay: .4s; }
+.guide-form { position: relative; display: flex; gap: 8px; flex: none; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.guide-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.guide-form input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 16px; border: 1px solid #f3e6d32e; border-radius: 23px; background: #241710; color: var(--ink); font: inherit; font-size: 16px; }
+.guide-form input::placeholder { color: #b59c7f; opacity: 1; }
+.guide-form button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--ink); color: var(--canvas); cursor: pointer; }
+
+/* The item an answer is about. */
+.guide-mark { outline: 1px solid transparent; animation: guide-mark 5s .5s ease-in-out both; }
+@keyframes guide-mark { 0%, 100% { outline: 1px solid transparent; outline-offset: 22px; } 14%, 80% { outline: 1px solid var(--gold); outline-offset: 10px; } }
+@keyframes guide-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes guide-wait { from { opacity: .25; } }
+
+@media (max-width: 599px) {
+    .guide-button { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); min-height: 46px; }
+    .guide { right: 8px; left: 8px; bottom: calc(8px + var(--keys, 0px)); width: auto; height: min(560px, var(--view, 100svh) - 84px); }
+    .guide.is-compact { height: min(300px, 44svh, var(--view, 100svh) - 84px); }
+    .guide-head { padding: 4px 4px 4px 18px; }
+    .guide-head h2 { font-size: 21px; }
+    .guide-log { padding: 14px 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .guide, .guide-button, .guide-turn, .guide-wait span { transition: none; animation: none; }
+    .guide-mark { animation: none; outline: 1px solid var(--gold); outline-offset: 10px; }
+}
+@media print { .guide, .guide-button { display: none; } }

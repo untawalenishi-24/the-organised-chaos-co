@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site-guide",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "vars": {
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "ORIGINS": "https://theorganisedchaosco.com https://www.theorganisedchaosco.com",
+    "PER_DAY": 300
+  },
+  "ratelimits": [{ "name": "VISITOR", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "DAY", "class_name": "Day" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Day"] }],
+  "observability": { "enabled": false }
+}
