@@ -15,11 +15,9 @@ html { scrollbar-width: thin; scrollbar-color: #7a5c45 #2b1b13; }
     .is-paged .clarity-journey { padding-block: 0; }
     .is-paged .journey-stage { min-height: calc(100svh - var(--header-height)); align-content: center; }
     .is-paged .screen, .is-paged .process { display: grid; align-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 24px; }
-    .is-paged .contact-intro, .is-paged .enquiry, .is-paged .contact-board { min-height: calc(100svh - var(--header-height)); align-content: center; padding-block: 24px; }
-    .is-paged .contact-board { display: grid; }
+    .is-paged .contact-intro, .is-paged .enquiry { min-height: calc(100svh - var(--header-height)); align-content: center; padding-block: 24px; }
     /* The last section leaves room for the footer when both fit on one screen. */
     .is-paged main > .is-closing { min-height: calc(100svh - var(--header-height) - var(--footer-height, 0px)); padding-block: 12px; }
-    .is-paged .contact-board .contact-details { margin-top: 0; }
 }
 
 /* ------------------------------------------------------------------
