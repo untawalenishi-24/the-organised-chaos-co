@@ -46,10 +46,10 @@ function findTime(text, slots) {
     return minutes(sorted[0]) === wanted ? { exact: sorted[0] } : { exact: null, some: sorted.slice(0, 3).sort((a, b) => a - b) };
 }
 
-export function createBooking({ el, figures, say, pause, email, calendar, notes, done, after }) {
+export function createBooking({ el, figures, say, hint, pause, email, calendar, notes, done, after }) {
     const call = { day: null, slot: null, part: '', name: '', email: '', company: '', about: '' };
     let step = '', days = [], live = false, over = false, sending = false;
-    const finish = () => { over = true; done(); };
+    const finish = () => { over = true; hint(); done(); };
     const skip = run => ({ label: 'Skip this', run });
 
     // The next working days, for when there is no calendar to ask.
@@ -91,37 +91,42 @@ export function createBooking({ el, figures, say, pause, email, calendar, notes,
     }
     function askDay(text = 'Which day suits you?') {
         step = 'day';
+        hint('Pick a day, or type one');
         say(text, days.slice(0, 5).map(item => ({ label: item.short, run: () => pickDay(item) })));
     }
     function pickDay(item) { call.day = item; askTime(); }
     function askTime(some = null, text = '') {
         step = 'time';
+        hint('Pick a time, or type one');
         if (!live) { say(`${call.day.long}. What time of day is best?`, PARTS.map(part => ({ label: part, run: () => { call.part = part.toLowerCase(); askName(); } }))); return; }
         const list = some?.length ? some : call.day.slots;
         // Too many to show at once: spread evenly over the day. Any other can still be typed.
         const shown = list.length <= 8 ? list : Array.from({ length: 8 }, (_, index) => list[Math.round(index * (list.length - 1) / 7)]);
-        say(text || `These times are free on ${call.day.long}, in ${zoneName}.`, [...shown.map(slot => ({ label: clock(slot), run: () => { call.slot = slot; askName(); } })), { label: 'Another day', run: () => askDay() }]);
+        say(text || `What time suits you on ${call.day.long}? These are free (${zoneName}).`, [...shown.map(slot => ({ label: clock(slot), run: () => { call.slot = slot; askName(); } })), { label: 'Another day', run: () => askDay() }]);
     }
     function askName() {
         if (call.name) { review(); return; }
         step = 'name';
-        say(`${live ? `${clock(call.slot)} on ${call.day.long} it is.` : 'Good.'} What’s your name?`);
+        hint('Your name');
+        say(`${live ? `${clock(call.slot)} on ${call.day.long}.` : 'Good.'} What’s your name?`);
     }
-    function askEmail(text = `Thank you, ${call.name.split(' ')[0]}. Where should the invitation go?`) { step = 'email'; say(text); }
-    function askCompany() { step = 'company'; say('And your company?', [skip(askAbout)]); }
+    function askEmail(text = `Thanks, ${call.name.split(' ')[0]}. What’s your email address? We’ll send the calendar invitation and video link there.`) { step = 'email'; hint('Your email address', 'email'); say(text); }
+    function askCompany() { step = 'company'; hint('Your company’s name'); say('What’s your company called?', [skip(askAbout)]); }
     function askAbout() {
         step = 'about';
+        hint('What the call is about');
         const guess = notes.needs.slice(0, 4).join(', ');
-        say('What would you like to talk about? A few words are enough. Please leave out personal details about employees.', [...(guess ? [{ label: guess, run: () => { call.about = guess; review(); } }] : []), skip(review)]);
+        say('What would you like to talk about on the call? A few words are enough. Please leave out personal details about employees.', [...(guess ? [{ label: guess, run: () => { call.about = guess; review(); } }] : []), skip(review)]);
     }
     function review(text = '') {
         step = 'review';
-        const rows = [['When', live ? `${call.day.long}, ${clock(call.slot)}, ${zoneName}` : `${call.day.long}, ${call.part}`], ['Name', call.name], live && ['Invitation to', call.email], call.company && ['Company', call.company], notes.size && ['Team', `${notes.size} people`], call.about && ['About', call.about]].filter(Boolean);
+        hint();
+        const rows = [['When', live ? `${call.day.long}, ${clock(call.slot)}, ${zoneName}` : `${call.day.long}, ${call.part}`], ['Name', call.name], live && ['Email', call.email], call.company && ['Company', call.company], notes.size && ['Team', `${notes.size} people`], call.about && ['About', call.about]].filter(Boolean);
         const list = el('dl', 'guide-review');
-        rows.forEach(([name, value]) => { const row = el('div'); row.append(el('dt', '', name), name === 'Invitation to' ? el('dd', '', value) : figures(el('dd'), value)); list.append(row); });
+        rows.forEach(([name, value]) => { const row = el('div'); row.append(el('dt', '', name), name === 'Email' ? el('dd', '', value) : figures(el('dd'), value)); list.append(row); });
         const change = { label: 'Change the time', run: () => askDay() };
         const leave = { label: 'Cancel', run: () => { finish(); say('No problem, nothing was booked.', after()); } };
-        if (live) { say(text || 'Here’s what I have. Shall I book it?', [{ label: 'Confirm the call', main: true, run: confirm }, change, leave], list); return; }
+        if (live) { say(text || 'Is everything right? Press Confirm the call to book it.', [{ label: 'Confirm the call', main: true, run: confirm }, change, leave], list); return; }
         const subject = encodeURIComponent(`Discovery call request from ${call.name}`);
         const body = encodeURIComponent(`Hello,\r\n\r\nI’d like to book a discovery call.\r\n\r\n${rows.map(([name, value]) => `${name}: ${value}`).join('\r\n')}\r\n`);
         const sent = () => { finish(); say('Your email should be open now. Send it, and the call is confirmed once we reply.', after()); };
@@ -151,7 +156,7 @@ export function createBooking({ el, figures, say, pause, email, calendar, notes,
         if (/not available|no longer|already (has|booked|been)|conflict|unavailable|past/i.test(reason)) {
             try { days = await slots(); } catch { /* keep the list */ }
             call.slot = null;
-            if (days.length) { askDay('That time has just gone. Which other day suits you?'); return; }
+            if (days.length) { askDay('Someone has just taken that time. Which day suits you?'); return; }
         }
         finish();
         // Never claim a booking that may not have happened.
@@ -185,14 +190,14 @@ export function createBooking({ el, figures, say, pause, email, calendar, notes,
         if (asks) return false;
         if (step === 'name') {
             const name = clean(text.replace(/^(hi|hello)[, ]+/i, '').replace(/^(my name is|my names|i am|i['’]?m|it['’]?s|this is|name is)\s+/i, ''), 60);
-            if (!/\p{L}/u.test(name) || /https?:|www\.|@/.test(name)) { say('I didn’t catch a name there. What should we call you?'); return true; }
+            if (!/\p{L}/u.test(name) || /https?:|www\.|@/.test(name)) { say('I need a name for the booking. What’s your name?'); return true; }
             call.name = name;
             if (live) askEmail(); else askCompany();
             return true;
         }
         if (step === 'email') {
             const found = text.match(/[^\s<>,;:"]+@[^\s<>,;:"]+/)?.[0].replace(/[.)]+$/, '') || '';
-            if (!EMAIL.test(found)) { askEmail('That doesn’t look like a full email address. Could you check it?'); return true; }
+            if (!EMAIL.test(found)) { askEmail('That email address looks incomplete. Please type it again, like name@company.com.'); return true; }
             call.email = found;
             askCompany();
             return true;
@@ -203,7 +208,7 @@ export function createBooking({ el, figures, say, pause, email, calendar, notes,
     }
     function again(lost = false) {
         const first = lost ? 'I didn’t follow that. ' : 'Back to your call. ';
-        ({ day: () => askDay(`${first}Which day suits you?`), time: () => askTime(null, live ? `${first}These times are free on ${call.day.long}.` : ''), name: () => say(`${first}What’s your name?`), email: () => askEmail(`${first}Which email address should the invitation go to?`), company: askCompany, about: askAbout, review: () => review(`${first}Here’s what I have.`) })[step]?.();
+        ({ day: () => askDay(`${first}Which day suits you?`), time: () => askTime(null, live ? `${first}These times are free on ${call.day.long}.` : ''), name: () => say(`${first}What’s your name?`), email: () => askEmail(`${first}What’s your email address?`), company: askCompany, about: askAbout, review: () => review(`${first}Here’s what I have.`) })[step]?.();
     }
     return { begin, take, again, canStop: () => step === 'review' || step === 'day' };
 }

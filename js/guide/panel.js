@@ -106,6 +106,12 @@ export function createPanel({ button, services, email, brain: { createBrain, int
         add(group);
         memory.offers = offers;
     }
+    // The box says what it is waiting for, and phones show the keyboard that suits it.
+    function hint(text = 'Ask a question', mode = 'text') {
+        input.placeholder = text;
+        input.inputMode = mode;
+        input.autocapitalize = mode === 'email' ? 'none' : 'sentences';
+    }
     function pause(on) {
         log.querySelector('.guide-wait')?.remove();
         panel.setAttribute('aria-busy', String(on));
@@ -157,7 +163,7 @@ export function createPanel({ button, services, email, brain: { createBrain, int
     function book() {
         memory.tour = -1;
         compact(false);
-        booking = createBooking({ el, figures, say, pause, email, calendar: services.calendar, notes: { needs: [...memory.needs], size: memory.size }, done: () => { booking = null; }, after: () => offersFor(['process', 'services']) });
+        booking = createBooking({ el, figures, say, hint, pause, email, calendar: services.calendar, notes: { needs: [...memory.needs], size: memory.size }, done: () => { booking = null; }, after: () => offersFor(['process', 'services']) });
         booking.begin();
     }
 
@@ -205,7 +211,7 @@ export function createPanel({ button, services, email, brain: { createBrain, int
 
         // In the middle of booking, an answer is an answer; a clear question still gets its reply.
         if (booking) {
-            if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; say('No problem, nothing was booked.', offersFor(['services', 'price', 'book'])); return; }
+            if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; hint(); say('No problem, nothing was booked.', offersFor(['services', 'price', 'book'])); return; }
             if (wish === 'tricks' || wish === 'rude') { say(TALK[wish]); booking.again(); return; }
             if (booking.take(text, wish)) return;
             const aside = brain.answer(text);
