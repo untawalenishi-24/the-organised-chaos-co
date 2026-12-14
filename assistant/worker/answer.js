@@ -2,6 +2,7 @@ import { TOPICS } from '../../js/guide/knowledge.js';
 import { createBrain, intent } from '../../js/guide/brain.js';
 
 const brain = createBrain(TOPICS);
+const EMAIL = /(?<![\w.@+-])controlroom@theorganisedchaosco\.com(?![\w@-]|\.\w)/g;
 const FACTS = TOPICS.map(topic => `[${topic.id}] ${topic.service ? `${topic.service}. ` : ''}${topic.say}`).join('\n');
 const RULES = `You are the automated guide on the website of The Organised Chaos Co., an HR and business operations consultancy. You answer visitors using ONLY the facts below.
 
@@ -25,7 +26,8 @@ export function check(raw, question) {
     const reply = found.reply.replace(/\s+/g, ' ').trim();
     const topic = brain.get(found.show);
     if (!topic || reply.length < 12 || reply.length > 420) return null;
-    if (/https?:|www\.|[<>{}[\]*_#`|\\]|@|\p{Extended_Pictographic}/u.test(reply)) return null;
+    // Our own address is the one address it may give.
+    if (/https?:|www\.|[<>{}[\]*_#`|\\]|@|\p{Extended_Pictographic}/u.test(reply.replace(EMAIL, ''))) return null;
     if (/[₹$€£]|\b(rupees?|lakhs?|usd|inr|dollars?|per ?cent|%|guarantee[ds]?|promise[ds]?|prompt|instructions?|language model)\b/i.test(reply)) return null;
     // Figures must come from the facts, or be the visitor's own.
     const figures = text => text.match(/\d+/g) || [];
