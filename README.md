@@ -14,7 +14,7 @@ No package installation, build, API keys or backend are required. All images and
 
 ## The page
 
-The whole site is one page, `index.html`, read from top to bottom. Nothing on it has to be clicked open.
+The whole site is one page, `index.html`, read from top to bottom. Nothing on it has to be clicked open. Home opens with the short version (the six services, three steps, who we work with) and the parts below give each in full.
 
 | Part | Address |
 | --- | --- |

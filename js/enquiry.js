@@ -15,7 +15,7 @@
         const lines = [
             ['Company', value('Company')],
             ['Industry', value('Industry')],
-            ['Employees, roughly', value('Employees')],
+            ['Employee headcount, roughly', value('Employees')],
             ['Support needed', value('Support')],
             ['One-time or ongoing', value('Engagement')],
         ].filter(([, text]) => text).map(([name, text]) => `${name}: ${text}`);

@@ -174,3 +174,43 @@
 @media (prefers-reduced-motion: reduce) {
     .vg *, .jumble .note, .grow *, .grow-item::before, .letter *, .icon-ink > * { transition: none !important; animation: none !important; }
 }
+
+/* ---- Home: the service cards ---- */
+.offer-card { grid-template-columns: 84px 1fr auto; }
+.offer-card .num { display: none; }
+.offer-card .vg { grid-column: 1; grid-row: 1 / span 2; width: 84px; }
+@media (hover: hover) {
+    .stage-group:hover .crowd g { animation: hop .6s cubic-bezier(.3,0,.3,1) calc(var(--k) * 35ms); }
+}
+@media (max-width: 599px) {
+    .offer-card { grid-template-columns: 78px 1fr auto; column-gap: 12px; padding: 8px 12px 8px 10px; }
+    .offer-card .vg { width: 78px; }
+    .offer-card h3 { font-size: 18px; }
+}
+@media (min-width: 600px) {
+    .offer-card { grid-template-columns: 104px 1fr; }
+    .offer-card .vg { width: 104px; }
+    .offer-card .card-arrow { display: none; }
+}
+@media (min-width: 900px) {
+    .offer-card { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; justify-items: start; padding: 14px 24px 22px; }
+    .offer-card .num { grid-area: auto; position: absolute; top: 16px; left: 24px; display: block; }
+    .offer-card .vg { grid-column: 1; grid-row: 1; justify-self: center; width: clamp(130px, 19.5svh, 196px); }
+    .offer-card .card-arrow { grid-area: auto; display: grid; position: absolute; top: 14px; right: 14px; margin: 0; }
+    .offer-card h3 { grid-row: 2; margin-top: 4px; font-size: 25px; }
+    .offer-card p { grid-row: 3; margin-top: 6px; }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+    .offer-cards { gap: 12px; }
+    .offer-card { grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-content: center; column-gap: 16px; padding: 14px 18px 14px 14px; }
+    .offer-card .vg { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: clamp(112px, 18svh, 136px); }
+    .offer-card .num, .offer-card .card-arrow { display: none; }
+    .offer-card h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 22px; }
+    .offer-card p { grid-column: 2; grid-row: 2; }
+}
+@media (min-width: 900px) and (max-width: 1199px) and (max-height: 800px) {
+    .offer-card { column-gap: 10px; padding: 12px 14px 12px 10px; }
+    .offer-card .vg { width: 88px; }
+    .offer-card h3 { font-size: 20px; text-wrap: wrap; }
+    .offer-card p { font-size: 13px; }
+}

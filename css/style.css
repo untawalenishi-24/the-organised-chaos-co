@@ -108,7 +108,7 @@ nav a { padding: 11px 4px; font-size: 13px; }
 .journey-copy { text-align: center; }
 .journey-copy .eyebrow { font-size: 9px; }
 .journey-copy h2 { font-size: var(--fs-title); margin-top: 17px; }
-.journey-copy > p:last-child { max-width: 340px; margin: 20px auto 0; color: #d8c3a7; font-size: 13px; }
+.journey-copy > p:not(.eyebrow) { max-width: 340px; margin: 20px auto 0; color: #d8c3a7; font-size: 13px; }
 .clarity-orbit { position: relative; isolation: isolate; container-type: inline-size; overflow: clip; overflow-clip-margin: 10px; width: min(100%,370px,42svh); aspect-ratio: 1 / 1; margin-inline: auto; }
 .orbit-core { position: absolute; top: 50%; left: 50%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--canvas); box-shadow: 0 16px 32px -20px #0c0604e6, inset 0 0 0 1px #f3e6d314; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transform: translate(-50%,calc(-50% + var(--core-y,0px))) scale(var(--core-scale,1)); }
 .orbit-core em { font-family: var(--serif); font-size: 28px; font-size: 8cqw; line-height: 1; text-shadow: none; }
@@ -127,7 +127,7 @@ nav a { padding: 11px 4px; font-size: 13px; }
 @media (min-width: 900px) {
     .journey-stage { grid-template-columns: 1fr 1fr; column-gap: 70px; }
     .journey-copy { text-align: left; align-self: center; }
-    .journey-copy > p:last-child { margin-left: 0; font-size: 14px; }
+    .journey-copy > p:not(.eyebrow) { margin-left: 0; font-size: 14px; }
     .clarity-orbit { width: min(100%,490px); }
     .journey-copy { align-self: end; }
     .clarity-orbit { grid-area: 1 / 2 / span 2; }
