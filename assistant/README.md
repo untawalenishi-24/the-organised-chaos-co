@@ -1,6 +1,6 @@
 # The guide
 
-The Ask us button opens a chat that answers questions from the website's own content, takes the visitor to the section it is talking about, gives a short tour, and books discovery calls.
+The Ask us button opens a chat that answers questions from the website's own content, takes the visitor to the section it is talking about, gives a short tour, and books introductory calls.
 
 It works in three parts, all connected. If the third is unreachable or over its daily limit, the first two carry on without it.
 

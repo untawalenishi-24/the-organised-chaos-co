@@ -125,7 +125,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
 
     // ---- What can be offered, and done ----
     const ACTIONS = {
-        book: { label: 'Book a discovery call', run: () => book() },
+        book: { label: 'Book a call', run: () => book() },
         tour: { label: 'Walk me through the page', run: () => tour(0) },
         write: { label: 'Write to us', href: `mailto:${email}` },
     };
@@ -147,16 +147,16 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         memory.misses = 0;
         topics.forEach(remember);
         const names = topics.map(topic => topic.service);
-        say(`${lead}That touches ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. They can be combined into one engagement, and we’d start with whatever needs attention first.`, [...topics.map(topic => offer(topic.id)), ACTIONS.book].slice(0, 4));
+        say(`${lead}That touches ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. They can be combined into one engagement, and we’d start with whatever needs attention first.`, [...topics.map(topic => offer(topic.id)), offer('contact')].slice(0, 4));
         travel({ at: '#services' });
     }
     function tour(index) {
         if (index < 0) index = 0;
-        if (index >= TOUR.length) { memory.tour = -1; say('That was the last stop. What would you like to know more about?', offersFor(['services', 'price', 'book'])); return; }
+        if (index >= TOUR.length) { memory.tour = -1; say('That was the last stop. What would you like to know more about?', offersFor(['services', 'price', 'contact'])); return; }
         const [at, text] = TOUR[index];
         memory.tour = index;
         const last = index === TOUR.length - 1;
-        say(text, last ? offersFor(['book', 'price', 'services']) : [{ label: 'Next', main: true, silent: true, run: () => tour(index + 1) }, ...(index ? [{ label: 'Back', silent: true, run: () => tour(index - 1) }] : []), { label: 'Stop here', silent: true, run: () => { memory.tour = -1; say(TALK.good, offersFor(['services', 'models', 'book'])); } }]);
+        say(text, last ? offersFor(['contact', 'price', 'services']) : [{ label: 'Next', main: true, silent: true, run: () => tour(index + 1) }, ...(index ? [{ label: 'Back', silent: true, run: () => tour(index - 1) }] : []), { label: 'Stop here', silent: true, run: () => { memory.tour = -1; say(TALK.good, offersFor(['services', 'models', 'contact'])); } }]);
         travel({ at });
         if (last) memory.tour = -1;
     }
@@ -190,15 +190,15 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         if (helped) {
             memory.misses = 0;
             if (helped.topic) remember(helped.topic);
-            const next = helped.topic ? helped.topic.next.filter(id => id !== 'book').slice(0, 2) : ['services'];
-            say(helped.reply, offersFor(helped.act ? ['book', ...next] : [...next, 'book']));
+            const next = helped.topic ? helped.topic.next.filter(id => !['book', 'contact'].includes(id)).slice(0, 2) : ['services'];
+            say(helped.reply, offersFor(helped.act ? ['book', ...next] : [...next, helped.topic?.id === 'contact' ? 'book' : 'contact']));
             if (helped.topic) travel(helped.topic);
             return;
         }
         if (result.kind === 'unsure') { say(TALK.unsure, offersFor(result.topics.map(topic => topic.id))); return; }
         memory.misses++;
         const question = `mailto:${email}?subject=${encodeURIComponent('A question from the website')}&body=${encodeURIComponent(text)}`;
-        say(TALK.lost, [{ label: 'Email us this question', href: question }, ...offersFor(memory.misses > 1 ? ['book', 'tour'] : ['services', 'price', 'book'])]);
+        say(TALK.lost, [{ label: 'Email us this question', href: question }, ...offersFor(memory.misses > 1 ? ['contact', 'tour'] : ['services', 'price', 'contact'])]);
     }
 
     function receive(text) {
@@ -211,7 +211,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
 
         // In the middle of booking, an answer is an answer; a clear question still gets its reply.
         if (booking) {
-            if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; hint(); say('No problem, nothing was booked.', offersFor(['services', 'price', 'book'])); return; }
+            if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; hint(); say('No problem, nothing was booked.', offersFor(['services', 'price', 'contact'])); return; }
             if (wish === 'tricks' || wish === 'rude') { say(TALK[wish]); booking.again(); return; }
             if (booking.take(text, wish)) return;
             const aside = brain.answer(text);
@@ -220,16 +220,16 @@ export function createPanel({ button, robot, services, email, brain: { createBra
             return;
         }
         switch (wish) {
-            case 'empty': say(TALK.unsure, offersFor(['services', 'price', 'book'])); return;
+            case 'empty': say(TALK.unsure, offersFor(['services', 'price', 'contact'])); return;
             case 'english': say(TALK.english, offersFor(['write'])); return;
             case 'tricks': say(TALK.tricks, offersFor(['services', 'price', 'process'])); return;
             case 'rude': say(TALK.rude, offersFor(['services', 'contact'])); return;
             case 'hello': say(TALK.hello, offersFor(['services', 'price', 'tour'])); return;
-            case 'thanks': say(TALK.thanks, offersFor(['book', 'tour'])); return;
+            case 'thanks': say(TALK.thanks, offersFor(['contact', 'tour'])); return;
             case 'bye': say(TALK.bye); return;
             case 'tour': tour(0); return;
             case 'book': book(); return;
-            case 'stop': memory.tour = -1; say(TALK.good, offersFor(['services', 'models', 'book'])); return;
+            case 'stop': memory.tour = -1; say(TALK.good, offersFor(['services', 'models', 'contact'])); return;
             case 'back': if (memory.tour > 0) { tour(memory.tour - 1); return; } break;
             case 'next': if (memory.tour >= 0) { tour(memory.tour + 1); return; } // falls through
             case 'more': case 'yes': {
@@ -238,7 +238,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
                 say(TALK.hello, offersFor(['services', 'price', 'tour']));
                 return;
             }
-            case 'no': case 'good': say(TALK.good, offersFor(['services', 'models', 'book'])); return;
+            case 'no': case 'good': say(TALK.good, offersFor(['services', 'models', 'contact'])); return;
             case 'show': if (memory.topic) { travel(memory.topic); return; } break;
         }
         if (text.length > LIMIT - 20) { say(TALK.long); return; }
@@ -286,7 +286,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         button.classList.add('is-open');
         button.setAttribute('aria-expanded', 'true');
         requestAnimationFrame(() => panel.classList.add('is-open'));
-        if (!log.childElementCount) say('I’m an automated guide to this site. Ask me anything about the business, or let me show you around.', offersFor(['services', 'price', 'tour', 'book']));
+        if (!log.childElementCount) say('I’m an automated guide to this site. Ask me anything about the business, or let me show you around.', offersFor(['services', 'price', 'tour', 'contact']));
         if (start === 'book') book();
         if (!touch.matches) input.focus({ preventScroll: true });
         toEnd();

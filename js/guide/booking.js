@@ -1,4 +1,4 @@
-// Arranging a discovery call, one question at a time. The free times come from Cal.com, and the call is
+// Arranging the introductory call, one question at a time. The free times come from Cal.com, and the call is
 // booked there only after the visitor has seen everything and pressed Confirm. If Cal.com cannot be
 // reached, the same answers become an email asking for the call.
 
@@ -87,7 +87,7 @@ export function createBooking({ el, figures, say, hint, pause, email, calendar, 
             pause(false);
         }
         if (!live) days = ordinary();
-        askDay(live ? `A discovery call takes ${calendar.minutes} minutes, over video. Which day suits you?` : 'Let’s set up a discovery call. I’ll put your request together and you send it by email. Which day would suit you?');
+        askDay(live ? `The introductory call takes ${calendar.minutes} minutes, over video. Which day suits you?` : 'Let’s set up an introductory call. I’ll put your request together and you send it by email. Which day would suit you?');
     }
     function askDay(text = 'Which day suits you?') {
         step = 'day';
@@ -127,8 +127,8 @@ export function createBooking({ el, figures, say, hint, pause, email, calendar, 
         const change = { label: 'Change the time', run: () => askDay() };
         const leave = { label: 'Cancel', run: () => { finish(); say('No problem, nothing was booked.', after()); } };
         if (live) { say(text || 'Is everything right? Press Confirm the call to book it.', [{ label: 'Confirm the call', main: true, run: confirm }, change, leave], list); return; }
-        const subject = encodeURIComponent(`Discovery call request from ${call.name}`);
-        const body = encodeURIComponent(`Hello,\r\n\r\nI’d like to book a discovery call.\r\n\r\n${rows.map(([name, value]) => `${name}: ${value}`).join('\r\n')}\r\n`);
+        const subject = encodeURIComponent(`Call request from ${call.name}`);
+        const body = encodeURIComponent(`Hello,\r\n\r\nI’d like to book an introductory call.\r\n\r\n${rows.map(([name, value]) => `${name}: ${value}`).join('\r\n')}\r\n`);
         const sent = () => { finish(); say('Your email should be open now. Send it, and the call is confirmed once we reply.', after()); };
         say(text || 'Here’s your request. Open it as an email and press send. The call is confirmed once we reply.', [{ label: 'Open the email', main: true, href: `mailto:${email}?subject=${subject}&body=${body}`, run: () => setTimeout(sent, 600) }, { label: 'Use Gmail instead', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`, out: true, run: () => setTimeout(sent, 600) }, change, leave], list);
     }

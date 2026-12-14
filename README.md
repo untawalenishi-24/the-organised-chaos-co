@@ -35,13 +35,13 @@ Reduced motion turns the animation off. Without JavaScript the page reads as an 
 
 ## Contact
 
-The enquiry form in Let's talk does not send anything itself. `js/enquiry.js` turns the answers into an email, which the visitor reads over and sends from their own mail app or Gmail.
+Every main button says Let's talk and goes to one place, the Let's talk section, where there are three ways to begin: email (first), the questionnaire (`#enquiry`), or a time on the calendar at `https://cal.com/nishi-untawale-yuy2ib/30min`. Call lengths and free times are set in Cal.com.
 
-Email links open a composer addressed to `controlroom@theorganisedchaosco.com`; the contact card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. The Book a discovery call buttons open `https://cal.com/nishi-untawale-yuy2ib`, where call lengths and free times are set.
+The questionnaire does not send anything itself. `js/enquiry.js` turns the answers into an email, which the visitor reads over and sends from their own mail app or Gmail. The email card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. `js/contact.js` brings the three cards in.
 
 ## The guide
 
-The Ask us button opens a chat that answers from the site's own content, shows the matching section and books discovery calls on Cal.com. See [assistant/README.md](assistant/README.md).
+The Ask us button opens a chat that answers from the site's own content, shows the matching section and books introductory calls on Cal.com. See [assistant/README.md](assistant/README.md).
 
 ## Hosting and domain
 
