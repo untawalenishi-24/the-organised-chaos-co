@@ -4,7 +4,7 @@
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text ? { textContent: text } : {});
 const LIMIT = 400;
 
-export function createPanel({ button, services, email, brain: { createBrain, intent, headcount }, knowledge: { TOPICS, TOUR, TALK }, booking: { createBooking } }) {
+export function createPanel({ button, robot, services, email, brain: { createBrain, intent, headcount }, knowledge: { TOPICS, TOUR, TALK }, booking: { createBooking } }) {
     const brain = createBrain(TOPICS);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const touch = matchMedia('(hover: none)');
@@ -14,7 +14,7 @@ export function createPanel({ button, services, email, brain: { createBrain, int
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-labelledby', 'guide-title');
     panel.innerHTML = `
-        <header class="guide-head"><h2 id="guide-title">How can we help?</h2>
+        <header class="guide-head">${robot}<h2 id="guide-title">How can we help?</h2>
             <button type="button" class="guide-fold" aria-label="Show the whole conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
             <button type="button" class="guide-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
         <div class="guide-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
