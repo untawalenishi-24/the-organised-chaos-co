@@ -39,9 +39,9 @@ Every main button says Let's talk and goes to one place, the Let's talk section,
 
 The questionnaire does not send anything itself. `js/enquiry.js` turns the answers into an email, which the visitor reads over and sends from their own mail app or Gmail. The email card also offers an Open in Gmail link and a Copy address button for visitors without a mail app. `js/contact.js` brings the three cards in.
 
-## The guide
+## Chaos Bot, the guide
 
-The Ask us button opens a chat that answers from the site's own content, shows the matching section and books introductory calls on Cal.com. See [assistant/README.md](assistant/README.md).
+The Chaos Bot button opens a chat that answers from the site's own content, shows the matching section and books introductory calls on Cal.com. See [assistant/README.md](assistant/README.md).
 
 ## Hosting and domain
 
