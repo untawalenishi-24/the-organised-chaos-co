@@ -14,7 +14,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-labelledby', 'guide-title');
     panel.innerHTML = `
-        <header class="guide-head">${robot}<h2 id="guide-title">How can we help?</h2>
+        <header class="guide-head">${robot}<div class="guide-title"><h2 id="guide-title">Chaos Bot</h2><p>At your service</p></div>
             <button type="button" class="guide-fold" aria-label="Show the whole conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
             <button type="button" class="guide-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
         <div class="guide-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
@@ -152,7 +152,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
     }
     function tour(index) {
         if (index < 0) index = 0;
-        if (index >= TOUR.length) { memory.tour = -1; say('That was the last stop. What would you like to know more about?', offersFor(['services', 'price', 'contact'])); return; }
+        if (index >= TOUR.length) { memory.tour = -1; say('And that’s the grand tour. What would you like to know more about?', offersFor(['services', 'price', 'contact'])); return; }
         const [at, text] = TOUR[index];
         memory.tour = index;
         const last = index === TOUR.length - 1;
@@ -211,7 +211,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
 
         // In the middle of booking, an answer is an answer; a clear question still gets its reply.
         if (booking) {
-            if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; hint(); say('No problem, nothing was booked.', offersFor(['services', 'price', 'contact'])); return; }
+            if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; hint(); say('No problem, nothing was booked. I’ll be right here.', offersFor(['services', 'price', 'contact'])); return; }
             if (wish === 'tricks' || wish === 'rude') { say(TALK[wish]); booking.again(); return; }
             if (booking.take(text, wish)) return;
             const aside = brain.answer(text);
@@ -286,7 +286,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         button.classList.add('is-open');
         button.setAttribute('aria-expanded', 'true');
         requestAnimationFrame(() => panel.classList.add('is-open'));
-        if (!log.childElementCount) say('I’m an automated guide to this site. Ask me anything about the business, or let me show you around.', offersFor(['services', 'price', 'tour', 'contact']));
+        if (!log.childElementCount) say('Hello, I’m Chaos Bot, the AI guide to this site. Chaos happens to be my speciality. Ask me anything about the business, or let me show you around.', offersFor(['services', 'price', 'tour', 'contact']));
         if (start === 'book') book();
         if (!touch.matches) input.focus({ preventScroll: true });
         toEnd();

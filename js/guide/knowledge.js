@@ -93,8 +93,8 @@ export const TOPICS = [
         say: 'That’s hard on everyone. We can look at what’s behind it, such as unclear roles or missing policies, and advise you on what to do. Write to us, leaving out names.', next: ['contact', 'organisational-design', 'advise'] },
     { id: 'privacy', name: 'What happens to your messages', at: '', ask: ['privacy', 'is my data safe', 'do you store my messages', 'confidential', 'gdpr', 'who can read this chat', 'is this conversation recorded', 'nda'],
         say: 'This chat isn’t saved by the site, and it’s gone when you close the page. If I can’t answer something myself, your question goes to a small AI model on Cloudflare that helps me find the answer. Please leave out anything personal about your employees. Details you give for a call go to Cal.com, our booking page, only to arrange it.', next: ['write', 'contact'] },
-    { id: 'bot', when: /\b(talking|speaking|chatting) (to|with) a (human|person|bot|robot|machine)\b|\bare you (a |an )?(real|human|person|bot|robot|ai|machine|chatgpt|automated)\b/, name: 'Who you’re talking to', at: '', ask: ['are you a bot', 'are you human', 'are you real', 'is this ai', 'chatgpt', 'am i talking to a person', 'who am i talking to', 'what are you', 'what can you do'],
-        say: 'I’m an automated guide to this site, not a person. I can answer from what’s written here, walk you through the page and help you get in touch.', next: ['tour', 'services', 'contact'] },
+    { id: 'bot', when: /\bchaos ?bot\b|\byour name\b|\b(talking|speaking|chatting) (to|with) a (human|person|bot|robot|machine)\b|\bare you (a |an )?(real|human|person|bot|robot|ai|machine|chatgpt|automated)\b/, name: 'About Chaos Bot', at: '', ask: ['are you a bot', 'are you human', 'are you real', 'is this ai', 'chatgpt', 'am i talking to a person', 'who am i talking to', 'what are you', 'what can you do', 'who is chaos bot', 'what is your name'],
+        say: 'I’m Chaos Bot, the AI guide to this site, not a person. I answer from what’s written here, show you around the page and help you get in touch with the team. The bow tie is purely professional.', next: ['tour', 'services', 'contact'] },
 ];
 
 // The walk through the page, top to bottom.
@@ -111,14 +111,14 @@ export const TOUR = [
 
 // Small talk, and the things that are not questions about the business.
 export const TALK = {
-    hello: 'Hello. Ask me anything about the business, or tell me what’s going on in yours.',
-    thanks: 'You’re welcome. Anything else you’d like to know?',
-    bye: 'Goodbye, and good luck with the chaos.',
-    good: 'Good. What would you like to look at next?',
-    rude: 'I’ll stick to being useful. Is there something about HR or your business I can help with?',
-    tricks: 'I only answer from what’s on this site, so that won’t get far with me. Ask me about the services, fees or how we work.',
-    english: 'I can only follow English for now. You can still write to us by email.',
-    lost: 'I don’t have an answer to that on this site, and I’d rather say so than guess. You can ask us directly, or try one of these.',
-    unsure: 'I’m not certain I followed. Did you mean one of these?',
-    long: 'That’s a lot to take in at once. Could you put it in a sentence or two?',
+    hello: 'Hello. Chaos Bot, at your service. Ask me anything about the business, or tell me what’s going on in yours.',
+    thanks: 'My pleasure. Anything else I can tidy up for you?',
+    bye: 'Goodbye, and may your chaos stay organised.',
+    good: 'Splendid. Where to next?',
+    rude: 'I’ll stay polite; it rather goes with the bow tie. Is there something about HR or your business I can help with?',
+    tricks: 'Nice try. I only answer from what’s on this site, so that won’t get far with me. Ask me about the services, fees or how we work.',
+    english: 'I only speak English for now, I’m afraid. You can still write to us by email.',
+    lost: 'That one’s beyond me, and I’d rather say so than guess. You can ask the team directly, or try one of these.',
+    unsure: 'I want to get this right. Did you mean one of these?',
+    long: 'That’s a lot, even for me. Could you put it in a sentence or two?',
 };
