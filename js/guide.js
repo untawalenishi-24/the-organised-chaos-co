@@ -77,8 +77,8 @@
     else arrive();
 
     let loading;
-    const load = () => loading ||= Promise.all(['panel', 'brain', 'knowledge', 'booking'].map(name => import(new URL(`guide/${name}.js${version}`, script.src))))
-        .then(([panel, brain, knowledge, booking]) => panel.createPanel({ button, robot: ROBOT, services, email: EMAIL, brain, knowledge, booking }))
+    const load = () => loading ||= Promise.all(['panel', 'brain', 'knowledge', 'booking', 'letter'].map(name => import(new URL(`guide/${name}.js${version}`, script.src))))
+        .then(([panel, brain, knowledge, booking, letter]) => panel.createPanel({ button, robot: ROBOT, services, email: EMAIL, brain, knowledge, booking, letter }))
         .catch(error => { loading = null; throw error; });
     const open = start => load().then(panel => panel.open(start)).catch(() => { location.href = `mailto:${EMAIL}`; });
     button.addEventListener('click', () => { unGreet(); open(); });

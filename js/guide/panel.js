@@ -4,7 +4,7 @@
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text ? { textContent: text } : {});
 const LIMIT = 400;
 
-export function createPanel({ button, robot, services, email, brain: { createBrain, intent, headcount }, knowledge: { TOPICS, TOUR, TALK }, booking: { createBooking } }) {
+export function createPanel({ button, robot, services, email, brain: { createBrain, intent, headcount }, knowledge: { TOPICS, TOUR, TALK }, booking: { createBooking }, letter: { createLetter } }) {
     const brain = createBrain(TOPICS);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const touch = matchMedia('(hover: none)');
@@ -29,7 +29,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
 
     // What the guide remembers, for as long as the page is open.
     const memory = { topic: null, offers: [], size: 0, needs: [], asked: [], tour: -1, misses: 0 };
-    let booking = null;
+    let booking = null, letter = null;
     let turn = 0;
 
     // ---- The page ----
@@ -93,6 +93,14 @@ export function createPanel({ button, robot, services, email, brain: { createBra
                 const node = offer.href ? Object.assign(el('a', 'guide-offer'), { href: offer.href }, offer.out ? { target: '_blank', rel: 'noopener noreferrer' } : {}) : Object.assign(el('button', 'guide-offer'), { type: 'button' });
                 node.append(label);
                 if (offer.main) node.classList.add('is-main');
+                // A choice that can be ticked and unticked, several at once, without moving on.
+                if (offer.toggle) {
+                    node.classList.add('is-toggle');
+                    node.setAttribute('aria-pressed', String(Boolean(offer.on)));
+                    node.addEventListener('click', () => { const on = node.getAttribute('aria-pressed') !== 'true'; node.setAttribute('aria-pressed', String(on)); offer.run(on); });
+                    list.append(node);
+                    return;
+                }
                 node.addEventListener('click', () => {
                     if (offer.href) { offer.run?.(); return; }
                     if (!offer.silent) heard(offer.label);
@@ -127,7 +135,8 @@ export function createPanel({ button, robot, services, email, brain: { createBra
     const ACTIONS = {
         book: { label: 'Book a call', run: () => book() },
         tour: { label: 'Walk me through the page', run: () => tour(0) },
-        write: { label: 'Write to us', href: `mailto:${email}` },
+        letter: { label: 'Help me write to you', main: true, run: () => startLetter() },
+        write: { label: 'Email us myself', href: `mailto:${email}` },
     };
     const offer = id => ACTIONS[id] || { label: brain.get(id).name, run: () => tell(brain.get(id)) };
     const offersFor = ids => ids.map(offer);
@@ -140,7 +149,9 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         memory.misses = 0;
         memory.tour = -1;
         remember(topic);
-        say(lead + topic.say, offersFor(topic.next.filter(id => id !== topic.id).slice(0, 3)));
+        // A business problem gets an offer to put it in writing there and then.
+        const next = topic.service ? ['letter', ...topic.next.filter(id => !['contact', topic.id].includes(id))] : topic.next.filter(id => id !== topic.id);
+        say(lead + topic.say, offersFor(next.slice(0, 3)).map(item => item.label === ACTIONS.letter.label && topic.service ? { ...item, label: 'Write to us about this' } : item));
         travel(topic);
     }
     function several(topics, lead) {
@@ -160,8 +171,17 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         travel({ at });
         if (last) memory.tour = -1;
     }
+    function startLetter() {
+        memory.tour = -1;
+        booking = null;
+        panel.classList.add('is-letter');
+        letter = createLetter({ el, figures, say, hint, travel, unfold: () => compact(false), notes: memory, done: () => { letter = null; panel.classList.remove('is-letter'); }, after: () => offersFor(['process', 'services']), onward: next => { letter = null; panel.classList.remove('is-letter'); if (next === 'book') book(); } });
+        letter.begin();
+    }
     function book() {
         memory.tour = -1;
+        letter = null;
+        panel.classList.remove('is-letter');
         compact(false);
         booking = createBooking({ el, figures, say, hint, pause, email, calendar: services.calendar, notes: { needs: [...memory.needs], size: memory.size }, done: () => { booking = null; }, after: () => offersFor(['process', 'services']) });
         booking.begin();
@@ -209,6 +229,17 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         const size = headcount(text);
         if (size) memory.size = size;
 
+        // In the middle of a letter, an answer is an answer; a clear question still gets its reply.
+        if (letter) {
+            if (wish === 'stop') { letter = null; panel.classList.remove('is-letter'); hint(); say('No problem, nothing was sent. What you filled in stays on the page, should you change your mind.', offersFor(['services', 'book', 'contact'])); return; }
+            if (wish === 'tricks' || wish === 'rude') { say(TALK[wish]); letter.again(); return; }
+            if (wish === 'book') { book(); return; }
+            if (letter.take(text, wish)) return;
+            const aside = brain.answer(text);
+            if (aside.kind === 'one') { say(aside.topic.say); letter.again(); return; }
+            letter.again(true);
+            return;
+        }
         // In the middle of booking, an answer is an answer; a clear question still gets its reply.
         if (booking) {
             if (wish === 'stop' || wish === 'no' && booking.canStop()) { booking = null; hint(); say('No problem, nothing was booked. I’ll be right here.', offersFor(['services', 'price', 'contact'])); return; }
@@ -229,6 +260,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
             case 'bye': say(TALK.bye); return;
             case 'tour': tour(0); return;
             case 'book': book(); return;
+            case 'letter': startLetter(); return;
             case 'stop': memory.tour = -1; say(TALK.good, offersFor(['services', 'models', 'contact'])); return;
             case 'back': if (memory.tour > 0) { tour(memory.tour - 1); return; } break;
             case 'next': if (memory.tour >= 0) { tour(memory.tour + 1); return; } // falls through
@@ -286,7 +318,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         button.classList.add('is-open');
         button.setAttribute('aria-expanded', 'true');
         requestAnimationFrame(() => panel.classList.add('is-open'));
-        if (!log.childElementCount) say('Hello, I’m Chaos Bot, the AI guide to this site. Chaos happens to be my speciality. Ask me anything about the business, or let me show you around.', offersFor(['services', 'price', 'tour', 'contact']));
+        if (!log.childElementCount) say('Hello, I’m Chaos Bot, the AI guide to this site. Chaos happens to be my speciality. Ask me anything, and I can also write your enquiry with you or book you a call.', offersFor(['services', 'letter', 'book', 'tour']).map(item => ({ ...item, main: false })));
         if (start === 'book') book();
         if (!touch.matches) input.focus({ preventScroll: true });
         toEnd();

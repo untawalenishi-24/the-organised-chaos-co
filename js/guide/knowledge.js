@@ -73,9 +73,9 @@ export const TOPICS = [
     { id: 'where', name: 'Where you work', at: '.contact-note', ask: ['where are you based', 'location', 'office address', 'do you work remotely', 'which city', 'do you work outside india', 'international clients', 'online consultancy', 'which countries', 'visit your office', 'mumbai', 'delhi', 'bangalore', 'pune', 'dubai', 'uk'],
         say: 'We’re based in India. We serve clients across the country, with online consultancy worldwide.', next: ['contact'] },
     { id: 'contact', name: 'Let’s talk', at: '#lets-talk', ask: ['contact details', 'email address', 'phone number', 'how do I reach you', 'whatsapp', 'talk to a human', 'speak to a person', 'real person', 'call you', 'get in touch', 'linkedin', 'instagram', 'send you a message'],
-        say: 'The simplest way is email: write to controlroom@theorganisedchaosco.com and a person will read it. You can also answer a short questionnaire, or pick a time for a call. There’s no phone number on the site.', next: ['write', 'enquiry', 'book'] },
+        say: 'The simplest way is email: write to controlroom@theorganisedchaosco.com and a person will read it. I can help you write it right here, or you can pick a time for a call. There’s no phone number on the site.', next: ['letter', 'book', 'write'] },
     { id: 'enquiry', name: 'The questionnaire', at: '#enquiry', ask: ['enquiry form', 'send an enquiry', 'fill in a form', 'request a proposal', 'questionnaire', 'detailed enquiry'],
-        say: 'Here’s the questionnaire. Answer what you can and leave the rest. It turns into an email, ready for you to read over and send.', next: ['book'] },
+        say: 'Here’s the questionnaire. Answer what you can and it turns into an email, ready to send. Or I can fill it in with you, one question at a time.', next: ['letter', 'book'] },
 
     // Things people ask that the site does not cover, or that the guide should not answer.
     { id: 'jobs', when: /\bare you (guys )?(currently )?(hiring|recruiting)\b|\b(looking for|need|want|get|find me) a job\b|\bjob for me\b|\bmy (cv|resume)\b|\bapply\b|\bwork (for|at) (you|your company)\b/, name: 'Working here', at: '#lets-talk', ask: ['are you hiring', 'i need a job', 'job vacancy', 'apply for a job', 'send my cv', 'resume', 'internship', 'careers', 'work for you', 'i am looking for work', 'fresher jobs'],

@@ -144,6 +144,7 @@ export function intent(raw) {
     const call = /\b(call|calls|meeting|appointment|slot|demo|consultation|chat|discovery|session|time)\b/;
     if (has(text, /\b(book|schedule|arrange|set up|setup|fix|organise|organize|reserve)\b/) && has(text, call)) return 'book';
     if (has(text, /^(book|booking|schedule)( (it|one|now))?$|\b(discovery call|have a call|get on a call|jump on a call|(can|could|shall|may) (we|i) (talk|speak|meet|call|chat)|hop on a call|talk (to|with) (you|someone|your team)|speak (to|with) (you|your team)|when are you (free|available)|are you (free|available)|your availability|meet (you|with you))\b/)) return 'book';
+    if (has(text, /\b(help me|can you|could you|will you|lets|let us|please)\b.*\b(write|draft|compose|fill)\b.*\b(emails?|letters?|messages?|enquiry|inquiry|form|questionnaire|it|to you)\b|\b(write|draft|compose|send)( (an?|the|my|our))? (email|letter|message|enquiry|inquiry)\b|\bfill (in|out)\b.*\b(form|questionnaire)\b/)) return 'letter';
     if (has(text, /^(tell me more|more (info|information|details)|explain( more)?|go deeper|what else|anything else|details)( please)?$/)) return 'more';
     if (has(text, /^(show me|where is (that|it|this)|take me there|show it)$/)) return 'show';
     return '';

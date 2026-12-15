@@ -1,6 +1,6 @@
 # Chaos Bot, the guide
 
-The Chaos Bot button opens a chat that answers questions from the website's own content, takes the visitor to the section it is talking about, gives a short tour, and books introductory calls.
+The Chaos Bot button opens a chat that answers questions from the website's own content, takes the visitor to the section it is talking about, gives a short tour, writes the visitor's enquiry with them, and books introductory calls.
 
 It works in three parts, all connected. If the third is unreachable or over its daily limit, the first two carry on without it.
 
@@ -15,6 +15,10 @@ It works in three parts, all connected. If the third is unreachable or over its 
 ## Changing what it says
 
 Every answer is written in `js/guide/knowledge.js`, with example questions and the section of the page it belongs to. When the website's copy changes, change the matching answer too. The browser never makes anything up: if nothing matches, it says so and offers an email.
+
+## Writing to us
+
+`js/guide/letter.js` asks the questionnaire's questions one at a time in the chat and fills in the real form on the page as the answers come, so the envelope beside it fills too. It offers the questionnaire's own choices as buttons, ticks what the visitor already mentioned, and asks for a name to sign with. At the end the finished email opens in the visitor's own mail app or Gmail, and they press send: the site sends nothing itself. To let it send directly, a sending service would have to be added to the Worker.
 
 ## Booking
 
