@@ -15,9 +15,8 @@
 
     // Chaos Bot's face, on the button and at the top of the conversation. css/guide.css gives it its colours.
     // The arm only shows while it waves hello.
-    const ROBOT = `<svg class="robot" viewBox="0 0 48 48" aria-hidden="true">
-        <path class="robot-arm" d="M33 41.5q7.5-1 11.5-8.5"/><circle class="robot-hand" cx="45.2" cy="31.6" r="2.6"/>
-        <g class="robot-tie"><path d="M24 40.5 15.5 36.8v7.4ZM24 40.5l8.5-3.7v7.4Z"/><circle cx="24" cy="40.5" r="2.3"/></g>
+    const ROBOT = `<svg class="robot" viewBox="0 -5 48 48" aria-hidden="true">
+        <path class="robot-arm" d="M39.5 32.5q6.5 .5 8.5-7"/><circle class="robot-hand" cx="48.4" cy="23.4" r="2.6"/>
         <g class="robot-head"><path class="robot-stem" d="M24 5v6"/><circle class="robot-trim robot-light" cx="24" cy="4.2" r="2.7"/>
             <rect class="robot-trim" x="3.5" y="17.5" width="8" height="11" rx="3"/><rect class="robot-trim" x="36.5" y="17.5" width="8" height="11" rx="3"/>
             <rect class="robot-shell" x="6.5" y="9" width="35" height="27" rx="11.5"/><rect class="robot-face" x="11" y="13.5" width="26" height="17.5" rx="8"/>
