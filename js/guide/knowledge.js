@@ -94,7 +94,7 @@ export const TOPICS = [
     { id: 'privacy', name: 'What happens to your messages', at: '', ask: ['privacy', 'is my data safe', 'do you store my messages', 'confidential', 'gdpr', 'who can read this chat', 'is this conversation recorded', 'nda'],
         say: 'This chat isn’t saved by the site, and it’s gone when you close the page. If I can’t answer something myself, your question goes to a small AI model on Cloudflare that helps me find the answer. Please leave out anything personal about your employees. Details you give for a call go to Cal.com, our booking page, only to arrange it.', next: ['write', 'contact'] },
     { id: 'bot', when: /\bchaos ?bot\b|\byour name\b|\b(talking|speaking|chatting) (to|with) a (human|person|bot|robot|machine)\b|\bare you (a |an )?(real|human|person|bot|robot|ai|machine|chatgpt|automated)\b/, name: 'About Chaos Bot', at: '', ask: ['are you a bot', 'are you human', 'are you real', 'is this ai', 'chatgpt', 'am i talking to a person', 'who am i talking to', 'what are you', 'what can you do', 'who is chaos bot', 'what is your name'],
-        say: 'I’m Chaos Bot, the AI guide to this site, not a person. I answer from what’s written here, show you around the page and help you get in touch with the team. The bow tie is purely professional.', next: ['tour', 'services', 'contact'] },
+        say: 'I’m Chaos Bot, the AI guide to this site, not a person. I answer from what’s written here, show you around the page and help you get in touch with the team. Tidying up is rather my calling.', next: ['tour', 'services', 'contact'] },
 ];
 
 // The walk through the page, top to bottom.
@@ -115,7 +115,7 @@ export const TALK = {
     thanks: 'My pleasure. Anything else I can tidy up for you?',
     bye: 'Goodbye, and may your chaos stay organised.',
     good: 'Splendid. Where to next?',
-    rude: 'I’ll stay polite; it rather goes with the bow tie. Is there something about HR or your business I can help with?',
+    rude: 'I’ll stay polite, as ever. Is there something about HR or your business I can help with?',
     tricks: 'Nice try. I only answer from what’s on this site, so that won’t get far with me. Ask me about the services, fees or how we work.',
     english: 'I only speak English for now, I’m afraid. You can still write to us by email.',
     lost: 'That one’s beyond me, and I’d rather say so than guess. You can ask the team directly, or try one of these.',

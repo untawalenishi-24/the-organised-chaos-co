@@ -19,20 +19,18 @@
 .guide button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .guide-button.is-away, .guide-button.is-open, .guide-button.is-away + .guide-hello { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
 
-/* Chaos Bot's face: cream and gold, with a bow tie. It blinks now and then, its antenna glows softly, it
+/* Chaos Bot's face: cream and gold. It blinks now and then, its antenna glows softly, it
    tips its head to a hand on the button, waves hello, and looks about while an answer is on its way. */
 .robot { flex: none; width: 34px; height: 34px; overflow: visible; }
 .robot-shell { fill: var(--ink); }
 .robot-face { fill: #241710; }
-.robot-trim, .robot-tie { fill: var(--gold); }
-.robot-tie { stroke: var(--gold); stroke-width: 1.6; stroke-linejoin: round; }
-.robot-tie circle { fill: #e2c594; stroke: none; }
+.robot-trim { fill: var(--gold); }
 .robot-stem, .robot-smile { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; }
 .robot-smile { stroke: #f0cf9a; stroke-width: 1.5; }
 .robot-eyes { fill: #f0cf9a; }
 .robot-arm { fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; }
 .robot-hand { fill: var(--gold); }
-.robot-arm, .robot-hand { opacity: 0; transform-origin: 33px 41.5px; transition: opacity .3s; }
+.robot-arm, .robot-hand { opacity: 0; transform-origin: 39.5px 32.5px; transition: opacity .3s; }
 .guide-button.is-waving .robot-arm, .guide-button.is-waving .robot-hand { opacity: 1; animation: robot-wave 2.4s ease-in-out both; }
 .guide-button.is-waving .robot-head { animation: robot-nod 2.4s ease-in-out both; }
 .robot-light { animation: robot-glow 3.2s infinite ease-in-out; }
