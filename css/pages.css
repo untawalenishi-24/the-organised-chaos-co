@@ -241,7 +241,7 @@
     .jumble p { padding: 10px 12px; font-size: 17px; }
 }
 
-/* ---- Home: the short version of what follows. Six service cards, three steps, four kinds of business ---- */
+/* ---- Home: the short version of what follows. Three discipline cards ---- */
 .card-arrow { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #241710; box-shadow: var(--soft-inset); font-size: 18px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
 .offer-cards { display: grid; gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
 .offer-card { position: relative; display: grid; grid-template-columns: auto 1fr auto; column-gap: 14px; align-items: center; height: 100%; padding: 14px 16px; border: 1px solid #f3e6d314; border-radius: 16px; background: var(--canvas); box-shadow: 0 12px 24px -14px #0c0604cc, inset 0 1px 0 #ffffff14; transition: border-color .3s, box-shadow .3s; }
@@ -260,7 +260,7 @@
 .stage-name { align-self: end; font-size: 25px; line-height: 1.12; letter-spacing: -.015em; }
 .stage-groups.is-brief .stage-name { align-self: center; grid-row: 1 / span 2; }
 @media (min-width: 600px) {
-    .offer-cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .offer-cards { gap: 14px; }
     .stage-groups { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
     .stage-group { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     .stage-groups .crowd, .stage-groups.is-brief .stage-name { grid-row: auto; }

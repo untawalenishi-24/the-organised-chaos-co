@@ -1,6 +1,6 @@
 (() => {
     'use strict';
-    // What we do: six services, each a line drawing over its words, all of it
+    // What we do: three disciplines, each a line drawing over its words, all of it
     // on the page. When a drawing comes on screen an unseen pointer plays its
     // short story once and it holds on the last picture; a hand on the drawing
     // takes over. Drawings that arrive together start one after another.

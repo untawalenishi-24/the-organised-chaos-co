@@ -6,14 +6,14 @@ const clean = (text, size) => text.replace(/[\u0000-\u001f<>]/g, ' ').replace(/\
 const SIZES = ['1 to 10', '11 to 50', '51 to 200', 'More than 200'];
 const TRADES = ['Retail', 'Hospitality', 'Technology', 'Healthcare', 'Manufacturing', 'Professional services'];
 // What the visitor asked about in the chat, matched to the questionnaire's own choices.
-const FROM_NEEDS = { 'HR foundations': 'Setting up HR from scratch', 'Payroll and administration': 'Day-to-day HR and payroll', Recruitment: 'Hiring', 'Organisational design': 'Team structure and roles', 'HR systems': 'HR software', 'People development': 'Improving what we have' };
+const FROM_NEEDS = { 'Organisational Architecture': 'Organisational structure and roles', 'Performance Architecture': 'Performance and KPIs', 'Organisational Infrastructure': 'Policies and processes' };
 const WORDS = [
-    [/\b(scratch|nothing in place|no hr|set ?up|start(ing)?|first)\b/, 'Setting up HR from scratch'],
-    [/\b(improv\w*|better|fix\w*|review|existing)\b/, 'Improving what we have'],
-    [/\b(payroll|salar\w*|day to day|admin\w*|attendance|leave)\b/, 'Day-to-day HR and payroll'],
-    [/\b(hir\w*|recruit\w*|candidates?|vacanc\w*)\b/, 'Hiring'],
-    [/\b(structure|roles?|org\w*|reporting|job descriptions?)\b/, 'Team structure and roles'],
-    [/\b(software|hris|hrms|systems?|tools?)\b/, 'HR software'],
+    [/\b(structur\w*|roles?|org\w*|reporting|hierarch\w*|job descriptions?)\b/, 'Organisational structure and roles'],
+    [/\b(grad(e|es|ing)|pay|salar\w*|compensation|bands?)\b/, 'Job grading and pay bands'],
+    [/\b(performance|kpis?|kras?|apprais\w*|reviews?|progression|development)\b/, 'Performance and KPIs'],
+    [/\b(polic\w*|process\w*|sops?|handbooks?|onboarding|lifecycle|scratch)\b/, 'Policies and processes'],
+    [/\b(software|hris|hrms|systems?|tools?)\b/, 'HR systems'],
+    [/\b(hir\w*|recruit\w*|candidates?|vacanc\w*|talent)\b/, 'Hiring'],
     [/\b(not sure|unsure|dont know|no idea)\b/, 'Not sure yet'],
 ];
 
