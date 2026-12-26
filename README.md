@@ -1,6 +1,6 @@
 # The Organised Chaos Co.
 
-A responsive, static website for HR, recruitment and business operations.
+A responsive, static website for an organisational design and performance consultancy: making organisations make sense.
 
 ## Development
 
@@ -14,22 +14,22 @@ No package installation, build, API keys or backend are required. All images and
 
 ## The page
 
-The whole site is one page, `index.html`, read from top to bottom. Nothing on it has to be clicked open. Home opens with the short version (the six services, three steps, who we work with) and the parts below give each in full.
+The whole site is one page, `index.html`, read from top to bottom. Nothing on it has to be clicked open. Home opens with the short version (the problems it solves and the three disciplines: Organisational Architecture, Performance Architecture and Organisational Infrastructure) and the parts below give each in full.
 
 | Part | Address |
 | --- | --- |
 | Home | `#home` |
 | Our story | `#our-story` |
 | What we do | `#what-we-do` |
-| How we work | `#how-we-work` |
-| Who we help | `#who-we-help` |
+| Our approach | `#how-we-work` |
+| Who we work with | `#who-we-help` |
 | Let's talk | `#lets-talk` |
 
-The header lists the parts, travels to them, and lights the one on screen (`js/site.js`). `our-story.html`, `what-we-do.html`, `how-we-work.html`, `who-we-help.html` and `lets-talk.html` hold no content: the site had six pages for a short while, and these send their old addresses to the matching part. Every CSS and JavaScript link ends in `?v=<date>-<n>`; change it whenever a stylesheet or script changes.
+The header lists the parts, travels to them, and lights the one on screen (`js/site.js`). `our-story.html`, `what-we-do.html`, `how-we-work.html`, `who-we-help.html` and `lets-talk.html` hold no content: the site had six pages for a short while, and these send their old addresses to the matching part. The cover logo's line under the name is real text (`.cover-tagline`), not part of `images/logo-cover.svg`, so it can be changed in `index.html`. Every CSS and JavaScript link ends in `?v=<date>-<n>`; change it whenever a stylesheet or script changes.
 
 The page scrolls the ordinary way: the browser moves it and nothing holds it or pulls it back. `js/pager.js` only knows where each screen of the page is. A section marked `data-stop` is a screen; a section taller than the window uses the `data-stop` parts inside it. Links and the menu travel to these, drawings wait until the page has slowed down before they start, and a wheel or trackpad that stops within a tenth of a screen of the next one is eased onto it, always onwards. `css/pages.css` holds the styles for most sections, and the rest of `css/` covers the header, the drawings and the process map.
 
-Each of the six service drawings is its own file in `js/`; `js/stage.js` plays each one's short story when it comes on screen. The small drawings on the cards are plain SVG in the page, each drawn in its finished state. `js/scenes.js` sets them back to their first state before they are seen and lets them go when they are; `css/scenes.css` does the moving. The larger scenes have their own scripts: `js/crew.js` and `js/who.js` (a business growing, in Who we help) and `js/drift.js` (loose pieces filing into rows, in Our story). They only run while they are on screen.
+Each of the three discipline drawings is its own file in `js/` (`chart.js`, `route.js`, `belt.js`); `js/stage.js` plays each one's short story when it comes on screen. The small drawings on the cards are plain SVG in the page, each drawn in its finished state. `js/scenes.js` sets them back to their first state before they are seen and lets them go when they are; `css/scenes.css` does the moving. The six steps of Our approach are a process map (`js/process.js`). The larger scenes have their own scripts: `js/crew.js` and `js/who.js` (a business growing, in Who we help) and `js/drift.js` (loose pieces filing into rows, in Our story). They only run while they are on screen.
 
 Reduced motion turns the animation off. Without JavaScript the page reads as an ordinary document.
 

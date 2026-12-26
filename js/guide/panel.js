@@ -278,7 +278,7 @@ export function createPanel({ button, robot, services, email, brain: { createBra
         const result = brain.answer(text);
         if (result.kind === 'one') { tell(result.topic, lead); return; }
         if (result.kind === 'several') { several(result.topics, lead); return; }
-        if (size && result.kind === 'none') { say(`${lead}What’s taking up most of your time with them?`, offersFor(['hr-foundations', 'payroll', 'recruitment', 'people-development'])); return; }
+        if (size && result.kind === 'none') { say(`${lead}What’s taking up most of your time with them?`, offersFor(['organisational-architecture', 'performance-architecture', 'organisational-infrastructure', 'hiring'])); return; }
         unsure(text, result, mine);
     }
 

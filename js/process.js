@@ -1,6 +1,6 @@
 (() => {
     'use strict';
-    // A process map (Home and How we work). When the map is on screen it plays by itself:
+    // A process map (Our approach). When the map is on screen it plays by itself:
     // on desktop the tiles settle into their notches, then a gold bead travels
     // the line and lights each step as it reaches it. On phones the map runs down
     // the page and the bead walks it the same way. Reduced motion shows every step lit.
@@ -17,7 +17,7 @@
     const set = (element, property, value) => element.style.setProperty(property, value);
 
     // Where each tile starts before it settles into its notch: [x, y, turn].
-    const scattered = [[-34, -60, -12], [28, 48, 10], [-22, -52, -8], [36, 40, 12]];
+    const scattered = [[-34, -60, -12], [28, 48, 10], [-22, -52, -8], [36, 40, 12], [-30, 54, -10], [24, -46, 9]];
     let pending = false;
 
     // Each icon keeps a faint copy of itself on the tile; the bright line is drawn over that ghost.
@@ -47,7 +47,7 @@
     function render(settled, travelled) {
         tiles.forEach((tile, index) => {
             const amount = settled[index];
-            const [x, y, turn] = scattered[index];
+            const [x, y, turn] = scattered[index % scattered.length];
             set(tile, '--tile-x', `${lerp(x, 0, amount).toFixed(2)}px`);
             set(tile, '--tile-y', `${lerp(y, 0, amount).toFixed(2)}px`);
             set(tile, '--tile-turn', `${lerp(turn, 0, amount).toFixed(2)}deg`);
