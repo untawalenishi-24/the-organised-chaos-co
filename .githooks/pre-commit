@@ -1,0 +1,12 @@
+#!/bin/sh
+# Before every commit, give each changed file a new address so no browser mixes old and new files.
+# See tools/stamp.mjs. Turn it on once per checkout: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+if ! command -v node >/dev/null 2>&1; then
+    echo "pre-commit: Node is needed to refresh file versions (tools/stamp.mjs)." >&2
+    exit 1
+fi
+changed=$(node "$root/tools/stamp.mjs") || exit 1
+[ -z "$changed" ] && exit 0
+printf '%s\n' "$changed" | while IFS= read -r file; do git add -- "$root/$file"; done
+echo "pre-commit: refreshed file versions in: $(printf '%s' "$changed" | tr '\n' ' ')"
