@@ -14,7 +14,7 @@
 .cover-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .cover-actions .text-link { border-bottom-color: #f3e6d340; text-shadow: 0 1px 2px #0d0604e6; }
 @supports ((mask-image: url("x.png")) or (-webkit-mask-image: url("x.png"))) {
-    .cover-sheen { display: block; position: absolute; inset: 0; overflow: hidden; -webkit-mask: url("../images/logo-cover.svg") center / 100% 100% no-repeat; mask: url("../images/logo-cover.svg") center / 100% 100% no-repeat; pointer-events: none; }
+    .cover-sheen { display: block; position: absolute; inset: 0; overflow: hidden; -webkit-mask: url("../images/logo-cover.svg?v=c2c635dbc5") center / 100% 100% no-repeat; mask: url("../images/logo-cover.svg?v=c2c635dbc5") center / 100% 100% no-repeat; pointer-events: none; }
     .cover-sheen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg,#fff6e600 30%,#fff6e6d9 50%,#fff6e600 70%); transform: translateX(100%); }
 }
 /* The mark fades up, then light crosses the foil once. Only opacity and transform move, so it never stutters while the page loads. */
