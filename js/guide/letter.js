@@ -13,6 +13,7 @@ const WORDS = [
     [/\b(performance|kpis?|kras?|apprais\w*|reviews?|progression|development)\b/, 'Performance and KPIs'],
     [/\b(polic\w*|process\w*|sops?|handbooks?|onboarding|lifecycle|scratch)\b/, 'Policies and processes'],
     [/\b(software|hris|hrms|systems?|tools?)\b/, 'HR systems'],
+    [/\b(payroll|admin\w*|attendance|day to day|records)\b/, 'Payroll and HR admin'],
     [/\b(hir\w*|recruit\w*|candidates?|vacanc\w*|talent)\b/, 'Hiring'],
     [/\b(not sure|unsure|dont know|no idea)\b/, 'Not sure yet'],
 ];
